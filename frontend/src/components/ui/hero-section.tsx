@@ -11,7 +11,7 @@ import {
   FaChevronDown,
 } from 'react-icons/fa6';
 import LogoIcon from '@/assets/logo-icon';
-import { VantaBackdrop, type VantaVariant } from '@/components/ui/vanta-backdrop';
+import { VantaBackdrop } from '@/components/ui/vanta-backdrop';
 
 export interface HeroNavItem {
   label: string;
@@ -123,7 +123,6 @@ export function HeroSection({
   onNavClick,
 }: HeroSectionProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [vantaVariant, setVantaVariant] = useState<VantaVariant>('net');
 
   const handleLink = (href: string) => {
     if (onNavClick && href.startsWith('#')) {
@@ -144,7 +143,7 @@ export function HeroSection({
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/50 to-slate-950" />
         </div>
       ) : (
-        <VantaBackdrop variant={vantaVariant} />
+        <VantaBackdrop />
       )}
 
       <motion.header
@@ -378,7 +377,7 @@ export function HeroSection({
             )}
 
             {socialLinks.length > 0 && (
-              <div className="flex flex-wrap items-center gap-6">
+              <div className="flex items-center gap-8">
                 {socialLinks.map((link) => (
                   <motion.a
                     variants={item}
@@ -390,32 +389,6 @@ export function HeroSection({
                     {link.label}
                   </motion.a>
                 ))}
-                {!backgroundImage && (
-                  <div className="flex items-center gap-1 rounded-full border border-white/15 bg-slate-900/75 p-1 backdrop-blur-md">
-                    <button
-                      type="button"
-                      onClick={() => setVantaVariant('net')}
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
-                        vantaVariant === 'net'
-                          ? 'bg-amber-500/25 text-amber-300'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      3D Mesh
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVantaVariant('fog')}
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
-                        vantaVariant === 'fog'
-                          ? 'bg-amber-500/25 text-amber-300'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      Aurora Fog
-                    </button>
-                  </div>
-                )}
               </div>
             )}
           </div>

@@ -12,9 +12,9 @@
 
 BlindSpot Hunter replaces brittle static accuracy checks with **3-way counterfactual causal triplets** `(Baseline A, Meaningful Intervention B, Nuisance Intervention C)`, **zero-LLM deterministic ground truth** (`shapely` geometry & `matplotlib` charts with bar-top OCR labels omitted), **Gaussian Process Straddle boundary hunting**, and a **15-chart real-world CC-BY transfer pilot** — surfaced through a FastAPI + React interactive forensics lab, Streamlit explorer, and standalone HTML Robustness Atlas.
 
-| Interactive Vanta.js `3D Mesh (NET)` | Interactive Vanta.js `Aurora Fog (FOG)` |
-| :---: | :---: |
-| <img src="docs/screenshots/dashboard_hero.png" width="430" alt="Vanta 3D Mesh Hero"/> | <img src="docs/screenshots/dashboard_hero_fog.png" width="430" alt="Vanta Aurora Fog Hero"/> |
+<p align="center">
+  <img src="docs/screenshots/dashboard_hero_fog.png" alt="BlindSpot Hunter Vanta.js Aurora Fog Hero" width="100%" />
+</p>
 
 ---
 

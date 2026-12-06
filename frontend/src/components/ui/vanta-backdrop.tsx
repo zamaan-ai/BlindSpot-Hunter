@@ -1,18 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-export type VantaVariant = 'net' | 'fog';
-
 interface VantaBackdropProps {
-  variant?: VantaVariant;
   className?: string;
 }
 
 /**
- * Interactive WebGL hero backdrop powered by Vanta.js + Three.js with clean StrictMode teardown
- * and automatic reduced-motion / WebGL fallback.
+ * Ambient WebGL fog hero backdrop powered by Vanta.js (FOG) + Three.js with clean
+ * StrictMode teardown and automatic reduced-motion fallback.
  */
-export function VantaBackdrop({ variant = 'net', className = '' }: VantaBackdropProps) {
+export function VantaBackdrop({ className = '' }: VantaBackdropProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [webglActive, setWebglActive] = useState(false);
 
@@ -36,50 +33,25 @@ export function VantaBackdrop({ variant = 'net', className = '' }: VantaBackdrop
     const init = async () => {
       try {
         (window as unknown as { THREE?: typeof THREE }).THREE = THREE;
-
-        if (variant === 'fog') {
-          const mod = await import('vanta/dist/vanta.fog.min');
-          const FOG = mod.default;
-          if (cancelled || !el) return;
-          effect = FOG({
-            el,
-            THREE,
-            mouseControls: true,
-            touchControls: true,
-            gyroControls: false,
-            minHeight: 200.0,
-            minWidth: 200.0,
-            highlightColor: 0xf59e45,
-            midtoneColor: 0xe8522d,
-            lowlightColor: 0x31108f,
-            baseColor: 0x020617,
-            blurFactor: 0.62,
-            speed: 1.35,
-            zoom: 1.05,
-          });
-        } else {
-          const mod = await import('vanta/dist/vanta.net.min');
-          const NET = mod.default;
-          if (cancelled || !el) return;
-          effect = NET({
-            el,
-            THREE,
-            mouseControls: true,
-            touchControls: true,
-            gyroControls: false,
-            minHeight: 200.0,
-            minWidth: 200.0,
-            scale: 1.0,
-            scaleMobile: 1.0,
-            color: 0xf59e45,
-            backgroundColor: 0x020617,
-            points: 11.0,
-            maxDistance: 21.0,
-            spacing: 16.5,
-            showDots: true,
-          });
-        }
-
+        const mod = await import('vanta/dist/vanta.fog.min');
+        const FOG = mod.default;
+        if (cancelled || !el) return;
+        effect = FOG({
+          el,
+          THREE,
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.0,
+          minWidth: 200.0,
+          highlightColor: 0xf59e45,
+          midtoneColor: 0xe8522d,
+          lowlightColor: 0x31108f,
+          baseColor: 0x020617,
+          blurFactor: 0.62,
+          speed: 1.35,
+          zoom: 1.05,
+        });
         if (!cancelled) {
           setWebglActive(true);
         }
@@ -102,7 +74,7 @@ export function VantaBackdrop({ variant = 'net', className = '' }: VantaBackdrop
         }
       }
     };
-  }, [variant]);
+  }, []);
 
   return (
     <div
@@ -122,7 +94,7 @@ export function VantaBackdrop({ variant = 'net', className = '' }: VantaBackdrop
 
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Readability scrim so hero typography stays crisp above WebGL geometry */}
+      {/* Readability scrim so hero typography stays crisp above WebGL fog */}
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/88 via-slate-950/58 to-slate-950/28" />
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-transparent to-slate-950" />
     </div>
