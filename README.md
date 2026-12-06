@@ -20,16 +20,9 @@ BlindSpot Hunter replaces brittle static accuracy checks with **3-way counterfac
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    A["Programmatic Generators<br/>(Topology: Shapely · Charts: Matplotlib)"] --> B["Independent Validator<br/>WCAG ≥ 3.0 · ≥ 2px Gap · Causal Invariants"]
-    B --> C["Causal Triplet Runner<br/>(Baseline A, Meaningful B, Nuisance C)<br/>SQLite Cache + 429 Backoff"]
-    C --> D["Forensics Metrics<br/>TCS · CPR · IS · NI · Prior Bias<br/>95% Wilson CI + Taxonomy"]
-    C --> E["Adaptive Boundary Discovery<br/>1D Monotonic Bisection + 2D GP Straddle"]
-    D --> F["Interactive Forensics Lab<br/>FastAPI + React · Streamlit · HTML Atlas"]
-    E --> F
-    G["Real-World 15-Chart Pilot<br/>OWID CC-BY 4.0 + CSV Ground Truth"] --> F
-```
+<p align="center">
+  <img src="docs/screenshots/architecture_diagram.png" alt="BlindSpot Hunter System Architecture" width="100%" />
+</p>
 
 ---
 
