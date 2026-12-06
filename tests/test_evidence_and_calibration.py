@@ -7,6 +7,7 @@ from PIL import Image
 
 from blindspot_hunter.api import app
 from blindspot_hunter.evidence import (
+    classify_diagnostic_mechanism,
     evaluate_evidence_task,
     normalize_bbox,
     normalize_point,
@@ -105,3 +106,21 @@ def test_api_eval_evidence_endpoint() -> None:
     body = r.json()
     assert "evidence_records" in body and "summary" in body
     assert body["evidence_records"]["baseline"]["gt_bbox"] is not None
+
+
+def test_four_way_diagnostic_mechanism_classification() -> None:
+    assert classify_diagnostic_mechanism(is_correct=True, evidence_valid=True) == "grounded_perception"
+    assert classify_diagnostic_mechanism(is_correct=True, evidence_valid=False) == "ungrounded_correct_guess"
+    assert classify_diagnostic_mechanism(is_correct=False, evidence_valid=True) == "reasoning_failure"
+    assert classify_diagnostic_mechanism(is_correct=False, evidence_valid=False) == "visual_perception_failure"
+    assert classify_diagnostic_mechanism(is_correct=False, evidence_valid=False, parse_failed=True) == "instruction_following_failure"
+    assert (
+        classify_diagnostic_mechanism(
+            is_correct=False,
+            evidence_valid=False,
+            is_nuisance=True,
+            baseline_correct=True,
+            baseline_evidence_valid=True,
+        )
+        == "nuisance_sensitivity"
+    )

@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3B82F6?style=flat-square)](pyproject.toml)
 [![Frontend: React 19 + Vite](https://img.shields.io/badge/Frontend-React_19_%2B_Vite-8B5CF6?style=flat-square)](frontend/package.json)
-[![Tests](https://img.shields.io/badge/pytest-18_passed-22C55E?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-19_passed-22C55E?style=flat-square)](tests/)
 
 **Causal Perception Forensics & Adaptive Failure-Boundary Discovery for Vision-Language Models**
 
@@ -174,7 +174,7 @@ blindspot-hunter/
 ├── data/real_pilot/              # 15 CC-BY OWID PNG charts + verified CSV data
 ├── outputs/                      # Pre-generated live Experiment 1-5 JSONs, PNGs & HTML Atlas
 ├── docs/screenshots/             # Dashboard screenshots
-├── tests/                        # 18 unit & integration tests (backend, evidence, API, Streamlit)
+├── tests/                        # 19 unit & integration tests (backend, evidence, API, Streamlit)
 ├── TECHNICAL_REPORT.md           # Design choices, variation strategy & measured findings
 ├── VALIDATION_EVIDENCE.md        # Validator rejection logs, live failures & engineering fixes
 └── LICENSE                       # MIT License

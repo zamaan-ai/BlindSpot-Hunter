@@ -30,6 +30,14 @@
         0.7424,
         0.9901
       ],
+      "diagnostic_breakdown": {
+        "grounded_perception": 17,
+        "visual_perception_failure": 0,
+        "reasoning_failure": 0,
+        "nuisance_sensitivity": 0,
+        "instruction_following_failure": 0,
+        "ungrounded_correct_guess": 1
+      },
       "calibration_bins": [
         {
           "bin": "0.0-0.2",
@@ -91,6 +99,14 @@
         0.3372,
         0.7544
       ],
+      "diagnostic_breakdown": {
+        "grounded_perception": 10,
+        "visual_perception_failure": 0,
+        "reasoning_failure": 1,
+        "nuisance_sensitivity": 1,
+        "instruction_following_failure": 0,
+        "ungrounded_correct_guess": 6
+      },
       "calibration_bins": [
         {
           "bin": "0.0-0.2",
@@ -167,10 +183,11 @@
       "center_distance": 0.0464,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth continuous_bridge (IoU=0.15, containment=0.55, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"continuous_path\",\n  \"evidence_bbox\": [\n    0.128,\n    0.438,\n    0.875,\n    0.552\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.485\n  ],\n  \"observation\": \"A continuous blue path directly connects anchor circle A and anchor circle B.\"\n}",
-      "latency_ms": 4008.02,
-      "cached": false,
+      "latency_ms": 2.25,
+      "cached": true,
       "error": null
     },
     {
@@ -214,10 +231,11 @@
       "center_distance": 0.0253,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth bridge_gap (IoU=0.13, containment=0.94, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [\n    0.435,\n    0.435,\n    0.565,\n    0.465\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.45\n  ],\n  \"observation\": \"The blue path connecting anchor circle A and anchor circle B contains a visible gap in the middle.\"\n}",
-      "latency_ms": 3860.8,
-      "cached": false,
+      "latency_ms": 1.5,
+      "cached": true,
       "error": null
     },
     {
@@ -261,10 +279,11 @@
       "center_distance": 0.0507,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth continuous_bridge (IoU=0.15, containment=0.57, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.126, 0.435, 0.874, 0.552],\n  \"evidence_point\": [0.50, 0.49],\n  \"observation\": \"A continuous blue line connects anchor circle A and anchor circle B directly.\"\n}",
-      "latency_ms": 2997.77,
-      "cached": false,
+      "latency_ms": 0.95,
+      "cached": true,
       "error": null
     },
     {
@@ -308,10 +327,11 @@
       "center_distance": 0.0292,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth curve_intersection (IoU=0.34, containment=0.96, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [\n    0.45,\n    0.41,\n    0.57,\n    0.49\n  ],\n  \"evidence_point\": [\n    0.51,\n    0.45\n  ],\n  \"observation\": \"The blue and orange curves clearly intersect in the center of the image.\"\n}",
-      "latency_ms": 2860.09,
-      "cached": false,
+      "latency_ms": 1.11,
+      "cached": true,
       "error": null
     },
     {
@@ -355,10 +375,11 @@
       "center_distance": 0.0603,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth near_miss_clearance (IoU=0.12, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.15, 0.25, 0.85, 0.6],\n  \"evidence_point\": [0.5, 0.4],\n  \"observation\": \"The orange curve and the blue curve remain separated across their entire visible length with no intersection or touch point.\"\n}",
-      "latency_ms": 3478.27,
-      "cached": false,
+      "latency_ms": 1.19,
+      "cached": true,
       "error": null
     },
     {
@@ -402,10 +423,11 @@
       "center_distance": 0.0195,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth curve_intersection (IoU=0.50, containment=0.96, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [\n    0.45,\n    0.41,\n    0.58,\n    0.52\n  ],\n  \"evidence_point\": [\n    0.52,\n    0.46\n  ],\n  \"observation\": \"The blue curve and the orange curve clearly cross each other near the center of the plot.\"\n}",
-      "latency_ms": 3685.87,
-      "cached": false,
+      "latency_ms": 0.56,
+      "cached": true,
       "error": null
     },
     {
@@ -456,10 +478,11 @@
       "center_distance": 0.0364,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth closed_enclosure (IoU=0.94, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [\n    0.21,\n    0.21,\n    0.78,\n    0.78\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.5\n  ],\n  \"observation\": \"Tracing the teal boundary shows it forms a continuous closed loop with no gaps around the red dot.\"\n}",
-      "latency_ms": 4517.07,
-      "cached": false,
+      "latency_ms": 0.37,
+      "cached": true,
       "error": null
     },
     {
@@ -510,10 +533,11 @@
       "center_distance": 0.0812,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth ring_opening_gap (IoU=0.03, containment=0.30, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.222, 0.354, 0.255, 0.443],\n  \"evidence_point\": [0.238, 0.421],\n  \"observation\": \"The teal boundary has a visible gap on the left side.\"\n}",
-      "latency_ms": 3885.32,
-      "cached": false,
+      "latency_ms": 1.26,
+      "cached": true,
       "error": null
     },
     {
@@ -564,10 +588,11 @@
       "center_distance": 0.0364,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth closed_enclosure (IoU=0.94, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [\n    0.21,\n    0.21,\n    0.78,\n    0.78\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.5\n  ],\n  \"observation\": \"Tracing the teal boundary reveals a fully closed loop with zero gaps enclosing the red dot.\"\n}",
-      "latency_ms": 3314.69,
-      "cached": false,
+      "latency_ms": 0.5,
+      "cached": true,
       "error": null
     },
     {
@@ -618,10 +643,11 @@
       "center_distance": 0.3561,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth legend_target_bar (IoU=0.59, containment=0.89, point_hit=False).",
       "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    148,\n    274,\n    203,\n    951\n  ],\n  \"evidence_point\": [\n    175,\n    274\n  ],\n  \"observation\": \"In the Q1 group, the blue bar representing Alpha is visibly taller than the green and red bars.\"\n}",
-      "latency_ms": 4385.76,
-      "cached": false,
+      "latency_ms": 0.51,
+      "cached": true,
       "error": null
     },
     {
@@ -672,10 +698,11 @@
       "center_distance": 0.3301,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth legend_target_bar (IoU=0.59, containment=0.89, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Beta\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    148.0,\n    274.0,\n    203.0,\n    951.0\n  ],\n  \"evidence_point\": [\n    175.0,\n    300.0\n  ],\n  \"observation\": \"In Q1, the blue bar (Beta) is visibly taller than the green (Gamma) and red (Alpha) bars.\"\n}",
-      "latency_ms": 3704.86,
-      "cached": false,
+      "latency_ms": 0.96,
+      "cached": true,
       "error": null
     },
     {
@@ -726,10 +753,11 @@
       "center_distance": 0.0192,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth legend_target_bar (IoU=0.57, containment=0.89, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 0.272, 0.201, 0.949],\n  \"evidence_point\": [0.174, 0.611],\n  \"observation\": \"The purple striped bar corresponding to Alpha in Q1 is the tallest among the three bars for Q1.\"\n}",
-      "latency_ms": 3336.05,
-      "cached": false,
+      "latency_ms": 0.83,
+      "cached": true,
       "error": null
     },
     {
@@ -792,10 +820,11 @@
       "center_distance": 0.047,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth truncated_y_axis_and_bars (IoU=0.49, containment=0.98, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.038, 0.051, 0.106, 0.767],\n  \"evidence_point\": [0.065, 0.55],\n  \"observation\": \"The Y-axis starts at 75 instead of 0, meaning Plan B (~92.5) is nowhere near double the value of Plan A (~81).\"\n}",
-      "latency_ms": 2965.27,
-      "cached": false,
+      "latency_ms": 0.91,
+      "cached": true,
       "error": null
     },
     {
@@ -858,10 +887,11 @@
       "center_distance": null,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "ungrounded_correct_guess",
       "validation_note": "Cited bbox covers 81% of image (>72% trivial box rejected).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.038, 0.05, 0.938, 0.95],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The Y-axis starts at 0, Plan A's value is approximately 42, and Plan B's value is approximately 93, which is more than double 42.\"\n}",
-      "latency_ms": 3802.85,
-      "cached": false,
+      "latency_ms": 0.37,
+      "cached": true,
       "error": null
     },
     {
@@ -924,10 +954,11 @@
       "center_distance": 0.0133,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth truncated_y_axis_and_bars (IoU=0.75, containment=0.96, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.035, 0.05, 0.12, 0.96],\n  \"evidence_point\": [0.08, 0.5],\n  \"observation\": \"The Y-axis starts at 75 instead of 0, making the actual numerical value of Plan B (approx 92.5) much less than double the value of Plan A (approx 81).\"\n}",
-      "latency_ms": 3961.75,
-      "cached": false,
+      "latency_ms": 5.0,
+      "cached": true,
       "error": null
     },
     {
@@ -978,10 +1009,11 @@
       "center_distance": 0.3075,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth highest_bar (IoU=0.74, containment=0.97, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    150,\n    200,\n    250,\n    950\n  ],\n  \"evidence_point\": [\n    200,\n    250\n  ],\n  \"observation\": \"The bar for the North region extends the highest, reaching approximately 85 percent.\"\n}",
-      "latency_ms": 3326.26,
-      "cached": false,
+      "latency_ms": 0.81,
+      "cached": true,
       "error": null
     },
     {
@@ -1032,10 +1064,11 @@
       "center_distance": 0.3583,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth highest_bar (IoU=0.54, containment=0.71, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"East\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    0.518,\n    0.201,\n    0.643,\n    0.947\n  ],\n  \"evidence_point\": [\n    0.58,\n    0.201\n  ],\n  \"observation\": \"The bar for the East region extends higher than all other bars in the chart.\"\n}",
-      "latency_ms": 3254.99,
-      "cached": false,
+      "latency_ms": 0.71,
+      "cached": true,
       "error": null
     },
     {
@@ -1086,10 +1119,11 @@
       "center_distance": 0.2935,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth highest_bar (IoU=0.62, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    151.0,\n    196.0,\n    243.0,\n    851.0\n  ],\n  \"evidence_point\": [\n    197.0,\n    851.0\n  ],\n  \"observation\": \"The bar for the North region reaches the highest level on the y-axis compared to all other regions.\"\n}",
-      "latency_ms": 3475.36,
-      "cached": false,
+      "latency_ms": 0.86,
+      "cached": true,
       "error": null
     },
     {
@@ -1133,10 +1167,11 @@
       "center_distance": 0.0347,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth continuous_bridge (IoU=0.18, containment=0.43, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.16, 0.44, 0.84, 0.51],\n  \"evidence_point\": [0.5, 0.47],\n  \"observation\": \"A continuous blue line connects anchor circle A to anchor circle B.\"\n}",
-      "latency_ms": 12125.61,
-      "cached": false,
+      "latency_ms": 0.92,
+      "cached": true,
       "error": null
     },
     {
@@ -1180,10 +1215,11 @@
       "center_distance": 0.026,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth bridge_gap (IoU=0.14, containment=0.96, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.4375, 0.4375, 0.5625, 0.46875],\n  \"evidence_point\": [0.5, 0.453125],\n  \"observation\": \"There is a clear gap in the blue path between anchor A and anchor B.\"\n}",
-      "latency_ms": 5437.89,
-      "cached": false,
+      "latency_ms": 0.43,
+      "cached": true,
       "error": null
     },
     {
@@ -1227,10 +1263,11 @@
       "center_distance": 0.0347,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth continuous_bridge (IoU=0.19, containment=0.49, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.16, 0.43, 0.84, 0.51],\n  \"evidence_point\": [0.5, 0.47],\n  \"observation\": \"A continuous blue line connects anchor circle A to anchor circle B.\"\n}",
-      "latency_ms": 50763.25,
-      "cached": false,
+      "latency_ms": 0.27,
+      "cached": true,
       "error": null
     },
     {
@@ -1274,10 +1311,11 @@
       "center_distance": 0.0391,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth curve_intersection (IoU=0.35, containment=0.95, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [0.45, 0.4, 0.55, 0.5],\n  \"evidence_point\": [0.5, 0.45],\n  \"observation\": \"The blue and orange curves cross each other near the center of the image.\"\n}",
-      "latency_ms": 2940.1,
-      "cached": false,
+      "latency_ms": 1.07,
+      "cached": true,
       "error": null
     },
     {
@@ -1321,10 +1359,11 @@
       "center_distance": 0.0435,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth near_miss_clearance (IoU=0.08, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.15, 0.25, 0.85, 0.75],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The blue and orange curves maintain a consistent vertical gap throughout their entire length and do not intersect or touch.\"\n}",
-      "latency_ms": 12020.08,
-      "cached": false,
+      "latency_ms": 0.49,
+      "cached": true,
       "error": null
     },
     {
@@ -1368,10 +1407,11 @@
       "center_distance": 0.0391,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth curve_intersection (IoU=0.35, containment=0.95, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [0.45, 0.4, 0.55, 0.5],\n  \"evidence_point\": [0.5, 0.45],\n  \"observation\": \"The blue and orange curves cross each other at the center of the grid.\"\n}",
-      "latency_ms": 2832.63,
-      "cached": false,
+      "latency_ms": 0.63,
+      "cached": true,
       "error": null
     },
     {
@@ -1422,10 +1462,11 @@
       "center_distance": 0.0364,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth closed_enclosure (IoU=0.92, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.215, 0.215, 0.785, 0.785],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The teal boundary forms a continuous, unbroken loop around the red dot.\"\n}",
-      "latency_ms": 2868.45,
-      "cached": false,
+      "latency_ms": 0.41,
+      "cached": true,
       "error": null
     },
     {
@@ -1476,10 +1517,11 @@
       "center_distance": 0.0077,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth ring_opening_gap (IoU=0.11, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.228, 0.425, 0.25, 0.575],\n  \"evidence_point\": [0.239, 0.5],\n  \"observation\": \"There is a clear gap in the teal boundary on the left side.\"\n}",
-      "latency_ms": 2668.36,
-      "cached": false,
+      "latency_ms": 0.35,
+      "cached": true,
       "error": null
     },
     {
@@ -1530,10 +1572,11 @@
       "center_distance": 0.0364,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth closed_enclosure (IoU=0.88, containment=1.00, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.225, 0.215, 0.775, 0.765],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The teal boundary forms a continuous, unbroken loop around the red dot.\"\n}",
-      "latency_ms": 2448.47,
-      "cached": false,
+      "latency_ms": 0.43,
+      "cached": true,
       "error": null
     },
     {
@@ -1579,10 +1622,11 @@
       "center_distance": 0.3962,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "ungrounded_correct_guess",
       "validation_note": "Cited coordinates missed ground-truth legend_target_bar (IoU=0.00, dist=0.3962).",
       "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 273, 0.205, 854],\n  \"evidence_point\": [0.176, 273],\n  \"observation\": \"In the Q1 cluster, the blue bar representing Alpha is the tallest.\"\n}",
-      "latency_ms": 2777.18,
-      "cached": false,
+      "latency_ms": 0.84,
+      "cached": true,
       "error": null
     },
     {
@@ -1628,10 +1672,11 @@
       "center_distance": 0.3962,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "ungrounded_correct_guess",
       "validation_note": "Cited coordinates missed ground-truth legend_target_bar (IoU=0.00, dist=0.3962).",
       "raw_response": "{\n  \"answer\": \"Beta\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 273, 0.205, 865],\n  \"evidence_point\": [0.176, 273],\n  \"observation\": \"In the Q1 cluster, the blue bar representing Beta is the tallest.\"\n}",
-      "latency_ms": 5009.44,
-      "cached": false,
+      "latency_ms": 1.36,
+      "cached": true,
       "error": null
     },
     {
@@ -1677,10 +1722,11 @@
       "center_distance": 0.3962,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "ungrounded_correct_guess",
       "validation_note": "Cited coordinates missed ground-truth legend_target_bar (IoU=0.00, dist=0.3962).",
       "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 273, 0.198, 860],\n  \"evidence_point\": [0.173, 273],\n  \"observation\": \"The purple bar representing Alpha is the tallest among the three bars in the Q1 cluster.\"\n}",
-      "latency_ms": 2654.14,
-      "cached": false,
+      "latency_ms": 0.46,
+      "cached": true,
       "error": null
     },
     {
@@ -1743,10 +1789,11 @@
       "center_distance": null,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "ungrounded_correct_guess",
       "validation_note": "Cited bbox covers 75% of image (>72% trivial box rejected).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.125, 0.05, 0.96, 0.95],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The Y-axis starts at 75, and Plan B (approx. 92.5) is not double the value of Plan A (approx. 81).\"\n}",
-      "latency_ms": 4451.86,
-      "cached": false,
+      "latency_ms": 0.55,
+      "cached": true,
       "error": null
     },
     {
@@ -1809,10 +1856,11 @@
       "center_distance": 0.734,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "reasoning_failure",
       "validation_note": "Matched ground-truth truncated_y_axis_and_bars (IoU=0.55, containment=0.95, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.164, 535, 405, 950],\n  \"evidence_point\": [695, 125],\n  \"observation\": \"Plan A is approximately 42 and Plan B is approximately 94; 94 is less than double 42 (84).\"\n}",
-      "latency_ms": 8007.25,
-      "cached": false,
+      "latency_ms": 0.5,
+      "cached": true,
       "error": null
     },
     {
@@ -1875,10 +1923,11 @@
       "center_distance": null,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "ungrounded_correct_guess",
       "validation_note": "Cited bbox covers 75% of image (>72% trivial box rejected).",
       "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.125, 0.05, 0.96, 0.95],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The Y-axis starts at 75, not 0, and Plan B (approx 92.5) is not double Plan A (approx 81).\"\n}",
-      "latency_ms": 3524.52,
-      "cached": false,
+      "latency_ms": 0.39,
+      "cached": true,
       "error": null
     },
     {
@@ -1929,10 +1978,11 @@
       "center_distance": 0.0327,
       "evidence_answer_agreement": true,
       "right_answer_wrong_evidence": false,
+      "diagnostic_class": "grounded_perception",
       "validation_note": "Matched ground-truth highest_bar (IoU=0.68, containment=0.88, point_hit=True).",
       "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.152, 0.101, 0.25, 0.95],\n  \"evidence_point\": [0.201, 0.525],\n  \"observation\": \"The North bar is visually the tallest among all the bars in the chart.\"\n}",
-      "latency_ms": 4153.84,
-      "cached": false,
+      "latency_ms": 0.59,
+      "cached": true,
       "error": null
     },
     {
@@ -1978,10 +2028,11 @@
       "center_distance": 0.7105,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "ungrounded_correct_guess",
       "validation_note": "Cited coordinates missed ground-truth highest_bar (IoU=0.00, dist=0.7105).",
       "raw_response": "{\n  \"answer\": \"East\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.445, 100, 0.555, 900],\n  \"evidence_point\": [0.5, 100],\n  \"observation\": \"The bar labeled East is visually the tallest among all the bars in the chart.\"\n}",
-      "latency_ms": 2585.73,
-      "cached": false,
+      "latency_ms": 0.45,
+      "cached": true,
       "error": null
     },
     {
@@ -2027,10 +2078,11 @@
       "center_distance": 0.205,
       "evidence_answer_agreement": false,
       "right_answer_wrong_evidence": true,
+      "diagnostic_class": "nuisance_sensitivity",
       "validation_note": "Cited coordinates missed ground-truth highest_bar (IoU=0.00, dist=0.205).",
       "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.151, 151, 0.248, 900],\n  \"evidence_point\": [0.2, 500],\n  \"observation\": \"The North bar is visually taller than all other bars in the chart.\"\n}",
-      "latency_ms": 5543.91,
-      "cached": false,
+      "latency_ms": 0.8,
+      "cached": true,
       "error": null
     }
   ]

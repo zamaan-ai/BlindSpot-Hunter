@@ -79,6 +79,24 @@ def validate_task(task: TaskSpec) -> ValidationReport:
 
     meta = task.metadata
 
+    # Independent post-render pixel inspection of the saved PNG's decisive feature region
+    ev_reg = meta.get("evidence_region")
+    if isinstance(ev_reg, dict) and ev_reg.get("bbox"):
+        boxes_to_check = [ev_reg["bbox"]] + list(ev_reg.get("alt_bboxes", []))
+        max_region_std = 0.0
+        for bx in boxes_to_check:
+            x1 = max(0, min(w - 1, int(bx[0] * w)))
+            y1 = max(0, min(h - 1, int(bx[1] * h)))
+            x2 = max(x1 + 1, min(w, int(bx[2] * w)))
+            y2 = max(y1 + 1, min(h, int(bx[3] * h)))
+            crop = arr[y1:y2, x1:x2]
+            if crop.size > 0:
+                max_region_std = max(max_region_std, float(np.std(crop)))
+        metrics["rendered_feature_std"] = round(max_region_std, 2)
+        checks["rendered_feature_visible"] = max_region_std >= 3.0
+        if not checks["rendered_feature_visible"]:
+            reasons.append(f"Rendered feature region appears empty (std={max_region_std:.2f} < 3.0)")
+
     if task.domain == Domain.TOPOLOGY:
         fg = tuple(meta.get("foreground_rgb", (0, 0, 0)))
         bg = tuple(meta.get("background_rgb", (255, 255, 255)))
@@ -187,6 +205,31 @@ def validate_family(family: InterventionFamily) -> tuple[bool, list[str]]:
         _, changed_ab = perceptual_image_diff(family.baseline.image_path, family.meaningful.image_path)
         if changed_ab < 8:
             notes.append(f"Meaningful image is perceptually near-identical to Baseline ({changed_ab} changed px < 8)")
+        else:
+            ev_a = family.baseline.metadata.get("evidence_region")
+            if isinstance(ev_a, dict) and ev_a.get("bbox"):
+                with Image.open(family.baseline.image_path) as im_a, Image.open(family.meaningful.image_path) as im_b:
+                    arr_a = np.asarray(im_a.convert("RGB"), dtype=np.int16)
+                    if im_b.size != im_a.size:
+                        im_b = im_b.resize(im_a.size, Image.Resampling.BILINEAR)
+                    arr_b = np.asarray(im_b.convert("RGB"), dtype=np.int16)
+                h_a, w_a, _ = arr_a.shape
+                boxes = [ev_a["bbox"]] + list(ev_a.get("alt_bboxes", []))
+                ev_b = family.meaningful.metadata.get("evidence_region")
+                if isinstance(ev_b, dict) and ev_b.get("bbox"):
+                    boxes.extend([ev_b["bbox"]] + list(ev_b.get("alt_bboxes", [])))
+                local_changed = 0
+                for bx in boxes:
+                    x1 = max(0, min(w_a - 1, int(bx[0] * w_a)))
+                    y1 = max(0, min(h_a - 1, int(bx[1] * h_a)))
+                    x2 = max(x1 + 1, min(w_a, int(bx[2] * w_a)))
+                    y2 = max(y1 + 1, min(h_a, int(bx[3] * h_a)))
+                    diff_crop = np.abs(arr_a[y1:y2, x1:x2] - arr_b[y1:y2, x1:x2])
+                    local_changed = max(local_changed, int(np.sum(np.max(diff_crop, axis=2) >= 12)))
+                if local_changed < 6:
+                    notes.append(
+                        f"Meaningful edit did not visibly alter pixels inside decisive feature region ({local_changed} px < 6)"
+                    )
 
     if family.baseline.image_sha256 == family.nuisance.image_sha256:
         notes.append("Nuisance image is byte-identical to Baseline")

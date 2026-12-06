@@ -51,6 +51,7 @@ class EvidenceProbeRecord(BaseModel):
     center_distance: float | None = None
     evidence_answer_agreement: bool = False
     right_answer_wrong_evidence: bool = False
+    diagnostic_class: str = "grounded_perception"
     validation_note: str = ""
     raw_response: str = ""
     latency_ms: float = 0.0
@@ -79,6 +80,7 @@ class EvidenceSummary(BaseModel):
     accuracy_ci95: tuple[float, float]
     evs_ci95: tuple[float, float]
     eas_ci95: tuple[float, float]
+    diagnostic_breakdown: dict[str, int] = Field(default_factory=dict)
     calibration_bins: list[dict[str, Any]] = Field(default_factory=list)
 
 
@@ -402,6 +404,12 @@ def evaluate_evidence_task(
     ev_valid = bool(scored["evidence_valid"])
     eas = bool(is_correct and ev_valid)
     demo_c = bool(is_correct and not ev_valid)
+    diag = classify_diagnostic_mechanism(
+        is_correct=is_correct,
+        evidence_valid=ev_valid,
+        abstained=abstained,
+        parse_failed=(parsed_ans == "PARSE_ERROR" or bool(error)),
+    )
 
     return EvidenceProbeRecord(
         task_id=task.task_id,
@@ -430,6 +438,7 @@ def evaluate_evidence_task(
         center_distance=scored["center_distance"],
         evidence_answer_agreement=eas,
         right_answer_wrong_evidence=demo_c,
+        diagnostic_class=diag,
         validation_note=scored["validation_note"],
         raw_response=raw[:600],
         latency_ms=latency_ms,
@@ -438,8 +447,30 @@ def evaluate_evidence_task(
     )
 
 
+def classify_diagnostic_mechanism(
+    is_correct: bool,
+    evidence_valid: bool,
+    abstained: bool = False,
+    parse_failed: bool = False,
+    is_nuisance: bool = False,
+    baseline_correct: bool | None = None,
+    baseline_evidence_valid: bool | None = None,
+) -> str:
+    """Separate Perception, Reasoning, Nuisance Sensitivity, Instruction Following, and Demo C guesses."""
+    if parse_failed:
+        return "instruction_following_failure"
+    if abstained:
+        return "abstained"
+    if is_nuisance and baseline_correct:
+        if (not is_correct) or (baseline_evidence_valid and not evidence_valid):
+            return "nuisance_sensitivity"
+    if not is_correct:
+        return "reasoning_failure" if evidence_valid else "visual_perception_failure"
+    return "grounded_perception" if evidence_valid else "ungrounded_correct_guess"
+
+
 def summarize_evidence_records(records: list[EvidenceProbeRecord], model_id: str) -> EvidenceSummary:
-    """Compute EVS, EAS, Demo C rate, Coverage, Selective Risk, Brier Score, and 5-bin ECE."""
+    """Compute EVS, EAS, Demo C, 4-way diagnostic breakdown, Coverage, Selective Risk, Brier, and ECE."""
     rows = [r for r in records if r.model_id == model_id]
     n = len(rows)
     if n == 0:
@@ -460,6 +491,31 @@ def summarize_evidence_records(records: list[EvidenceProbeRecord], model_id: str
             evs_ci95=(0.0, 0.0),
             eas_ci95=(0.0, 0.0),
         )
+
+    baseline_by_fam = {
+        r.family_id: r for r in rows if r.condition == ConditionRole.BASELINE
+    }
+    diag_counts: dict[str, int] = {
+        "grounded_perception": 0,
+        "visual_perception_failure": 0,
+        "reasoning_failure": 0,
+        "nuisance_sensitivity": 0,
+        "instruction_following_failure": 0,
+        "ungrounded_correct_guess": 0,
+    }
+    for r in rows:
+        base_r = baseline_by_fam.get(r.family_id)
+        d_cls = classify_diagnostic_mechanism(
+            is_correct=r.is_correct,
+            evidence_valid=r.evidence_valid,
+            abstained=r.abstained,
+            parse_failed=(r.parsed_answer == "PARSE_ERROR" or bool(r.error)),
+            is_nuisance=(r.condition == ConditionRole.NUISANCE),
+            baseline_correct=base_r.is_correct if base_r else None,
+            baseline_evidence_valid=base_r.evidence_valid if base_r else None,
+        )
+        r.diagnostic_class = d_cls
+        diag_counts[d_cls] = diag_counts.get(d_cls, 0) + 1
 
     is_sim = any(r.is_simulated for r in rows)
     answered = [r for r in rows if not r.abstained]
@@ -525,5 +581,6 @@ def summarize_evidence_records(records: list[EvidenceProbeRecord], model_id: str
         accuracy_ci95=wilson_ci95(n_correct, n),
         evs_ci95=wilson_ci95(n_ev_valid, max(n_ans, 1)),
         eas_ci95=wilson_ci95(n_eas, n),
+        diagnostic_breakdown=diag_counts,
         calibration_bins=bins_out,
     )

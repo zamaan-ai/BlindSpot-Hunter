@@ -515,6 +515,26 @@ export default function App() {
                     </tbody>
                   </table>
                 </div>
+
+                {/* 4-Way Root-Cause Mechanism Separation */}
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {evidenceOverview.summaries.map((ev: any) => {
+                    const db = ev.diagnostic_breakdown || {};
+                    return (
+                      <div key={`${ev.model_id}-diag`} className="rounded-xl border border-white/10 bg-slate-900/60 p-3.5 text-xs">
+                        <div className="mb-2 font-medium text-amber-300">{ev.model_id} — 4-Way Failure Separation</div>
+                        <div className="flex flex-wrap gap-2 text-[11px]">
+                          <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">Grounded: {db.grounded_perception ?? 0}</span>
+                          <span className="rounded bg-amber-500/15 px-2 py-0.5 text-amber-200">Ungrounded Guess (Demo C): {db.ungrounded_correct_guess ?? 0}</span>
+                          <span className="rounded bg-violet-500/15 px-2 py-0.5 text-violet-300">Reasoning Failure: {db.reasoning_failure ?? 0}</span>
+                          <span className="rounded bg-rose-500/15 px-2 py-0.5 text-rose-300">Visual Perception: {db.visual_perception_failure ?? 0}</span>
+                          <span className="rounded bg-orange-500/15 px-2 py-0.5 text-orange-300">Nuisance Drift: {db.nuisance_sensitivity ?? 0}</span>
+                          <span className="rounded bg-white/10 px-2 py-0.5 text-zinc-300">Instruction/Parse: {db.instruction_following_failure ?? 0}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
 
@@ -871,6 +891,11 @@ export default function App() {
                               {evRec.right_answer_wrong_evidence && (
                                 <div className="rounded bg-amber-500/20 px-2 py-1 font-medium text-amber-200">
                                   Demo C: Right Answer, Wrong Visual Region
+                                </div>
+                              )}
+                              {evRec.diagnostic_class && (
+                                <div className="text-[10px] uppercase tracking-wide text-zinc-400">
+                                  Diagnosis: <span className="font-semibold text-zinc-200">{String(evRec.diagnostic_class).replace(/_/g, ' ')}</span>
                                 </div>
                               )}
                               {evRec.visual_observation && (
