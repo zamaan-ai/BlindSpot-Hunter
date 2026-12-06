@@ -75,12 +75,26 @@ In [adaptive_search.py](src/blindspot_hunter/adaptive_search.py):
    - `gemini-3.1-flash-lite`: `15/15` (`100.0%`, `95% CI [79.6%, 100.0%]`).
    - `gemini-3.5-flash-lite`: `14/15` (`93.3%`, `95% CI [70.2%, 98.8%]`), failing `real_09` (*Urban and rural population, India*: predicted `Yes` for $\ge 2\times$ when verified ratio is `1.80x`).
 5. **Visual Evidence Verification & Self-Reported Confidence Calibration (`6` Families / `18` Tasks per model, [outputs/evidence_calibration.json](outputs/evidence_calibration.json)):**
-   - `gemini-3.5-flash-lite`: Answer `100.0%`, **`EVS = 94.4%`** (`95% CI [74.2%, 99.0%]`), **`EAS = 94.4%`**, **Demo C (`Right Answer, Wrong Evidence`) = `1/18` (`5.6%`)**, `self_reported_confidence` `ECE = 0.000`, `Brier = 0.000`.
-   - `gemini-3.1-flash-lite`: Answer `94.4%` (`CI [74.2%, 99.0%]`), yet **`EVS = 61.1%`** (`CI [38.6%, 79.7%]`) and **`EAS = 55.6%`** (`CI [33.7%, 75.4%]`), exposing **`7/18` (`38.9%`)** Demo C cases with `self_reported_confidence` `ECE = 0.0556`, `Brier = 0.0556`.
+   - `gemini-3.5-flash-lite`: Answer `100.0%`, **`EVS = 94.4%`** (`95% CI [74.2%, 99.0%]`), **`EAS = 94.4%`**, **Demo C (`Right Answer, Wrong Evidence`) = `1/18` (`5.6%`)**, `self_reported_confidence` `ECE = 0.000`, `Brier = 0.000` (`17` grounded, `1` ungrounded guess).
+   - `gemini-3.1-flash-lite`: Answer `94.4%` (`CI [74.2%, 99.0%]`), yet **`EVS = 61.1%`** (`CI [38.6%, 79.7%]`) and **`EAS = 55.6%`** (`CI [33.7%, 75.4%]`), exposing **`7/18` (`38.9%`)** Demo C / localization misses (`10` grounded, `1` reasoning failure on `truncated_axis`, `1` nuisance drift, `6` ungrounded guesses) with `self_reported_confidence` `ECE = 0.0556`, `Brier = 0.0556`.
 
 ---
 
-## 5. Limitations & Honest Disclosure
+## 5. Upgrade Roadmap Traceability (Suggested vs. Completed)
+
+| Priority | Roadmap Recommendation | Status | Implementation & Verification Notes |
+| :---: | :--- | :---: | :--- |
+| **P0** | **Visual Evidence Verification Engine** (`EVS`, `EAS`, `Demo C`, overlays) | **Done** | Implemented in [evidence.py](src/blindspot_hunter/evidence.py), deterministic `evidence_region` in [topology.py](src/blindspot_hunter/generators/topology.py) & [charts.py](src/blindspot_hunter/generators/charts.py), `POST /api/eval-evidence`, SVG overlays in React Studio, trivial box rejection (`>72%`), and live Gemini benchmark (`38.9%` Demo C caught on `3.1`). |
+| **P1** | **Confidence Calibration & Abstention** (`ECE`, `Brier`, `Coverage`, `Selective Risk`) | **Done** | Integrated into structured probe schema with explicit `self_reported_confidence` labeling, `ABSTAIN` support, 5-bin `ECE`, `Brier Score`, `Coverage`, and `Selective Risk`. |
+| **P0/P1** | **4-Way Failure Separation** (`Perception` vs `Reasoning` vs `Nuisance` vs `Instruction`) | **Done** | Implemented `classify_diagnostic_mechanism` cross-analyzing answer correctness, `EVS`, Nuisance C, and format parsing across records & UI. |
+| **Support** | **Post-Render Pixel & Near-Duplicate Validation** | **Done** | Added independent PNG feature crop variance (`rendered_feature_visible`), whole-image perceptual diff (`>= 8px`), and decisive-region edit verification (`>= 6px`) in [validator.py](src/blindspot_hunter/validator.py). |
+| **P1** | **Adaptive Search Safeguards** (multi-threshold evidence/confidence boundaries) | **Partial** | Matched query budgets, multi-seed AU-BEQC (`[42, 43]`), empirical monotonicity checks, and held-out Exp 5 are live; generalizing 2D GP Straddle to `EVS`/confidence boundaries is queued for Phase 2. |
+| **P1** | **Expanded Real-World Chart Benchmark** (`n >> 15`) | **Planned** | Current 15 CSV-verified OWID `CC-BY 4.0` charts remain an exploratory pilot; scaling to matched multi-domain real datasets is scheduled for Phase 2. |
+| **P2** | **Model-Version Regression Suite & Human-Perception Study** | **Planned** | Prompts, seeds, model IDs, and Wilson 95% CIs are logged per run; automated regression diffing across provider versions and multi-scale human legibility trials are deferred to Phase 2. |
+
+---
+
+## 6. Limitations & Honest Disclosure
 
 - Metrics measure observable VLM output behavior only and do not infer internal model weights or mechanisms.
 - With `n_trials_per_point = 1` in `--live-budget` mode, single-query Bernoulli variance on `topology/gap_vs_connected` caused 2D GP Straddle (`0.183–0.220`) to trail fixed Grid (`0.173`) slightly, whereas on multi-trial runs and calibrated simulator benchmarks (`0.111–0.133` vs `0.169–0.173`) Straddle outperformed Grid cleanly.

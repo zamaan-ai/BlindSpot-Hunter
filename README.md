@@ -86,7 +86,7 @@ Evaluated live on Google Gemini REST endpoints (`gemini-3.5-flash-lite` & `gemin
 5. **Experiment 4 — Real-World 15-Chart CC-BY Pilot** ([pilot.py](src/blindspot_hunter/pilot.py), [data/real_pilot/manifest.json](data/real_pilot/manifest.json)): 15 *Our World in Data* charts (`CC-BY 4.0`) paired with official downloaded CSV verification tables (`data/real_pilot/csv/`).
 6. **Experiment 5 — Held-Out Generalization** ([adaptive_search.py](src/blindspot_hunter/adaptive_search.py)): Evaluates GP boundary Calibration MAE, Brier Score, and Failure-Region Classification Accuracy on unseen parameters.
 
-Detailed methodology and engineering logs are in [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) and [VALIDATION_EVIDENCE.md](VALIDATION_EVIDENCE.md).
+Detailed methodology, upgrade roadmap traceability (completed vs. Phase 2 items), and engineering logs are in [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) and [VALIDATION_EVIDENCE.md](VALIDATION_EVIDENCE.md).
 
 ---
 

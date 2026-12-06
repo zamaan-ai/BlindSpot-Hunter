@@ -4,17 +4,18 @@ This document records automated test results, independent validator rejection lo
 
 ---
 
-## 1. Automated Verification Matrix (`pytest`)
+## 1. Automated Verification Matrix (`pytest` + Frontend Build)
 
-- **Command:** `.venv/bin/pytest -v`
-- **Latest Result:** **`14 passed, 3 warnings in 47.16s`**
+- **Command:** `PYTHONPATH=src .venv/bin/pytest -v`
+- **Latest Result:** **`19 passed, 3 warnings in 106.95s`**
 - **Test Suites:**
   - [tests/test_generators_and_validator.py](tests/test_generators_and_validator.py): Causal invariants (`GT(A) != GT(B)`, `GT(A) == GT(C)`), `ocr_labels_omitted=True`, `unique_image_ratio == 1.0`, and intentional invalid candidate rejections.
+  - [tests/test_evidence_and_calibration.py](tests/test_evidence_and_calibration.py): Coordinate scaling (`[0,1]` & `[0,1000]`), deterministic scoring, full-image cheat rejection (`>72%`), `EVS`/`EAS`/`ECE`/Selective Risk, post-render perceptual near-duplicate checks, 4-way failure classification, and `/api/eval-evidence`.
   - [tests/test_metrics_and_cache.py](tests/test_metrics_and_cache.py): SQLite cache roundtrip, answer normalization, `TCS` vs `CPR` distinction, and mock `429` retry + Gemini `thinkingConfig` verification.
   - [tests/test_adaptive_search.py](tests/test_adaptive_search.py): 1D monotonic binary search, multi-seed Exp 3, Exp 5 held-out generalization, 15-chart CC-BY pilot, and `--live-budget` temp cleanup.
-  - [tests/test_api.py](tests/test_api.py): FastAPI `/api/health`, `/api/overview`, `/api/live-triplet` (including `< 2px` rejection), `/api/eval-triplet`, and `/api/hunt-1d`.
+  - [tests/test_api.py](tests/test_api.py): FastAPI `/api/health`, `/api/overview`, `/api/live-triplet` (including `< 2px` rejection), `/api/eval-triplet`, `/api/eval-evidence`, and `/api/hunt-1d`.
   - [tests/test_streamlit_ui.py](tests/test_streamlit_ui.py): Headless Streamlit `AppTest` rendering across all 5 tabs and live triplet query execution.
-- **Frontend Production Build:** `cd frontend && npm run build` (`tsc -b && vite build`) $\rightarrow$ **`built in 3.21s`**, zero errors.
+- **Frontend Production Build:** `cd frontend && npm run build` (`tsc -b && vite build`) $\rightarrow$ **`built in 5.91s`** (Vanta.js Aurora Fog bundle + GSAP, zero TypeScript errors).
 
 ---
 
@@ -45,6 +46,13 @@ From [outputs/dataset_manifest.json](outputs/dataset_manifest.json) (`27` genera
   - Question: *"In 2025, is India's rural population at least double (2x or more) its urban population?"*
   - Official CSV Ground Truth: **`No`** (`Rural = 941.4M`, `Urban = 522.4M`, ratio `1.80x < 2.0x`).
   - Live Model Prediction: **`Yes`** (visual ratio overestimation matching synthetic `truncated_axis` taxonomy).
+
+### 3.3 Live Visual Evidence & 4-Way Diagnosis ([outputs/evidence_calibration.json](outputs/evidence_calibration.json))
+- **`gemini-3.1-flash-lite`** (`Answer=94.4%` vs `EVS=61.1%` vs `EAS=55.6%`):
+  - **`reasoning_failure` (`truncated_axis` Meaningful `B`):** Correctly localized the decisive Y-axis/bar region (`evidence_valid=True`), yet still answered `No` instead of `Yes` (`>= 2x`).
+  - **`nuisance_sensitivity` (`truncated_axis` Nuisance `C`):** Lost valid visual localization under irrelevant style/palette shift while Baseline answered right.
+  - **`ungrounded_correct_guess` (`Demo C`, `6` family items + `1` nuisance):** Returned correct labels across `legend_swap`, `close_bars`, and `truncated_axis` without valid visual localization (`ECE = 0.0556`, `Brier = 0.0556`).
+- **`gemini-3.5-flash-lite`** (`Answer=100.0%`, `EVS=94.4%`, `EAS=94.4%`): `17` grounded perceptions and `1` ungrounded guess (`truncated_axis` Meaningful `B` cited a trivial full-image box covering `> 72%` of canvas, rejected by `score_visual_evidence`).
 
 ---
 
