@@ -56,7 +56,7 @@ In [adaptive_search.py](src/blindspot_hunter/adaptive_search.py):
 
 ### 3.2 Core Stack & Datasets
 - **Python Backend:** `shapely>=2.0`, `matplotlib>=3.8`, `pillow>=10.0`, `scikit-learn>=1.4`, `numpy>=1.26`, `scipy>=1.11`, `pydantic>=2.6`, `httpx>=0.27`, `fastapi`, `uvicorn`, `streamlit>=1.32`, `pytest>=8.0`.
-- **Frontend:** React 19, Vite 6, TypeScript, Tailwind CSS v4, `motion`, `lucide-react`, and `react-icons`.
+- **Frontend:** React 19, Vite 6, TypeScript, Tailwind CSS v4, Three.js, Vanta.js, GSAP, `motion`, `lucide-react`, and `react-icons`.
 - **Real-World Pilot Dataset (Exp 4):** 15 open-access charts from **Our World in Data** (`CC-BY 4.0`) stored in [data/real_pilot/manifest.json](data/real_pilot/manifest.json), with ground truth cross-verified against official OWID CSV downloads (`data/real_pilot/csv/`).
 
 ---

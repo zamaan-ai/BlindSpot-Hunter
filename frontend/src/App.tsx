@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { motion } from 'motion/react';
 import {
   Activity,
@@ -16,6 +18,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { HeroSection } from '@/components/ui/hero-section';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 type TabId = 'overview' | 'studio' | 'boundary' | 'pilot' | 'probe';
 
@@ -38,6 +41,7 @@ const SUBTASKS: Record<string, string[]> = {
 };
 
 export default function App() {
+  const workspaceRef = useRef<HTMLElement | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [modelId, setModelId] = useState<string>('gemini-3.5-flash-lite');
   const [customModel, setCustomModel] = useState<string>('');
@@ -256,6 +260,20 @@ export default function App() {
     },
   ];
 
+  useGSAP(
+    () => {
+      if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      gsap.fromTo(
+        '.lab-stagger',
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power3.out', clearProps: 'transform' },
+      );
+    },
+    { scope: workspaceRef, dependencies: [activeTab] },
+  );
+
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       <HeroSection
@@ -264,7 +282,7 @@ export default function App() {
       />
 
       {/* Main Forensics Workspace */}
-      <main id="lab-workspace" className="mx-auto max-w-7xl px-6 py-14 sm:px-10">
+      <main ref={workspaceRef} id="lab-workspace" className="mx-auto max-w-7xl px-6 py-14 sm:px-10">
         {/* Global Control Bar */}
         <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-3">
@@ -349,13 +367,13 @@ export default function App() {
                 { label: 'Validator Rejections (Exp 1)', value: (manifest?.rejected_candidates || []).length, sub: `Acceptance ${(manifest?.acceptance_rate * 100 || 0).toFixed(1)}%` },
                 { label: 'Real CC-BY Pilot Charts', value: `${pilot?.evaluated_charts ?? 0} / 15`, sub: 'Verified via OWID CSV' },
               ].map((k) => (
-                <div key={k.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+                <SpotlightCard key={k.label} className="lab-stagger p-5">
                   <div className="text-xs font-medium tracking-wide text-zinc-400 uppercase">{k.label}</div>
                   <div className="mt-2 bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-3xl font-light text-transparent">
                     {k.value}
                   </div>
                   <div className="mt-1 text-xs text-zinc-400">{k.sub}</div>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
 
