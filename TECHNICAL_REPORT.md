@@ -1,6 +1,6 @@
 # BlindSpot Hunter — Technical Report
 
-**Track:** Track 2 — Visual Problem & Model Evaluation  
+**Track:** Track 2 — Visual Task Factory (Visual Problem & Model Evaluation)  
 **Event:** Innodata AI Hackathon 2026  
 **System:** Causal Perception Forensics & Adaptive Failure Boundary Discovery
 
