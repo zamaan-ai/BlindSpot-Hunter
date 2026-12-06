@@ -12,6 +12,10 @@
 
 BlindSpot Hunter replaces brittle static accuracy checks with **3-way counterfactual causal triplets** `(Baseline A, Meaningful Intervention B, Nuisance Intervention C)`, **zero-LLM deterministic ground truth** (`shapely` geometry & `matplotlib` charts with bar-top OCR labels omitted), **Gaussian Process Straddle boundary hunting**, and a **15-chart real-world CC-BY transfer pilot** — surfaced through a FastAPI + React interactive forensics lab, Streamlit explorer, and standalone HTML Robustness Atlas.
 
+<p align="center">
+  <img src="docs/screenshots/dashboard_hero_fog.png" alt="BlindSpot Hunter Vanta.js Aurora Fog Hero" width="100%" />
+</p>
+
 ---
 
 ## System Architecture & Process Flow
@@ -46,7 +50,11 @@ Every evaluated family pairs three deterministic renders from a shared seed so m
 
 ## Interactive Live Lab & Robustness Atlas
 
-Inside the React dashboard (`http://localhost:5173`), users and evaluators can inspect Experiment 1–5 metrics, watch Module 3 reject invalid `< 2px` specs live, query real VLM endpoints with bounding-box overlays (`EVS` / `EAS` / `Demo C`), run 1D monotonic boundary bisection, filter the 15 CC-BY real-world charts, and probe custom uploaded PNG/JPG diagrams.
+Inside the React dashboard (`http://localhost:5173`), users and evaluators can inspect Experiment 1–5 metrics, watch Module 3 reject invalid `< 2px` specs live, query real VLM endpoints in real time, run 1D monotonic boundary bisection, filter the 15 CC-BY real-world charts, and probe custom uploaded PNG/JPG diagrams.
+
+| Overview Metrics (`Exp 1–5`) | Live Evidence Overlay & Demo C Detection (`EVS / EAS / ECE`) |
+| :---: | :---: |
+| <img src="docs/screenshots/dashboard_overview.png" width="420" alt="Dashboard Overview Metrics"/> | <img src="docs/screenshots/dashboard_evidence_overlay.png" width="420" alt="Live Evidence Overlay & Demo C Detection"/> |
 
 ---
 
@@ -170,6 +178,7 @@ blindspot-hunter/
 ├── data/real_pilot/              # 15 CC-BY OWID PNG charts + verified CSV data
 ├── outputs/                      # Pre-generated live Experiment 1-5 JSONs, PNGs & HTML Atlas
 ├── docs/diagrams/                # System architecture & closed-loop process flow diagrams
+├── docs/screenshots/             # Live React dashboard & evidence overlay screenshots
 ├── tests/                        # 19 unit & integration tests (backend, evidence, API, Streamlit)
 ├── TECHNICAL_REPORT.md           # Design choices, variation strategy & measured findings
 ├── VALIDATION_EVIDENCE.md        # Validator rejection logs, live failures & engineering fixes
