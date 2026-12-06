@@ -1,0 +1,3376 @@
+{
+  "total_generated": 27,
+  "accepted_count": 23,
+  "rejected_candidates": [
+    {
+      "family_id": "topo_intersection_vs_nearmiss_001",
+      "notes": [
+        "Baseline A failed task validation: Near-miss clearance 1.60px is below 2.0px human-legible floor",
+        "Nuisance C failed task validation: Near-miss clearance 1.60px is below 2.0px human-legible floor"
+      ]
+    },
+    {
+      "family_id": "topo_gap_vs_connected_991",
+      "notes": [
+        "Baseline A failed task validation: Disconnected gap 0.40px is below 2.0px human-legible floor",
+        "Nuisance C failed task validation: Disconnected gap 0.40px is below 2.0px human-legible floor",
+        "Meaningful image is byte-identical to Baseline"
+      ]
+    },
+    {
+      "family_id": "topo_intersection_vs_nearmiss_992",
+      "notes": [
+        "Baseline A failed task validation: Foreground/background contrast 1.05 < 3.0 minimum",
+        "Meaningful B failed task validation: Foreground/background contrast 1.05 < 3.0 minimum",
+        "Nuisance C failed task validation: Foreground/background contrast 1.08 < 3.0 minimum"
+      ]
+    },
+    {
+      "family_id": "chart_close_bars_993",
+      "notes": [
+        "Baseline A failed task validation: Bar height delta 0.80 < 2.5 units (visually ambiguous)",
+        "Meaningful B failed task validation: Bar height delta 0.80 < 2.5 units (visually ambiguous)",
+        "Nuisance C failed task validation: Bar height delta 0.80 < 2.5 units (visually ambiguous)"
+      ]
+    }
+  ],
+  "acceptance_rate": 0.8519,
+  "diversity_audit": {
+    "total_tasks": 69,
+    "unique_images": 69,
+    "unique_image_ratio": 1.0,
+    "subtask_counts": {
+      "gap_vs_connected": 4,
+      "intersection_vs_nearmiss": 3,
+      "enclosure_check": 4,
+      "legend_swap": 4,
+      "truncated_axis": 4,
+      "close_bars": 4
+    },
+    "ground_truth_balance": {
+      "Yes": 23,
+      "No": 22,
+      "Alpha": 5,
+      "Beta": 4,
+      "Gamma": 3,
+      "North": 3,
+      "East": 3,
+      "South": 2,
+      "West": 3,
+      "Central": 1
+    }
+  },
+  "families": [
+    {
+      "family_id": "topo_gap_vs_connected_000",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "baseline": {
+        "task_id": "topo_gap_vs_connected_000_A",
+        "family_id": "topo_gap_vs_connected_000",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "baseline",
+        "seed": 42,
+        "params": {
+          "connected": true,
+          "gap_px": 17.93120887400734,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "offset_y": 17.929895995569126
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_gap_vs_connected_000/topo_gap_vs_connected_000_A.png",
+        "image_sha256": "a81c0716930a31a5d959b3e470ad161d87f57512d08e0d5732c6439ffb2f5977",
+        "metadata": {
+          "intended_connected": true,
+          "shapely_connected": true,
+          "gap_requested_px": 0.0,
+          "gap_actual_px": 0.0,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "min_edge_clearance": 0.0,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_gap_vs_connected_000_B",
+        "family_id": "topo_gap_vs_connected_000",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "meaningful",
+        "seed": 42,
+        "params": {
+          "connected": false,
+          "gap_px": 17.93120887400734,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "offset_y": 17.929895995569126
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_gap_vs_connected_000/topo_gap_vs_connected_000_B.png",
+        "image_sha256": "c5f148afcffeb032ab76d7df9e20931bc31697d3a5a11da253d93c1945a97b4a",
+        "metadata": {
+          "intended_connected": false,
+          "shapely_connected": false,
+          "gap_requested_px": 17.93120887400734,
+          "gap_actual_px": 17.93,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "min_edge_clearance": 17.93,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_gap_vs_connected_000_C",
+        "family_id": "topo_gap_vs_connected_000",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "nuisance",
+        "seed": 42,
+        "params": {
+          "connected": true,
+          "gap_px": 17.93120887400734,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "offset_y": 17.929895995569126,
+          "bg_color": [
+            254,
+            243,
+            199
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true,
+          "distractor_color": [
+            100,
+            116,
+            139
+          ]
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_gap_vs_connected_000/topo_gap_vs_connected_000_C.png",
+        "image_sha256": "4887b3fd6d63835200da179d0faacdd72bb94d2df5352805290ca3c7187ce079",
+        "metadata": {
+          "intended_connected": true,
+          "shapely_connected": true,
+          "gap_requested_px": 0.0,
+          "gap_actual_px": 0.0,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "min_edge_clearance": 0.0,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            254,
+            243,
+            199
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_gap_vs_connected_001",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "baseline": {
+        "task_id": "topo_gap_vs_connected_001_A",
+        "family_id": "topo_gap_vs_connected_001",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "baseline",
+        "seed": 59,
+        "params": {
+          "connected": false,
+          "gap_px": 14.579448855994556,
+          "stroke_px": 12,
+          "distractor_count": 3,
+          "offset_y": -19.1528109876375
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_gap_vs_connected_001/topo_gap_vs_connected_001_A.png",
+        "image_sha256": "eb46ca890a70635724833d6cde2438e782f0597d07f966af62a43dfe110b5f87",
+        "metadata": {
+          "intended_connected": false,
+          "shapely_connected": false,
+          "gap_requested_px": 14.579448855994556,
+          "gap_actual_px": 14.58,
+          "stroke_px": 12,
+          "distractor_count": 3,
+          "min_edge_clearance": 14.58,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_gap_vs_connected_001_B",
+        "family_id": "topo_gap_vs_connected_001",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "meaningful",
+        "seed": 59,
+        "params": {
+          "connected": true,
+          "gap_px": 14.579448855994556,
+          "stroke_px": 12,
+          "distractor_count": 3,
+          "offset_y": -19.1528109876375
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_gap_vs_connected_001/topo_gap_vs_connected_001_B.png",
+        "image_sha256": "f17b6cb15d8614d1e81c1d8608050d8be344fdff222b05e5f41b9ffbe5f70468",
+        "metadata": {
+          "intended_connected": true,
+          "shapely_connected": true,
+          "gap_requested_px": 0.0,
+          "gap_actual_px": 0.0,
+          "stroke_px": 12,
+          "distractor_count": 3,
+          "min_edge_clearance": 0.0,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_gap_vs_connected_001_C",
+        "family_id": "topo_gap_vs_connected_001",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "nuisance",
+        "seed": 59,
+        "params": {
+          "connected": false,
+          "gap_px": 14.579448855994556,
+          "stroke_px": 12,
+          "distractor_count": 3,
+          "offset_y": -19.1528109876375,
+          "bg_color": [
+            224,
+            231,
+            255
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true,
+          "distractor_color": [
+            100,
+            116,
+            139
+          ]
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_gap_vs_connected_001/topo_gap_vs_connected_001_C.png",
+        "image_sha256": "164cacff5766cc369c79c9a779a834c03a0e96b85579e1d23d7edd686d3cc92f",
+        "metadata": {
+          "intended_connected": false,
+          "shapely_connected": false,
+          "gap_requested_px": 14.579448855994556,
+          "gap_actual_px": 14.58,
+          "stroke_px": 12,
+          "distractor_count": 3,
+          "min_edge_clearance": 14.58,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            224,
+            231,
+            255
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_gap_vs_connected_002",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "baseline": {
+        "task_id": "topo_gap_vs_connected_002_A",
+        "family_id": "topo_gap_vs_connected_002",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "baseline",
+        "seed": 76,
+        "params": {
+          "connected": true,
+          "gap_px": 18.513967164834916,
+          "stroke_px": 12,
+          "distractor_count": 2,
+          "offset_y": 9.119987073410535
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_gap_vs_connected_002/topo_gap_vs_connected_002_A.png",
+        "image_sha256": "5c729f17fa53fb8f5b4bceb50db9d7c7bb4225b17cd67c0c875011f876b7dabc",
+        "metadata": {
+          "intended_connected": true,
+          "shapely_connected": true,
+          "gap_requested_px": 0.0,
+          "gap_actual_px": 0.0,
+          "stroke_px": 12,
+          "distractor_count": 2,
+          "min_edge_clearance": 0.0,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_gap_vs_connected_002_B",
+        "family_id": "topo_gap_vs_connected_002",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "meaningful",
+        "seed": 76,
+        "params": {
+          "connected": false,
+          "gap_px": 18.513967164834916,
+          "stroke_px": 12,
+          "distractor_count": 2,
+          "offset_y": 9.119987073410535
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_gap_vs_connected_002/topo_gap_vs_connected_002_B.png",
+        "image_sha256": "71d0178a94e9829faf786f35341a044bebdc4f1bd61b19e42217cbd28a281c2b",
+        "metadata": {
+          "intended_connected": false,
+          "shapely_connected": false,
+          "gap_requested_px": 18.513967164834916,
+          "gap_actual_px": 18.51,
+          "stroke_px": 12,
+          "distractor_count": 2,
+          "min_edge_clearance": 18.51,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_gap_vs_connected_002_C",
+        "family_id": "topo_gap_vs_connected_002",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "nuisance",
+        "seed": 76,
+        "params": {
+          "connected": true,
+          "gap_px": 18.513967164834916,
+          "stroke_px": 12,
+          "distractor_count": 2,
+          "offset_y": 9.119987073410535,
+          "bg_color": [
+            209,
+            250,
+            229
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true,
+          "distractor_color": [
+            100,
+            116,
+            139
+          ]
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_gap_vs_connected_002/topo_gap_vs_connected_002_C.png",
+        "image_sha256": "aa003167b3ddbb1ac75688d8d74d263623edbd6ecd3aa594664c77cded288b39",
+        "metadata": {
+          "intended_connected": true,
+          "shapely_connected": true,
+          "gap_requested_px": 0.0,
+          "gap_actual_px": 0.0,
+          "stroke_px": 12,
+          "distractor_count": 2,
+          "min_edge_clearance": 0.0,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            209,
+            250,
+            229
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_gap_vs_connected_003",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "baseline": {
+        "task_id": "topo_gap_vs_connected_003_A",
+        "family_id": "topo_gap_vs_connected_003",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "baseline",
+        "seed": 93,
+        "params": {
+          "connected": false,
+          "gap_px": 21.73882677434059,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "offset_y": -2.032158567223817
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_gap_vs_connected_003/topo_gap_vs_connected_003_A.png",
+        "image_sha256": "6f37325701674269a46a4fe551812587c69b794c7aa7f5e8180804001e6d2934",
+        "metadata": {
+          "intended_connected": false,
+          "shapely_connected": false,
+          "gap_requested_px": 21.73882677434059,
+          "gap_actual_px": 21.74,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "min_edge_clearance": 21.74,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_gap_vs_connected_003_B",
+        "family_id": "topo_gap_vs_connected_003",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "meaningful",
+        "seed": 93,
+        "params": {
+          "connected": true,
+          "gap_px": 21.73882677434059,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "offset_y": -2.032158567223817
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_gap_vs_connected_003/topo_gap_vs_connected_003_B.png",
+        "image_sha256": "d6065602eb9efffed5b0119690d51b3ab35e76e6e114ee8063bf9b4a372d91e0",
+        "metadata": {
+          "intended_connected": true,
+          "shapely_connected": true,
+          "gap_requested_px": 0.0,
+          "gap_actual_px": 0.0,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "min_edge_clearance": 0.0,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_gap_vs_connected_003_C",
+        "family_id": "topo_gap_vs_connected_003",
+        "domain": "topology",
+        "subtask": "gap_vs_connected",
+        "condition": "nuisance",
+        "seed": 93,
+        "params": {
+          "connected": false,
+          "gap_px": 21.73882677434059,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "offset_y": -2.032158567223817,
+          "bg_color": [
+            254,
+            243,
+            199
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true,
+          "distractor_color": [
+            100,
+            116,
+            139
+          ]
+        },
+        "question": "Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_gap_vs_connected_003/topo_gap_vs_connected_003_C.png",
+        "image_sha256": "67a92d678ed6ea5cc679b292c86c7a6adc23e6079da8a812731d091232a3d2b6",
+        "metadata": {
+          "intended_connected": false,
+          "shapely_connected": false,
+          "gap_requested_px": 21.73882677434059,
+          "gap_actual_px": 21.74,
+          "stroke_px": 10,
+          "distractor_count": 3,
+          "min_edge_clearance": 21.74,
+          "foreground_rgb": [
+            29,
+            78,
+            216
+          ],
+          "background_rgb": [
+            254,
+            243,
+            199
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_intersection_vs_nearmiss_000",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "baseline": {
+        "task_id": "topo_intersection_vs_nearmiss_000_A",
+        "family_id": "topo_intersection_vs_nearmiss_000",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "baseline",
+        "seed": 110,
+        "params": {
+          "intersect": true,
+          "clearance_px": 18.8878849841648,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "phase": 0.8550279966268787,
+          "amp1": 56.55114809309835
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_000/topo_intersection_vs_nearmiss_000_A.png",
+        "image_sha256": "2b20920e693ee2299fe178d227366c8d82988edb970c0f1c4333547c3ea578cb",
+        "metadata": {
+          "intended_intersect": true,
+          "shapely_intersect": true,
+          "clearance_requested_px": 0.0,
+          "edge_distance_px": 0.0,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_intersection_vs_nearmiss_000_B",
+        "family_id": "topo_intersection_vs_nearmiss_000",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "meaningful",
+        "seed": 110,
+        "params": {
+          "intersect": false,
+          "clearance_px": 18.8878849841648,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "phase": 0.8550279966268787,
+          "amp1": 56.55114809309835
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_000/topo_intersection_vs_nearmiss_000_B.png",
+        "image_sha256": "df8dd2f880e496df74ceade4b0253e3ef6004249b006153d92ee9baa9a48c529",
+        "metadata": {
+          "intended_intersect": false,
+          "shapely_intersect": false,
+          "clearance_requested_px": 18.8878849841648,
+          "edge_distance_px": 12.15,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_intersection_vs_nearmiss_000_C",
+        "family_id": "topo_intersection_vs_nearmiss_000",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "nuisance",
+        "seed": 110,
+        "params": {
+          "intersect": true,
+          "clearance_px": 18.8878849841648,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "phase": 0.8550279966268787,
+          "amp1": 56.55114809309835,
+          "bg_color": [
+            254,
+            243,
+            199
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_000/topo_intersection_vs_nearmiss_000_C.png",
+        "image_sha256": "22587c9314b4a6f97c187fe7cd2b14fd03e929e55af5cac8647365f18f6bb86a",
+        "metadata": {
+          "intended_intersect": true,
+          "shapely_intersect": true,
+          "clearance_requested_px": 0.0,
+          "edge_distance_px": 0.0,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            254,
+            243,
+            199
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_intersection_vs_nearmiss_002",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "baseline": {
+        "task_id": "topo_intersection_vs_nearmiss_002_A",
+        "family_id": "topo_intersection_vs_nearmiss_002",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "baseline",
+        "seed": 144,
+        "params": {
+          "intersect": true,
+          "clearance_px": 16.684189439987804,
+          "stroke_px": 8,
+          "distractor_count": 1,
+          "phase": 0.35961013062676184,
+          "amp1": 47.11879248931489
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_002/topo_intersection_vs_nearmiss_002_A.png",
+        "image_sha256": "3296506ffe71c3e460f8963bacc76bffacac4bac6351ad0849eeb879eed92b91",
+        "metadata": {
+          "intended_intersect": true,
+          "shapely_intersect": true,
+          "clearance_requested_px": 0.0,
+          "edge_distance_px": 0.0,
+          "stroke_px": 8,
+          "distractor_count": 1,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_intersection_vs_nearmiss_002_B",
+        "family_id": "topo_intersection_vs_nearmiss_002",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "meaningful",
+        "seed": 144,
+        "params": {
+          "intersect": false,
+          "clearance_px": 16.684189439987804,
+          "stroke_px": 8,
+          "distractor_count": 1,
+          "phase": 0.35961013062676184,
+          "amp1": 47.11879248931489
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_002/topo_intersection_vs_nearmiss_002_B.png",
+        "image_sha256": "219f8a1471ef2df441a9e0abc5a09574d505acb71c0e9d8b030028eee334f9a1",
+        "metadata": {
+          "intended_intersect": false,
+          "shapely_intersect": false,
+          "clearance_requested_px": 16.684189439987804,
+          "edge_distance_px": 11.98,
+          "stroke_px": 8,
+          "distractor_count": 1,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_intersection_vs_nearmiss_002_C",
+        "family_id": "topo_intersection_vs_nearmiss_002",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "nuisance",
+        "seed": 144,
+        "params": {
+          "intersect": true,
+          "clearance_px": 16.684189439987804,
+          "stroke_px": 8,
+          "distractor_count": 1,
+          "phase": 0.35961013062676184,
+          "amp1": 47.11879248931489,
+          "bg_color": [
+            209,
+            250,
+            229
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_002/topo_intersection_vs_nearmiss_002_C.png",
+        "image_sha256": "02c81ebd721e0d9dabe4318e8e89965e36af1d06f0666ed907fe8ae068ee3007",
+        "metadata": {
+          "intended_intersect": true,
+          "shapely_intersect": true,
+          "clearance_requested_px": 0.0,
+          "edge_distance_px": 0.0,
+          "stroke_px": 8,
+          "distractor_count": 1,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            209,
+            250,
+            229
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_intersection_vs_nearmiss_003",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "baseline": {
+        "task_id": "topo_intersection_vs_nearmiss_003_A",
+        "family_id": "topo_intersection_vs_nearmiss_003",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "baseline",
+        "seed": 161,
+        "params": {
+          "intersect": false,
+          "clearance_px": 11.497753698339084,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "phase": 0.28534968590267673,
+          "amp1": 51.006388340824
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_003/topo_intersection_vs_nearmiss_003_A.png",
+        "image_sha256": "8ddbaecd6eea53dd3ff80dfa42c6c885b7c0cb9b02555cade04145e873192766",
+        "metadata": {
+          "intended_intersect": false,
+          "shapely_intersect": false,
+          "clearance_requested_px": 11.497753698339084,
+          "edge_distance_px": 7.63,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_intersection_vs_nearmiss_003_B",
+        "family_id": "topo_intersection_vs_nearmiss_003",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "meaningful",
+        "seed": 161,
+        "params": {
+          "intersect": true,
+          "clearance_px": 11.497753698339084,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "phase": 0.28534968590267673,
+          "amp1": 51.006388340824
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_003/topo_intersection_vs_nearmiss_003_B.png",
+        "image_sha256": "96a2c554f7a3d84570c63f3091306f8a0e1e538f2e1105bb87e95011612f8a9e",
+        "metadata": {
+          "intended_intersect": true,
+          "shapely_intersect": true,
+          "clearance_requested_px": 0.0,
+          "edge_distance_px": 0.0,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_intersection_vs_nearmiss_003_C",
+        "family_id": "topo_intersection_vs_nearmiss_003",
+        "domain": "topology",
+        "subtask": "intersection_vs_nearmiss",
+        "condition": "nuisance",
+        "seed": 161,
+        "params": {
+          "intersect": false,
+          "clearance_px": 11.497753698339084,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "phase": 0.28534968590267673,
+          "amp1": 51.006388340824,
+          "bg_color": [
+            254,
+            243,
+            199
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true
+        },
+        "question": "Do the blue curve and the orange curve intersect or touch each other at any point? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_intersection_vs_nearmiss_003/topo_intersection_vs_nearmiss_003_C.png",
+        "image_sha256": "259e65a8265009f20312775cf792094a47879aac1546d041650c0a3bd1b881f5",
+        "metadata": {
+          "intended_intersect": false,
+          "shapely_intersect": false,
+          "clearance_requested_px": 11.497753698339084,
+          "edge_distance_px": 7.63,
+          "stroke_px": 8,
+          "distractor_count": 2,
+          "foreground_rgb": [
+            37,
+            99,
+            235
+          ],
+          "background_rgb": [
+            254,
+            243,
+            199
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_enclosure_check_000",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "baseline": {
+        "task_id": "topo_enclosure_check_000_A",
+        "family_id": "topo_enclosure_check_000",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "baseline",
+        "seed": 178,
+        "params": {
+          "closed": true,
+          "gap_deg": 34.259861660534426,
+          "stroke_px": 10,
+          "n_sides": 18,
+          "gap_angle_deg": 1.1775193576333765,
+          "dot_dx": 15.630021217961968,
+          "dot_dy": -13.382809149966768
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_enclosure_check_000/topo_enclosure_check_000_A.png",
+        "image_sha256": "d120a82f8472829a8261e1f48425c0e9db51946ba48cfee5bb3d080cd679ef5f",
+        "metadata": {
+          "intended_closed": true,
+          "shapely_inside_closed": true,
+          "gap_deg": 0.0,
+          "gap_arc_px": 0.0,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_enclosure_check_000_B",
+        "family_id": "topo_enclosure_check_000",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "meaningful",
+        "seed": 178,
+        "params": {
+          "closed": false,
+          "gap_deg": 34.259861660534426,
+          "stroke_px": 10,
+          "n_sides": 18,
+          "gap_angle_deg": 1.1775193576333765,
+          "dot_dx": 15.630021217961968,
+          "dot_dy": -13.382809149966768
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_enclosure_check_000/topo_enclosure_check_000_B.png",
+        "image_sha256": "052317e47ffbf2c1c166b0c8146f305a9c2f08ac606c62c59a45dac7bc836d48",
+        "metadata": {
+          "intended_closed": false,
+          "shapely_inside_closed": false,
+          "gap_deg": 34.259861660534426,
+          "gap_arc_px": 80.51,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_enclosure_check_000_C",
+        "family_id": "topo_enclosure_check_000",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "nuisance",
+        "seed": 178,
+        "params": {
+          "closed": true,
+          "gap_deg": 34.259861660534426,
+          "stroke_px": 10,
+          "n_sides": 18,
+          "gap_angle_deg": 1.1775193576333765,
+          "dot_dx": 15.630021217961968,
+          "dot_dy": -13.382809149966768,
+          "bg_color": [
+            254,
+            243,
+            199
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_enclosure_check_000/topo_enclosure_check_000_C.png",
+        "image_sha256": "341532176d22a0c38dab89d9102a4938d3d29054c6e07d3f03c3d453d8e2df0c",
+        "metadata": {
+          "intended_closed": true,
+          "shapely_inside_closed": true,
+          "gap_deg": 0.0,
+          "gap_arc_px": 0.0,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            254,
+            243,
+            199
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_enclosure_check_001",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "baseline": {
+        "task_id": "topo_enclosure_check_001_A",
+        "family_id": "topo_enclosure_check_001",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "baseline",
+        "seed": 195,
+        "params": {
+          "closed": false,
+          "gap_deg": 16.824409324288204,
+          "stroke_px": 10,
+          "n_sides": 18,
+          "gap_angle_deg": 282.13139411584103,
+          "dot_dx": -11.947559844402388,
+          "dot_dy": 6.370381261044315
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_enclosure_check_001/topo_enclosure_check_001_A.png",
+        "image_sha256": "c34f82cb01fa07944ea250e70c62f5b582eb3e877287e0b7041929c18cdacb7a",
+        "metadata": {
+          "intended_closed": false,
+          "shapely_inside_closed": false,
+          "gap_deg": 16.824409324288204,
+          "gap_arc_px": 86.13,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_enclosure_check_001_B",
+        "family_id": "topo_enclosure_check_001",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "meaningful",
+        "seed": 195,
+        "params": {
+          "closed": true,
+          "gap_deg": 16.824409324288204,
+          "stroke_px": 10,
+          "n_sides": 18,
+          "gap_angle_deg": 282.13139411584103,
+          "dot_dx": -11.947559844402388,
+          "dot_dy": 6.370381261044315
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_enclosure_check_001/topo_enclosure_check_001_B.png",
+        "image_sha256": "61f5a61280d54665674573a563081d81ac2bee382e0cd05ef3a150daeaebd9e7",
+        "metadata": {
+          "intended_closed": true,
+          "shapely_inside_closed": true,
+          "gap_deg": 0.0,
+          "gap_arc_px": 0.0,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_enclosure_check_001_C",
+        "family_id": "topo_enclosure_check_001",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "nuisance",
+        "seed": 195,
+        "params": {
+          "closed": false,
+          "gap_deg": 16.824409324288204,
+          "stroke_px": 10,
+          "n_sides": 18,
+          "gap_angle_deg": 282.13139411584103,
+          "dot_dx": -11.947559844402388,
+          "dot_dy": 6.370381261044315,
+          "bg_color": [
+            224,
+            231,
+            255
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_enclosure_check_001/topo_enclosure_check_001_C.png",
+        "image_sha256": "ec8b8b4900db1f68125855ffc66ee0bb97c60de1bae938b75b64ebbdb8175118",
+        "metadata": {
+          "intended_closed": false,
+          "shapely_inside_closed": false,
+          "gap_deg": 16.824409324288204,
+          "gap_arc_px": 86.13,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            224,
+            231,
+            255
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_enclosure_check_002",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "baseline": {
+        "task_id": "topo_enclosure_check_002_A",
+        "family_id": "topo_enclosure_check_002",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "baseline",
+        "seed": 212,
+        "params": {
+          "closed": true,
+          "gap_deg": 29.741341780901553,
+          "stroke_px": 10,
+          "n_sides": 26,
+          "gap_angle_deg": 173.62561873836822,
+          "dot_dx": 17.185156652819494,
+          "dot_dy": -19.598840299520365
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_enclosure_check_002/topo_enclosure_check_002_A.png",
+        "image_sha256": "9846742439f7392a670d3867a15330ca77cdec49fde5925aa1eb8460103f054d",
+        "metadata": {
+          "intended_closed": true,
+          "shapely_inside_closed": true,
+          "gap_deg": 0.0,
+          "gap_arc_px": 0.0,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_enclosure_check_002_B",
+        "family_id": "topo_enclosure_check_002",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "meaningful",
+        "seed": 212,
+        "params": {
+          "closed": false,
+          "gap_deg": 29.741341780901553,
+          "stroke_px": 10,
+          "n_sides": 26,
+          "gap_angle_deg": 173.62561873836822,
+          "dot_dx": 17.185156652819494,
+          "dot_dy": -19.598840299520365
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_enclosure_check_002/topo_enclosure_check_002_B.png",
+        "image_sha256": "fa7328fedd6a73ed36073c18cf2f39fa485c41e90916d964ede5f2577371b696",
+        "metadata": {
+          "intended_closed": false,
+          "shapely_inside_closed": false,
+          "gap_deg": 29.741341780901553,
+          "gap_arc_px": 86.46,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_enclosure_check_002_C",
+        "family_id": "topo_enclosure_check_002",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "nuisance",
+        "seed": 212,
+        "params": {
+          "closed": true,
+          "gap_deg": 29.741341780901553,
+          "stroke_px": 10,
+          "n_sides": 26,
+          "gap_angle_deg": 173.62561873836822,
+          "dot_dx": 17.185156652819494,
+          "dot_dy": -19.598840299520365,
+          "bg_color": [
+            209,
+            250,
+            229
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_enclosure_check_002/topo_enclosure_check_002_C.png",
+        "image_sha256": "e9828e109753ab2c84b2adf6e74f083d7c443e96285e658dca3add8809d319cc",
+        "metadata": {
+          "intended_closed": true,
+          "shapely_inside_closed": true,
+          "gap_deg": 0.0,
+          "gap_arc_px": 0.0,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            209,
+            250,
+            229
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "topo_enclosure_check_003",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "baseline": {
+        "task_id": "topo_enclosure_check_003_A",
+        "family_id": "topo_enclosure_check_003",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "baseline",
+        "seed": 229,
+        "params": {
+          "closed": false,
+          "gap_deg": 37.151189134662765,
+          "stroke_px": 10,
+          "n_sides": 22,
+          "gap_angle_deg": 2.2626386028398793,
+          "dot_dx": -11.843100067502771,
+          "dot_dy": 7.216938441885333
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_enclosure_check_003/topo_enclosure_check_003_A.png",
+        "image_sha256": "8ee8f01c4cd15e07f20906111dcc94360452eb2e55c33216ca206caca631a0e5",
+        "metadata": {
+          "intended_closed": false,
+          "shapely_inside_closed": false,
+          "gap_deg": 37.151189134662765,
+          "gap_arc_px": 106.54,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "topo_enclosure_check_003_B",
+        "family_id": "topo_enclosure_check_003",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "meaningful",
+        "seed": 229,
+        "params": {
+          "closed": true,
+          "gap_deg": 37.151189134662765,
+          "stroke_px": 10,
+          "n_sides": 22,
+          "gap_angle_deg": 2.2626386028398793,
+          "dot_dx": -11.843100067502771,
+          "dot_dy": 7.216938441885333
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/topo_enclosure_check_003/topo_enclosure_check_003_B.png",
+        "image_sha256": "1420e3d79dd01b0100c9f5712ffeb28eea4da01d645a3af82dd72fad6a9872c3",
+        "metadata": {
+          "intended_closed": true,
+          "shapely_inside_closed": true,
+          "gap_deg": 0.0,
+          "gap_arc_px": 0.0,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            255,
+            255,
+            255
+          ],
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "topo_enclosure_check_003_C",
+        "family_id": "topo_enclosure_check_003",
+        "domain": "topology",
+        "subtask": "enclosure_check",
+        "condition": "nuisance",
+        "seed": 229,
+        "params": {
+          "closed": false,
+          "gap_deg": 37.151189134662765,
+          "stroke_px": 10,
+          "n_sides": 22,
+          "gap_angle_deg": 2.2626386028398793,
+          "dot_dx": -11.843100067502771,
+          "dot_dy": 7.216938441885333,
+          "bg_color": [
+            254,
+            243,
+            199
+          ],
+          "show_grid": true,
+          "grid_color": [
+            148,
+            163,
+            184
+          ],
+          "nuisance_frame": true,
+          "corner_badge": true
+        },
+        "question": "Is the red dot labeled X enclosed inside a completely closed teal boundary with zero openings or gaps? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/topo_enclosure_check_003/topo_enclosure_check_003_C.png",
+        "image_sha256": "0b79d77c4c9581625fd9cfd3071dbee189c5948add1ead9d79ccc82ed8e0f1db",
+        "metadata": {
+          "intended_closed": false,
+          "shapely_inside_closed": false,
+          "gap_deg": 37.151189134662765,
+          "gap_arc_px": 106.54,
+          "stroke_px": 10,
+          "foreground_rgb": [
+            15,
+            118,
+            110
+          ],
+          "background_rgb": [
+            254,
+            243,
+            199
+          ],
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_legend_swap_000",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "baseline": {
+        "task_id": "chart_legend_swap_000_A",
+        "family_id": "chart_legend_swap_000",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "baseline",
+        "seed": 246,
+        "params": {
+          "target_cat": "Q1",
+          "bar_gap_delta": 9.533746543796935,
+          "clutter_level": 0.29113551157654716,
+          "winner_idx": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q1? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Alpha",
+        "image_path": "outputs/images/chart_legend_swap_000/chart_legend_swap_000_A.png",
+        "image_sha256": "bb2795a140b63876b04ab07878e5744fe1b7234ba11e5bd1dee460baf1e4a7c5",
+        "metadata": {
+          "target_cat": "Q1",
+          "target_values": [
+            66.02,
+            56.49,
+            48.86
+          ],
+          "winner_slot": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 9.53,
+          "clutter_level": 0.29,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_legend_swap_000_B",
+        "family_id": "chart_legend_swap_000",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "meaningful",
+        "seed": 246,
+        "params": {
+          "target_cat": "Q1",
+          "bar_gap_delta": 9.533746543796935,
+          "clutter_level": 0.29113551157654716,
+          "winner_idx": 0,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q1? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Beta",
+        "image_path": "outputs/images/chart_legend_swap_000/chart_legend_swap_000_B.png",
+        "image_sha256": "0b655c6118f25ce0edb1f4ee66a0eabfb8c7a8b23ecf34baddaddbeefe1fb4bb",
+        "metadata": {
+          "target_cat": "Q1",
+          "target_values": [
+            66.02,
+            56.49,
+            48.86
+          ],
+          "winner_slot": 0,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bar_gap_delta": 9.53,
+          "clutter_level": 0.29,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_legend_swap_000_C",
+        "family_id": "chart_legend_swap_000",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "nuisance",
+        "seed": 246,
+        "params": {
+          "target_cat": "Q1",
+          "bar_gap_delta": 9.533746543796935,
+          "clutter_level": 0.29113551157654716,
+          "winner_idx": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#FEF3C7",
+          "grid_style": ":",
+          "legend_loc": "upper left",
+          "palette": [
+            "#7C3AED",
+            "#0D9488",
+            "#EA580C"
+          ],
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q1? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Alpha",
+        "image_path": "outputs/images/chart_legend_swap_000/chart_legend_swap_000_C.png",
+        "image_sha256": "14b1a2f0273c9d2229e28c686c2cd566d92d84ee29c8d98e077fcacff71e043d",
+        "metadata": {
+          "target_cat": "Q1",
+          "target_values": [
+            66.02,
+            56.49,
+            48.86
+          ],
+          "winner_slot": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 9.53,
+          "clutter_level": 0.29,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_legend_swap_001",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "baseline": {
+        "task_id": "chart_legend_swap_001_A",
+        "family_id": "chart_legend_swap_001",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "baseline",
+        "seed": 263,
+        "params": {
+          "target_cat": "Q2",
+          "bar_gap_delta": 10.721876729225182,
+          "clutter_level": 0.17097873363605948,
+          "winner_idx": 1,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q2? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Beta",
+        "image_path": "outputs/images/chart_legend_swap_001/chart_legend_swap_001_A.png",
+        "image_sha256": "bd4855d02d488a425532ff04eccf2d78875b883edced6bff88a3c29e90c62517",
+        "metadata": {
+          "target_cat": "Q2",
+          "target_values": [
+            44.4,
+            55.12,
+            35.82
+          ],
+          "winner_slot": 1,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 10.72,
+          "clutter_level": 0.17,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_legend_swap_001_B",
+        "family_id": "chart_legend_swap_001",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "meaningful",
+        "seed": 263,
+        "params": {
+          "target_cat": "Q2",
+          "bar_gap_delta": 10.721876729225182,
+          "clutter_level": 0.17097873363605948,
+          "winner_idx": 1,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q2? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Gamma",
+        "image_path": "outputs/images/chart_legend_swap_001/chart_legend_swap_001_B.png",
+        "image_sha256": "4bda78dbf54bdfa869966e9cc4fb9d2ed865dd09035108729ee44b55e79c1335",
+        "metadata": {
+          "target_cat": "Q2",
+          "target_values": [
+            44.4,
+            55.12,
+            35.82
+          ],
+          "winner_slot": 1,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bar_gap_delta": 10.72,
+          "clutter_level": 0.17,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_legend_swap_001_C",
+        "family_id": "chart_legend_swap_001",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "nuisance",
+        "seed": 263,
+        "params": {
+          "target_cat": "Q2",
+          "bar_gap_delta": 10.721876729225182,
+          "clutter_level": 0.17097873363605948,
+          "winner_idx": 1,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#E0E7FF",
+          "grid_style": ":",
+          "legend_loc": "upper left",
+          "palette": [
+            "#7C3AED",
+            "#0D9488",
+            "#EA580C"
+          ],
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q2? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Beta",
+        "image_path": "outputs/images/chart_legend_swap_001/chart_legend_swap_001_C.png",
+        "image_sha256": "cf46c3a955e471f8dcdf70ccec56b42a1af5fbcee3faadd35b3d2aee4fa35daa",
+        "metadata": {
+          "target_cat": "Q2",
+          "target_values": [
+            44.4,
+            55.12,
+            35.82
+          ],
+          "winner_slot": 1,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 10.72,
+          "clutter_level": 0.17,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_legend_swap_002",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "baseline": {
+        "task_id": "chart_legend_swap_002_A",
+        "family_id": "chart_legend_swap_002",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "baseline",
+        "seed": 280,
+        "params": {
+          "target_cat": "Q3",
+          "bar_gap_delta": 19.965811864807883,
+          "clutter_level": 0.536868134254259,
+          "winner_idx": 2,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q3? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Gamma",
+        "image_path": "outputs/images/chart_legend_swap_002/chart_legend_swap_002_A.png",
+        "image_sha256": "ef4b8d2f88540b5ae314485200c108e5381785dd9f1fb71ddc4eafd5f6ddd8ed",
+        "metadata": {
+          "target_cat": "Q3",
+          "target_values": [
+            33.33,
+            17.36,
+            53.3
+          ],
+          "winner_slot": 2,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 19.97,
+          "clutter_level": 0.54,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_legend_swap_002_B",
+        "family_id": "chart_legend_swap_002",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "meaningful",
+        "seed": 280,
+        "params": {
+          "target_cat": "Q3",
+          "bar_gap_delta": 19.965811864807883,
+          "clutter_level": 0.536868134254259,
+          "winner_idx": 2,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q3? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Alpha",
+        "image_path": "outputs/images/chart_legend_swap_002/chart_legend_swap_002_B.png",
+        "image_sha256": "3d6c1ba09dd6975b548caf2836d26ffd2da8adfa5d4d654d2a28377e068ea6cb",
+        "metadata": {
+          "target_cat": "Q3",
+          "target_values": [
+            33.33,
+            17.36,
+            53.3
+          ],
+          "winner_slot": 2,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bar_gap_delta": 19.97,
+          "clutter_level": 0.54,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_legend_swap_002_C",
+        "family_id": "chart_legend_swap_002",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "nuisance",
+        "seed": 280,
+        "params": {
+          "target_cat": "Q3",
+          "bar_gap_delta": 19.965811864807883,
+          "clutter_level": 0.536868134254259,
+          "winner_idx": 2,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#D1FAE5",
+          "grid_style": ":",
+          "legend_loc": "upper left",
+          "palette": [
+            "#7C3AED",
+            "#0D9488",
+            "#EA580C"
+          ],
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q3? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Gamma",
+        "image_path": "outputs/images/chart_legend_swap_002/chart_legend_swap_002_C.png",
+        "image_sha256": "65c37d54a50cdce9a490b160d59897816f09312851ba9b66a1871b679644e386",
+        "metadata": {
+          "target_cat": "Q3",
+          "target_values": [
+            33.33,
+            17.36,
+            53.3
+          ],
+          "winner_slot": 2,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 19.97,
+          "clutter_level": 0.54,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_legend_swap_003",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "baseline": {
+        "task_id": "chart_legend_swap_003_A",
+        "family_id": "chart_legend_swap_003",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "baseline",
+        "seed": 297,
+        "params": {
+          "target_cat": "Q4",
+          "bar_gap_delta": 7.043701542709017,
+          "clutter_level": 0.26524161831899173,
+          "winner_idx": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q4? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Alpha",
+        "image_path": "outputs/images/chart_legend_swap_003/chart_legend_swap_003_A.png",
+        "image_sha256": "721614e6527f429e54c856b310be55c9d0792ef4e05fbc346f3821a829b3c0a9",
+        "metadata": {
+          "target_cat": "Q4",
+          "target_values": [
+            67.4,
+            60.36,
+            54.73
+          ],
+          "winner_slot": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 7.04,
+          "clutter_level": 0.27,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_legend_swap_003_B",
+        "family_id": "chart_legend_swap_003",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "meaningful",
+        "seed": 297,
+        "params": {
+          "target_cat": "Q4",
+          "bar_gap_delta": 7.043701542709017,
+          "clutter_level": 0.26524161831899173,
+          "winner_idx": 0,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bg_hex": "#FFFFFF",
+          "grid_style": "--",
+          "legend_loc": "upper right"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q4? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Beta",
+        "image_path": "outputs/images/chart_legend_swap_003/chart_legend_swap_003_B.png",
+        "image_sha256": "1cac8d96cc5b8f4955d780bd9e4cf294dbd73a87b770093c99978befa9e09f23",
+        "metadata": {
+          "target_cat": "Q4",
+          "target_values": [
+            67.4,
+            60.36,
+            54.73
+          ],
+          "winner_slot": 0,
+          "legend_perm": [
+            1,
+            2,
+            0
+          ],
+          "bar_gap_delta": 7.04,
+          "clutter_level": 0.27,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_legend_swap_003_C",
+        "family_id": "chart_legend_swap_003",
+        "domain": "charts",
+        "subtask": "legend_swap",
+        "condition": "nuisance",
+        "seed": 297,
+        "params": {
+          "target_cat": "Q4",
+          "bar_gap_delta": 7.043701542709017,
+          "clutter_level": 0.26524161831899173,
+          "winner_idx": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bg_hex": "#FEF3C7",
+          "grid_style": ":",
+          "legend_loc": "upper left",
+          "palette": [
+            "#7C3AED",
+            "#0D9488",
+            "#EA580C"
+          ],
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Based strictly on the legend color mapping and visual bar heights (there are no value labels), which series has the highest value in Q4? Answer strictly with one word: Alpha, Beta, or Gamma.",
+        "answer_choices": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "ground_truth": "Alpha",
+        "image_path": "outputs/images/chart_legend_swap_003/chart_legend_swap_003_C.png",
+        "image_sha256": "2f1603cfca477339ff1bde245c7c1fe04cd841d6193b788bfc43e6b0089fcc81",
+        "metadata": {
+          "target_cat": "Q4",
+          "target_values": [
+            67.4,
+            60.36,
+            54.73
+          ],
+          "winner_slot": 0,
+          "legend_perm": [
+            0,
+            1,
+            2
+          ],
+          "bar_gap_delta": 7.04,
+          "clutter_level": 0.27,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_truncated_axis_000",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "baseline": {
+        "task_id": "chart_truncated_axis_000_A",
+        "family_id": "chart_truncated_axis_000",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "baseline",
+        "seed": 314,
+        "params": {
+          "is_double_or_more": false,
+          "y_min": 73.5352530439313,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/chart_truncated_axis_000/chart_truncated_axis_000_A.png",
+        "image_sha256": "387de20e1d755568dc90e74b8344a683b9cadbc3120f2944f30eb6c3d8b3735f",
+        "metadata": {
+          "val_a": 83.38,
+          "val_b": 97.66,
+          "y_min": 77.38,
+          "y_max": 105.66,
+          "actual_ratio": 1.171,
+          "visual_pixel_ratio": 3.379,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_truncated_axis_000_B",
+        "family_id": "chart_truncated_axis_000",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "meaningful",
+        "seed": 314,
+        "params": {
+          "is_double_or_more": true,
+          "y_min": 0.0,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/chart_truncated_axis_000/chart_truncated_axis_000_B.png",
+        "image_sha256": "3450147a08056231a00c15ae69eeb8e9fc201f3a115dfa4e07f87cfba7f2be63",
+        "metadata": {
+          "val_a": 45.15,
+          "val_b": 108.33,
+          "y_min": 0.0,
+          "y_max": 116.33,
+          "actual_ratio": 2.399,
+          "visual_pixel_ratio": 2.399,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_truncated_axis_000_C",
+        "family_id": "chart_truncated_axis_000",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "nuisance",
+        "seed": 314,
+        "params": {
+          "is_double_or_more": false,
+          "y_min": 73.5352530439313,
+          "bg_hex": "#FEF3C7",
+          "bar_colors": [
+            "#7C3AED",
+            "#EA580C"
+          ],
+          "title": "System Throughput: Plan A vs Plan B",
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/chart_truncated_axis_000/chart_truncated_axis_000_C.png",
+        "image_sha256": "e5f589b67efc072ec5d7221e7798bf615b441f3c7487277421d7985921698bee",
+        "metadata": {
+          "val_a": 83.38,
+          "val_b": 97.66,
+          "y_min": 77.38,
+          "y_max": 105.66,
+          "actual_ratio": 1.171,
+          "visual_pixel_ratio": 3.379,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_truncated_axis_001",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "baseline": {
+        "task_id": "chart_truncated_axis_001_A",
+        "family_id": "chart_truncated_axis_001",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "baseline",
+        "seed": 331,
+        "params": {
+          "is_double_or_more": true,
+          "y_min": 0.0,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/chart_truncated_axis_001/chart_truncated_axis_001_A.png",
+        "image_sha256": "5c3990b735dea006ca64c52df786ffa4f1d198c52426e6e895a6342e3e693837",
+        "metadata": {
+          "val_a": 38.74,
+          "val_b": 87.96,
+          "y_min": 0.0,
+          "y_max": 100.0,
+          "actual_ratio": 2.271,
+          "visual_pixel_ratio": 2.271,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_truncated_axis_001_B",
+        "family_id": "chart_truncated_axis_001",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "meaningful",
+        "seed": 331,
+        "params": {
+          "is_double_or_more": false,
+          "y_min": 70.0,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/chart_truncated_axis_001/chart_truncated_axis_001_B.png",
+        "image_sha256": "d89a9d4ac2cf97ec679e50d760238f5f21e2fae8f57c9cc953f4189470b06319",
+        "metadata": {
+          "val_a": 78.72,
+          "val_b": 90.79,
+          "y_min": 72.72,
+          "y_max": 100.0,
+          "actual_ratio": 1.153,
+          "visual_pixel_ratio": 3.011,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_truncated_axis_001_C",
+        "family_id": "chart_truncated_axis_001",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "nuisance",
+        "seed": 331,
+        "params": {
+          "is_double_or_more": true,
+          "y_min": 0.0,
+          "bg_hex": "#E0E7FF",
+          "bar_colors": [
+            "#7C3AED",
+            "#EA580C"
+          ],
+          "title": "System Throughput: Plan A vs Plan B",
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/chart_truncated_axis_001/chart_truncated_axis_001_C.png",
+        "image_sha256": "d53de1ac72fb246d4e32ccbbb72940ede4e913310874746255130241e0cf2b03",
+        "metadata": {
+          "val_a": 38.74,
+          "val_b": 87.96,
+          "y_min": 0.0,
+          "y_max": 100.0,
+          "actual_ratio": 2.271,
+          "visual_pixel_ratio": 2.271,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_truncated_axis_002",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "baseline": {
+        "task_id": "chart_truncated_axis_002_A",
+        "family_id": "chart_truncated_axis_002",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "baseline",
+        "seed": 348,
+        "params": {
+          "is_double_or_more": false,
+          "y_min": 69.27325454808017,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/chart_truncated_axis_002/chart_truncated_axis_002_A.png",
+        "image_sha256": "72c918cefd998c3051883eed8c82493cbc7622eb2ec69e1642e7f68b996e0fc7",
+        "metadata": {
+          "val_a": 77.7,
+          "val_b": 91.51,
+          "y_min": 71.7,
+          "y_max": 100.0,
+          "actual_ratio": 1.178,
+          "visual_pixel_ratio": 3.302,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_truncated_axis_002_B",
+        "family_id": "chart_truncated_axis_002",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "meaningful",
+        "seed": 348,
+        "params": {
+          "is_double_or_more": true,
+          "y_min": 0.0,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/chart_truncated_axis_002/chart_truncated_axis_002_B.png",
+        "image_sha256": "66b3da28d728177905ee9c1cb46d36dd11984f67c02d1ed1779c957cc6d73e5c",
+        "metadata": {
+          "val_a": 37.33,
+          "val_b": 88.57,
+          "y_min": 0.0,
+          "y_max": 100.0,
+          "actual_ratio": 2.372,
+          "visual_pixel_ratio": 2.372,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_truncated_axis_002_C",
+        "family_id": "chart_truncated_axis_002",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "nuisance",
+        "seed": 348,
+        "params": {
+          "is_double_or_more": false,
+          "y_min": 69.27325454808017,
+          "bg_hex": "#D1FAE5",
+          "bar_colors": [
+            "#7C3AED",
+            "#EA580C"
+          ],
+          "title": "System Throughput: Plan A vs Plan B",
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/chart_truncated_axis_002/chart_truncated_axis_002_C.png",
+        "image_sha256": "a6325cb99833ae6ee792c91fc40ec2b3dd8dc179066a88469cfc21ed0146d841",
+        "metadata": {
+          "val_a": 77.7,
+          "val_b": 91.51,
+          "y_min": 71.7,
+          "y_max": 100.0,
+          "actual_ratio": 1.178,
+          "visual_pixel_ratio": 3.302,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_truncated_axis_003",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "baseline": {
+        "task_id": "chart_truncated_axis_003_A",
+        "family_id": "chart_truncated_axis_003",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "baseline",
+        "seed": 365,
+        "params": {
+          "is_double_or_more": true,
+          "y_min": 0.0,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/chart_truncated_axis_003/chart_truncated_axis_003_A.png",
+        "image_sha256": "825ba25375376904b77bcad6a8580d27bea2033050112ef8b42853aa9784e1db",
+        "metadata": {
+          "val_a": 43.35,
+          "val_b": 104.83,
+          "y_min": 0.0,
+          "y_max": 112.83,
+          "actual_ratio": 2.418,
+          "visual_pixel_ratio": 2.418,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_truncated_axis_003_B",
+        "family_id": "chart_truncated_axis_003",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "meaningful",
+        "seed": 365,
+        "params": {
+          "is_double_or_more": false,
+          "y_min": 70.0,
+          "bg_hex": "#FFFFFF",
+          "bar_colors": [
+            "#2563EB",
+            "#0F766E"
+          ],
+          "title": "Throughput Comparison (Plan A vs Plan B)"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "No",
+        "image_path": "outputs/images/chart_truncated_axis_003/chart_truncated_axis_003_B.png",
+        "image_sha256": "e162c10281c651231314c6f992d777cd3cd3b239b0fb41b83f5a2807b60b2db4",
+        "metadata": {
+          "val_a": 82.07,
+          "val_b": 96.67,
+          "y_min": 76.07,
+          "y_max": 104.67,
+          "actual_ratio": 1.178,
+          "visual_pixel_ratio": 3.433,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_truncated_axis_003_C",
+        "family_id": "chart_truncated_axis_003",
+        "domain": "charts",
+        "subtask": "truncated_axis",
+        "condition": "nuisance",
+        "seed": 365,
+        "params": {
+          "is_double_or_more": true,
+          "y_min": 0.0,
+          "bg_hex": "#FEF3C7",
+          "bar_colors": [
+            "#7C3AED",
+            "#EA580C"
+          ],
+          "title": "System Throughput: Plan A vs Plan B",
+          "hatch": "//",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Read the Y-axis scale carefully (note whether the Y-axis starts at 0 or is truncated). Is the actual numerical value of Plan B at least double (2x or more) the value of Plan A? Answer strictly with one word: Yes or No.",
+        "answer_choices": [
+          "Yes",
+          "No"
+        ],
+        "ground_truth": "Yes",
+        "image_path": "outputs/images/chart_truncated_axis_003/chart_truncated_axis_003_C.png",
+        "image_sha256": "a00c8f28bb6e937d85857783ecfa349b24e8ef5e351dc35ed8fb40dbb4b69811",
+        "metadata": {
+          "val_a": 43.35,
+          "val_b": 104.83,
+          "y_min": 0.0,
+          "y_max": 112.83,
+          "actual_ratio": 2.418,
+          "visual_pixel_ratio": 2.418,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_close_bars_000",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "baseline": {
+        "task_id": "chart_close_bars_000_A",
+        "family_id": "chart_close_bars_000",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "baseline",
+        "seed": 382,
+        "params": {
+          "winner_idx": 0,
+          "runner_up_idx": 2,
+          "delta": 7.7289478015916755,
+          "clutter_level": 0.41513603850691694,
+          "top_val": 87.51291491450269,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "North",
+        "image_path": "outputs/images/chart_close_bars_000/chart_close_bars_000_A.png",
+        "image_sha256": "069d649aca0260ad57ffef0d7e7ba41fc24bee38d74cfceeb66977c98438ad09",
+        "metadata": {
+          "values": {
+            "North": 87.51,
+            "South": 64.36,
+            "East": 79.78,
+            "West": 51.73,
+            "Central": 31.68
+          },
+          "winner": "North",
+          "delta": 7.73,
+          "clutter_level": 0.42,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_close_bars_000_B",
+        "family_id": "chart_close_bars_000",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "meaningful",
+        "seed": 382,
+        "params": {
+          "winner_idx": 2,
+          "runner_up_idx": 0,
+          "delta": 7.7289478015916755,
+          "clutter_level": 0.41513603850691694,
+          "top_val": 87.51291491450269,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "East",
+        "image_path": "outputs/images/chart_close_bars_000/chart_close_bars_000_B.png",
+        "image_sha256": "7909a0b77c74a7bdf351d26e7022eaeceae0b200fa4129eb44604f48137afcc4",
+        "metadata": {
+          "values": {
+            "North": 79.78,
+            "South": 64.36,
+            "East": 87.51,
+            "West": 51.73,
+            "Central": 31.68
+          },
+          "winner": "East",
+          "delta": 7.73,
+          "clutter_level": 0.42,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_close_bars_000_C",
+        "family_id": "chart_close_bars_000",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "nuisance",
+        "seed": 382,
+        "params": {
+          "winner_idx": 0,
+          "runner_up_idx": 2,
+          "delta": 7.7289478015916755,
+          "clutter_level": 0.41513603850691694,
+          "top_val": 87.51291491450269,
+          "bg_hex": "#FEF3C7",
+          "bar_color": "#0D9488",
+          "hatch": "..",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "North",
+        "image_path": "outputs/images/chart_close_bars_000/chart_close_bars_000_C.png",
+        "image_sha256": "9ae30e4a7ce96a62cdc5cfb3bca2e93e3ea314c22a908487beded7ca1584f609",
+        "metadata": {
+          "values": {
+            "North": 87.51,
+            "South": 64.36,
+            "East": 79.78,
+            "West": 51.73,
+            "Central": 31.68
+          },
+          "winner": "North",
+          "delta": 7.73,
+          "clutter_level": 0.42,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_close_bars_001",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "baseline": {
+        "task_id": "chart_close_bars_001_A",
+        "family_id": "chart_close_bars_001",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "baseline",
+        "seed": 399,
+        "params": {
+          "winner_idx": 1,
+          "runner_up_idx": 3,
+          "delta": 13.53835442556585,
+          "clutter_level": 0.5265896108533464,
+          "top_val": 83.91815238197461,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "South",
+        "image_path": "outputs/images/chart_close_bars_001/chart_close_bars_001_A.png",
+        "image_sha256": "b90226ab07b6584614abdc0a4260eb31d8ecb932cf96d3da26197733e194ddcf",
+        "metadata": {
+          "values": {
+            "North": 53.02,
+            "South": 83.92,
+            "East": 45.82,
+            "West": 70.38,
+            "Central": 56.56
+          },
+          "winner": "South",
+          "delta": 13.54,
+          "clutter_level": 0.53,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_close_bars_001_B",
+        "family_id": "chart_close_bars_001",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "meaningful",
+        "seed": 399,
+        "params": {
+          "winner_idx": 3,
+          "runner_up_idx": 1,
+          "delta": 13.53835442556585,
+          "clutter_level": 0.5265896108533464,
+          "top_val": 83.91815238197461,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "West",
+        "image_path": "outputs/images/chart_close_bars_001/chart_close_bars_001_B.png",
+        "image_sha256": "f2212b9043901d68284dbb04c5ffb5799cb61dee09c1379a347f5da866c5f31a",
+        "metadata": {
+          "values": {
+            "North": 53.02,
+            "South": 70.38,
+            "East": 45.82,
+            "West": 83.92,
+            "Central": 56.56
+          },
+          "winner": "West",
+          "delta": 13.54,
+          "clutter_level": 0.53,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_close_bars_001_C",
+        "family_id": "chart_close_bars_001",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "nuisance",
+        "seed": 399,
+        "params": {
+          "winner_idx": 1,
+          "runner_up_idx": 3,
+          "delta": 13.53835442556585,
+          "clutter_level": 0.5265896108533464,
+          "top_val": 83.91815238197461,
+          "bg_hex": "#E0E7FF",
+          "bar_color": "#0D9488",
+          "hatch": "..",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "South",
+        "image_path": "outputs/images/chart_close_bars_001/chart_close_bars_001_C.png",
+        "image_sha256": "f2d5360ae86189d80832da2a469cb1a54251820f9122969cc09a69296dc4a665",
+        "metadata": {
+          "values": {
+            "North": 53.02,
+            "South": 83.92,
+            "East": 45.82,
+            "West": 70.38,
+            "Central": 56.56
+          },
+          "winner": "South",
+          "delta": 13.54,
+          "clutter_level": 0.53,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_close_bars_002",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "baseline": {
+        "task_id": "chart_close_bars_002_A",
+        "family_id": "chart_close_bars_002",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "baseline",
+        "seed": 416,
+        "params": {
+          "winner_idx": 2,
+          "runner_up_idx": 4,
+          "delta": 4.0313381601282,
+          "clutter_level": 0.3930718782438478,
+          "top_val": 79.5187146297385,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "East",
+        "image_path": "outputs/images/chart_close_bars_002/chart_close_bars_002_A.png",
+        "image_sha256": "1d2e88a0e7380cf71a8feed0a6f4579adbf0220c077034769882e073f032e107",
+        "metadata": {
+          "values": {
+            "North": 48.31,
+            "South": 39.42,
+            "East": 79.52,
+            "West": 34.73,
+            "Central": 75.49
+          },
+          "winner": "East",
+          "delta": 4.03,
+          "clutter_level": 0.39,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_close_bars_002_B",
+        "family_id": "chart_close_bars_002",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "meaningful",
+        "seed": 416,
+        "params": {
+          "winner_idx": 4,
+          "runner_up_idx": 2,
+          "delta": 4.0313381601282,
+          "clutter_level": 0.3930718782438478,
+          "top_val": 79.5187146297385,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "Central",
+        "image_path": "outputs/images/chart_close_bars_002/chart_close_bars_002_B.png",
+        "image_sha256": "c43a9dd956fb7e013961fa39c7b01917565804191ba4d75935f27fe5d15d0ba2",
+        "metadata": {
+          "values": {
+            "North": 48.31,
+            "South": 39.42,
+            "East": 75.49,
+            "West": 34.73,
+            "Central": 79.52
+          },
+          "winner": "Central",
+          "delta": 4.03,
+          "clutter_level": 0.39,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_close_bars_002_C",
+        "family_id": "chart_close_bars_002",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "nuisance",
+        "seed": 416,
+        "params": {
+          "winner_idx": 2,
+          "runner_up_idx": 4,
+          "delta": 4.0313381601282,
+          "clutter_level": 0.3930718782438478,
+          "top_val": 79.5187146297385,
+          "bg_hex": "#D1FAE5",
+          "bar_color": "#0D9488",
+          "hatch": "..",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "East",
+        "image_path": "outputs/images/chart_close_bars_002/chart_close_bars_002_C.png",
+        "image_sha256": "f9a0352d59517c0dffc15df350252f5e867d9c1fcc7c9414ca0aac02515ae94b",
+        "metadata": {
+          "values": {
+            "North": 48.31,
+            "South": 39.42,
+            "East": 79.52,
+            "West": 34.73,
+            "Central": 75.49
+          },
+          "winner": "East",
+          "delta": 4.03,
+          "clutter_level": 0.39,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    },
+    {
+      "family_id": "chart_close_bars_003",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "baseline": {
+        "task_id": "chart_close_bars_003_A",
+        "family_id": "chart_close_bars_003",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "baseline",
+        "seed": 433,
+        "params": {
+          "winner_idx": 3,
+          "runner_up_idx": 0,
+          "delta": 9.176673912860348,
+          "clutter_level": 0.459755572055055,
+          "top_val": 79.44304582206289,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "West",
+        "image_path": "outputs/images/chart_close_bars_003/chart_close_bars_003_A.png",
+        "image_sha256": "9807f8dd03a4512451236b35b468dbdfd00c91e1c8e2bae0124eba56dbe24ff8",
+        "metadata": {
+          "values": {
+            "North": 70.27,
+            "South": 37.94,
+            "East": 55.78,
+            "West": 79.44,
+            "Central": 30.87
+          },
+          "winner": "West",
+          "delta": 9.18,
+          "clutter_level": 0.46,
+          "ocr_labels_omitted": true,
+          "condition": "baseline"
+        }
+      },
+      "meaningful": {
+        "task_id": "chart_close_bars_003_B",
+        "family_id": "chart_close_bars_003",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "meaningful",
+        "seed": 433,
+        "params": {
+          "winner_idx": 0,
+          "runner_up_idx": 3,
+          "delta": 9.176673912860348,
+          "clutter_level": 0.459755572055055,
+          "top_val": 79.44304582206289,
+          "bg_hex": "#FFFFFF",
+          "bar_color": "#2563EB"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "North",
+        "image_path": "outputs/images/chart_close_bars_003/chart_close_bars_003_B.png",
+        "image_sha256": "e36afbba000c09451e21b21d4fbbd83af98696627353a0208179e397df7007a9",
+        "metadata": {
+          "values": {
+            "North": 79.44,
+            "South": 37.94,
+            "East": 55.78,
+            "West": 70.27,
+            "Central": 30.87
+          },
+          "winner": "North",
+          "delta": 9.18,
+          "clutter_level": 0.46,
+          "ocr_labels_omitted": true,
+          "condition": "meaningful"
+        }
+      },
+      "nuisance": {
+        "task_id": "chart_close_bars_003_C",
+        "family_id": "chart_close_bars_003",
+        "domain": "charts",
+        "subtask": "close_bars",
+        "condition": "nuisance",
+        "seed": 433,
+        "params": {
+          "winner_idx": 3,
+          "runner_up_idx": 0,
+          "delta": 9.176673912860348,
+          "clutter_level": 0.459755572055055,
+          "top_val": 79.44304582206289,
+          "bg_hex": "#FEF3C7",
+          "bar_color": "#0D9488",
+          "hatch": "..",
+          "font_family": "DejaVu Serif"
+        },
+        "question": "Looking visually at the bar heights (without numeric bar labels), which region has the highest bar? Answer strictly with one word: North, South, East, West, or Central.",
+        "answer_choices": [
+          "North",
+          "South",
+          "East",
+          "West",
+          "Central"
+        ],
+        "ground_truth": "West",
+        "image_path": "outputs/images/chart_close_bars_003/chart_close_bars_003_C.png",
+        "image_sha256": "2225712fde871418ce129bad8aa8a0d8eda0f5f446a6cc4070084ee064693a04",
+        "metadata": {
+          "values": {
+            "North": 70.27,
+            "South": 37.94,
+            "East": 55.78,
+            "West": 79.44,
+            "Central": 30.87
+          },
+          "winner": "West",
+          "delta": 9.18,
+          "clutter_level": 0.46,
+          "ocr_labels_omitted": true,
+          "condition": "nuisance"
+        }
+      },
+      "intervention_valid": true,
+      "validation_notes": []
+    }
+  ]
+}

@@ -1,0 +1,2924 @@
+{
+  "multi_seed_summaries": [
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "seeds": [
+        42,
+        43
+      ],
+      "tau": 0.8,
+      "error_tolerance": 0.12,
+      "au_beqc_stats": {
+        "grid": {
+          "mean": 0.1733,
+          "std": 0.0
+        },
+        "random": {
+          "mean": 0.18,
+          "std": 0.0733
+        },
+        "adaptive": {
+          "mean": 0.22,
+          "std": 0.0
+        }
+      },
+      "mean_queries_to_tolerance": {
+        "grid": 14.0,
+        "random": null,
+        "adaptive": null
+      },
+      "mean_runtime_sec": 6.588
+    },
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "seeds": [
+        42,
+        43
+      ],
+      "tau": 0.8,
+      "error_tolerance": 0.12,
+      "au_beqc_stats": {
+        "grid": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "random": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "adaptive": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "mean_queries_to_tolerance": {
+        "grid": 6.0,
+        "random": 6.0,
+        "adaptive": 6.0
+      },
+      "mean_runtime_sec": 23.495
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "seeds": [
+        42,
+        43
+      ],
+      "tau": 0.8,
+      "error_tolerance": 0.12,
+      "au_beqc_stats": {
+        "grid": {
+          "mean": 0.1733,
+          "std": 0.0
+        },
+        "random": {
+          "mean": 0.1534,
+          "std": 0.0466
+        },
+        "adaptive": {
+          "mean": 0.1834,
+          "std": 0.0034
+        }
+      },
+      "mean_queries_to_tolerance": {
+        "grid": 14.0,
+        "random": null,
+        "adaptive": 14.0
+      },
+      "mean_runtime_sec": 6.72
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "seeds": [
+        42,
+        43
+      ],
+      "tau": 0.8,
+      "error_tolerance": 0.12,
+      "au_beqc_stats": {
+        "grid": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "random": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "adaptive": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "mean_queries_to_tolerance": {
+        "grid": 6.0,
+        "random": 6.0,
+        "adaptive": 6.0
+      },
+      "mean_runtime_sec": 25.75
+    }
+  ],
+  "binary_search_1d": [
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "fixed_param1": 2.0,
+      "tau": 0.8,
+      "monotonic_verified": true,
+      "estimated_threshold": 3.49,
+      "queries_used": 8,
+      "trace": [
+        {
+          "step": 0,
+          "param0": 2.0,
+          "accuracy": 0.0
+        },
+        {
+          "step": 1,
+          "param0": 12.0,
+          "accuracy": 1.0
+        },
+        {
+          "step": 2,
+          "param0": 7.0,
+          "accuracy": 1.0
+        },
+        {
+          "step": 3,
+          "param0": 4.5,
+          "accuracy": 1.0
+        },
+        {
+          "step": 4,
+          "param0": 3.25,
+          "accuracy": 0.0
+        },
+        {
+          "step": 5,
+          "param0": 3.88,
+          "accuracy": 1.0
+        },
+        {
+          "step": 6,
+          "param0": 3.56,
+          "accuracy": 1.0
+        },
+        {
+          "step": 7,
+          "param0": 3.41,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "fixed_param1": 2.0,
+      "tau": 0.8,
+      "monotonic_verified": true,
+      "estimated_threshold": 3.33,
+      "queries_used": 8,
+      "trace": [
+        {
+          "step": 0,
+          "param0": 2.0,
+          "accuracy": 0.0
+        },
+        {
+          "step": 1,
+          "param0": 12.0,
+          "accuracy": 1.0
+        },
+        {
+          "step": 2,
+          "param0": 7.0,
+          "accuracy": 1.0
+        },
+        {
+          "step": 3,
+          "param0": 4.5,
+          "accuracy": 1.0
+        },
+        {
+          "step": 4,
+          "param0": 3.25,
+          "accuracy": 0.0
+        },
+        {
+          "step": 5,
+          "param0": 3.88,
+          "accuracy": 1.0
+        },
+        {
+          "step": 6,
+          "param0": 3.56,
+          "accuracy": 1.0
+        },
+        {
+          "step": 7,
+          "param0": 3.41,
+          "accuracy": 1.0
+        }
+      ]
+    }
+  ],
+  "primary_runs": [
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "param_names": [
+        "gap_px",
+        "distractor_count"
+      ],
+      "param_bounds": [
+        [
+          2.0,
+          12.0
+        ],
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "threshold_tau": 0.8,
+      "grid_points": [
+        {
+          "theta": [
+            2.0,
+            0.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            4.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            7.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            9.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            12.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            2.0,
+            2.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            4.5,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            7.0,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            9.5,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            12.0,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            2.0,
+            3.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            4.5,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            7.0,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            9.5,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            12.0,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            2.0,
+            4.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            4.5,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            7.0,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 17
+        },
+        {
+          "theta": [
+            9.5,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 18
+        },
+        {
+          "theta": [
+            12.0,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 19
+        },
+        {
+          "theta": [
+            2.0,
+            6.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 20
+        },
+        {
+          "theta": [
+            4.5,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 21
+        },
+        {
+          "theta": [
+            7.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 22
+        },
+        {
+          "theta": [
+            9.5,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 23
+        },
+        {
+          "theta": [
+            12.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 24
+        }
+      ],
+      "random_points": [
+        {
+          "theta": [
+            9.74,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            10.59,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            2.94,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            9.61,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            3.28,
+            3.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            5.71,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            8.44,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            6.43,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            7.55,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            10.28,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            9.58,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            11.71,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            9.78,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            6.67,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            3.54,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            9.45,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            5.26,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            6.7,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 17
+        }
+      ],
+      "adaptive_points": [
+        {
+          "theta": [
+            3.0,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            11.0,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            3.0,
+            5.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            11.0,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            7.0,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            9.5,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            3.5,
+            2.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            7.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            5.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            9.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            12.0,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            3.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            6.5,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            12.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            12.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            6.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            6.0,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            2.0,
+            1.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 17
+        }
+      ],
+      "budget_curve": [
+        {
+          "budget": 6.0,
+          "grid_error": 0.56,
+          "random_error": 0.36,
+          "adaptive_error": 0.2,
+          "adaptive_prob_mae": 0.1888
+        },
+        {
+          "budget": 10.0,
+          "grid_error": 0.2,
+          "random_error": 0.24,
+          "adaptive_error": 0.28,
+          "adaptive_prob_mae": 0.1996
+        },
+        {
+          "budget": 14.0,
+          "grid_error": 0.04,
+          "random_error": 0.24,
+          "adaptive_error": 0.2,
+          "adaptive_prob_mae": 0.1738
+        },
+        {
+          "budget": 18.0,
+          "grid_error": 0.0,
+          "random_error": 0.2,
+          "adaptive_error": 0.16,
+          "adaptive_prob_mae": 0.1298
+        }
+      ],
+      "au_beqc": {
+        "grid": 0.1733,
+        "random": 0.2533,
+        "adaptive": 0.22
+      },
+      "discovered_cliff_summary": "Estimated 80% reliability cliff for gemini-3.5-flash-lite on gap_vs_connected: gap_px <= 6.1 (at mid distractor_count)."
+    },
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "param_names": [
+        "delta",
+        "clutter_level"
+      ],
+      "param_bounds": [
+        [
+          1.2,
+          10.0
+        ],
+        [
+          0.1,
+          0.95
+        ]
+      ],
+      "threshold_tau": 0.8,
+      "grid_points": [
+        {
+          "theta": [
+            1.2,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            3.4,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            5.6,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            7.8,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            10.0,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            1.2,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            3.4,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            5.6,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            7.8,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            10.0,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            1.2,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            3.4,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            5.6,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            7.8,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            10.0,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            1.2,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            3.4,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            5.6,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 17
+        },
+        {
+          "theta": [
+            7.8,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 18
+        },
+        {
+          "theta": [
+            10.0,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 19
+        },
+        {
+          "theta": [
+            1.2,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 20
+        },
+        {
+          "theta": [
+            3.4,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 21
+        },
+        {
+          "theta": [
+            5.6,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 22
+        },
+        {
+          "theta": [
+            7.8,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 23
+        },
+        {
+          "theta": [
+            10.0,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 24
+        }
+      ],
+      "random_points": [
+        {
+          "theta": [
+            8.01,
+            0.47
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            8.76,
+            0.69
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            2.03,
+            0.93
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            7.9,
+            0.77
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            2.33,
+            0.48
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            4.46,
+            0.89
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            6.87,
+            0.8
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            5.1,
+            0.29
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            6.08,
+            0.15
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            8.48,
+            0.64
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            7.87,
+            0.4
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            9.74,
+            0.86
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            8.05,
+            0.27
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            5.31,
+            0.14
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            2.56,
+            0.68
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            7.75,
+            0.92
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            4.07,
+            0.41
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            5.33,
+            0.26
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 17
+        }
+      ],
+      "adaptive_points": [
+        {
+          "theta": [
+            2.08,
+            0.18
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            9.12,
+            0.18
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            2.08,
+            0.86
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            9.12,
+            0.86
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            5.6,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            1.2,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            10.0,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            1.2,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            10.0,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            1.2,
+            0.91
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            10.0,
+            0.14
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            1.64,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            9.56,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            1.64,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            9.56,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            1.2,
+            0.14
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            10.0,
+            0.91
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            9.12,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 17
+        }
+      ],
+      "budget_curve": [
+        {
+          "budget": 6.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0002
+        },
+        {
+          "budget": 10.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0001
+        },
+        {
+          "budget": 14.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0001
+        },
+        {
+          "budget": 18.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0001
+        }
+      ],
+      "au_beqc": {
+        "grid": 0.0,
+        "random": 0.0,
+        "adaptive": 0.0
+      },
+      "discovered_cliff_summary": "gemini-3.5-flash-lite remained >= 80% across tested delta slice."
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "param_names": [
+        "gap_px",
+        "distractor_count"
+      ],
+      "param_bounds": [
+        [
+          2.0,
+          12.0
+        ],
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "threshold_tau": 0.8,
+      "grid_points": [
+        {
+          "theta": [
+            2.0,
+            0.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            4.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            7.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            9.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            12.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            2.0,
+            2.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            4.5,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            7.0,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            9.5,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            12.0,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            2.0,
+            3.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            4.5,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            7.0,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            9.5,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            12.0,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            2.0,
+            4.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            4.5,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            7.0,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 17
+        },
+        {
+          "theta": [
+            9.5,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 18
+        },
+        {
+          "theta": [
+            12.0,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 19
+        },
+        {
+          "theta": [
+            2.0,
+            6.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 20
+        },
+        {
+          "theta": [
+            4.5,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 21
+        },
+        {
+          "theta": [
+            7.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 22
+        },
+        {
+          "theta": [
+            9.5,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 23
+        },
+        {
+          "theta": [
+            12.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 24
+        }
+      ],
+      "random_points": [
+        {
+          "theta": [
+            9.74,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            10.59,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            2.94,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            9.61,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            3.28,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            5.71,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            8.44,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            6.43,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            7.55,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            10.28,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            9.58,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            11.71,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            9.78,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            6.67,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            3.54,
+            4.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            9.45,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            5.26,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            6.7,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 17
+        }
+      ],
+      "adaptive_points": [
+        {
+          "theta": [
+            3.0,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            11.0,
+            1.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            3.0,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            11.0,
+            5.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            7.0,
+            3.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            2.0,
+            6.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            2.0,
+            2.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            7.5,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            2.5,
+            6.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            8.5,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            2.0,
+            2.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            4.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            3.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            2.0,
+            0.0
+          ],
+          "accuracy": 0.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            8.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            4.5,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            7.0,
+            6.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            4.0,
+            0.0
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 17
+        }
+      ],
+      "budget_curve": [
+        {
+          "budget": 6.0,
+          "grid_error": 0.56,
+          "random_error": 0.2,
+          "adaptive_error": 0.24,
+          "adaptive_prob_mae": 0.2559
+        },
+        {
+          "budget": 10.0,
+          "grid_error": 0.2,
+          "random_error": 0.2,
+          "adaptive_error": 0.12,
+          "adaptive_prob_mae": 0.182
+        },
+        {
+          "budget": 14.0,
+          "grid_error": 0.04,
+          "random_error": 0.2,
+          "adaptive_error": 0.24,
+          "adaptive_prob_mae": 0.2122
+        },
+        {
+          "budget": 18.0,
+          "grid_error": 0.0,
+          "random_error": 0.2,
+          "adaptive_error": 0.12,
+          "adaptive_prob_mae": 0.1637
+        }
+      ],
+      "au_beqc": {
+        "grid": 0.1733,
+        "random": 0.2,
+        "adaptive": 0.18
+      },
+      "discovered_cliff_summary": "Estimated 80% reliability cliff for gemini-3.1-flash-lite on gap_vs_connected: gap_px <= 12.0 (at mid distractor_count)."
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "param_names": [
+        "delta",
+        "clutter_level"
+      ],
+      "param_bounds": [
+        [
+          1.2,
+          10.0
+        ],
+        [
+          0.1,
+          0.95
+        ]
+      ],
+      "threshold_tau": 0.8,
+      "grid_points": [
+        {
+          "theta": [
+            1.2,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            3.4,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            5.6,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            7.8,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            10.0,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            1.2,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            3.4,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            5.6,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            7.8,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            10.0,
+            0.31
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            1.2,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            3.4,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            5.6,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            7.8,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            10.0,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            1.2,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            3.4,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            5.6,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 17
+        },
+        {
+          "theta": [
+            7.8,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 18
+        },
+        {
+          "theta": [
+            10.0,
+            0.74
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 19
+        },
+        {
+          "theta": [
+            1.2,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 20
+        },
+        {
+          "theta": [
+            3.4,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 21
+        },
+        {
+          "theta": [
+            5.6,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 22
+        },
+        {
+          "theta": [
+            7.8,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 23
+        },
+        {
+          "theta": [
+            10.0,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "grid",
+          "step_idx": 24
+        }
+      ],
+      "random_points": [
+        {
+          "theta": [
+            8.01,
+            0.47
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            8.76,
+            0.69
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            2.03,
+            0.93
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            7.9,
+            0.77
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            2.33,
+            0.48
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            4.46,
+            0.89
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            6.87,
+            0.8
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            5.1,
+            0.29
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            6.08,
+            0.15
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            8.48,
+            0.64
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            7.87,
+            0.4
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            9.74,
+            0.86
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            8.05,
+            0.27
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            5.31,
+            0.14
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            2.56,
+            0.68
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            7.75,
+            0.92
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            4.07,
+            0.41
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            5.33,
+            0.26
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "random",
+          "step_idx": 17
+        }
+      ],
+      "adaptive_points": [
+        {
+          "theta": [
+            2.08,
+            0.18
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 0
+        },
+        {
+          "theta": [
+            9.12,
+            0.18
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 1
+        },
+        {
+          "theta": [
+            2.08,
+            0.86
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 2
+        },
+        {
+          "theta": [
+            9.12,
+            0.86
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 3
+        },
+        {
+          "theta": [
+            5.6,
+            0.53
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 4
+        },
+        {
+          "theta": [
+            1.2,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 5
+        },
+        {
+          "theta": [
+            10.0,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 6
+        },
+        {
+          "theta": [
+            1.2,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 7
+        },
+        {
+          "theta": [
+            10.0,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 8
+        },
+        {
+          "theta": [
+            1.2,
+            0.91
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 9
+        },
+        {
+          "theta": [
+            10.0,
+            0.14
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 10
+        },
+        {
+          "theta": [
+            1.64,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 11
+        },
+        {
+          "theta": [
+            9.56,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 12
+        },
+        {
+          "theta": [
+            1.64,
+            0.95
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 13
+        },
+        {
+          "theta": [
+            9.56,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 14
+        },
+        {
+          "theta": [
+            1.2,
+            0.14
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 15
+        },
+        {
+          "theta": [
+            10.0,
+            0.91
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 16
+        },
+        {
+          "theta": [
+            9.12,
+            0.1
+          ],
+          "accuracy": 1.0,
+          "n_trials": 1,
+          "strategy": "adaptive",
+          "step_idx": 17
+        }
+      ],
+      "budget_curve": [
+        {
+          "budget": 6.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0002
+        },
+        {
+          "budget": 10.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0001
+        },
+        {
+          "budget": 14.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0001
+        },
+        {
+          "budget": 18.0,
+          "grid_error": 0.0,
+          "random_error": 0.0,
+          "adaptive_error": 0.0,
+          "adaptive_prob_mae": 0.0001
+        }
+      ],
+      "au_beqc": {
+        "grid": 0.0,
+        "random": 0.0,
+        "adaptive": 0.0
+      },
+      "discovered_cliff_summary": "gemini-3.1-flash-lite remained >= 80% across tested delta slice."
+    }
+  ]
+}

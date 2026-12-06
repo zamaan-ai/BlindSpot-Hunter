@@ -1,0 +1,14 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.tsbuildinfo
+.env
+.DS_Store
+outputs/hunt_tmp/
+outputs/live_sandbox/
+outputs/vlm_cache.sqlite
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>BlindSpot Hunter — Perceptual Robustness Atlas</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0B1120; color: #E2E8F0; margin: 0; padding: 28px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { color: #38BDF8; margin-bottom: 4px; }
+  .sub { color: #94A3B8; margin-bottom: 24px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: #111827; border: 1px solid #1E293B; border-radius: 10px; padding: 14px 16px; }
+  .kpi .v { font-size: 26px; font-weight: 700; color: #38BDF8; }
+  .card { background: #111827; border: 1px solid #1E293B; border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid #1E293B; padding: 9px 10px; text-align: left; }
+  th { color: #94A3B8; font-weight: 600; }
+  .ci { color: #94A3B8; font-size: 12px; }
+  .triplet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+  .triplet-grid img, img.wide { width: 100%; border-radius: 8px; background: #fff; }
+  .cap { font-size: 13px; color: #CBD5E1; margin-top: 6px; text-align: center; }
+  .tag { background: #1E293B; color: #38BDF8; font-size: 12px; padding: 3px 8px; border-radius: 99px; margin-left: 8px; }
+  .pred-row { font-size: 13px; color: #CBD5E1; background: #0F172A; padding: 6px 10px; border-radius: 6px; margin-top: 6px; }
+  .q { color: #CBD5E1; font-size: 14px; }
+  code { color: #7DD3FC; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BlindSpot Hunter — Perceptual Robustness Atlas</h1>
+  <div class="sub">Causal Perception Forensics (Baseline A, Meaningful B, Nuisance C), Multi-Seed Adaptive Boundary Discovery &amp; Synthetic-to-Real Transfer</div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div>Accepted Causal Families</div><div class="v">23</div></div>
+    <div class="kpi"><div>Unique Image Ratio</div><div class="v">100%</div></div>
+    <div class="kpi"><div>Validator Rejected</div><div class="v">4</div></div>
+    <div class="kpi"><div>Real-World CC-BY Charts</div><div class="v">15 / 15</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Experiment 1 — Ground-Truth Validity, Rejection Audit &amp; Diversity</h2>
+    <p>Total tasks: <b>69</b> | Unique SHA-256 images: <b>69</b> | Acceptance rate: <b>85.2%</b></p>
+    <ul><li><code>topo_intersection_vs_nearmiss_001</code>: Baseline A failed task validation: Near-miss clearance 1.60px is below 2.0px human-legible floor; Nuisance C failed task validation: Near-miss clearance 1.60px is below 2.0px human-legible floor</li><li><code>topo_gap_vs_connected_991</code>: Baseline A failed task validation: Disconnected gap 0.40px is below 2.0px human-legible floor; Nuisance C failed task validation: Disconnected gap 0.40px is below 2.0px human-legible floor; Meaningful image is byte-identical to Baseline</li><li><code>topo_intersection_vs_nearmiss_992</code>: Baseline A failed task validation: Foreground/background contrast 1.05 &lt; 3.0 minimum; Meaningful B failed task validation: Foreground/background contrast 1.05 &lt; 3.0 minimum; Nuisance C failed task validation: Foreground/background contrast 1.08 &lt; 3.0 minimum</li><li><code>chart_close_bars_993</code>: Baseline A failed task validation: Bar height delta 0.80 &lt; 2.5 units (visually ambiguous); Meaningful B failed task validation: Bar height delta 0.80 &lt; 2.5 units (visually ambiguous); Nuisance C failed task validation: Bar height delta 0.80 &lt; 2.5 units (visually ambiguous)</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>Experiment 2 — Counterfactual Causal Reliability (TCS = A&amp;B | CPR = A&amp;B&amp;C, 95% Wilson CI)</h2>
+    <table>
+      <thead><tr><th>Model</th><th>Scope</th><th>Families</th><th>Baseline (A)</th><th>IS (B)</th><th>NI (C)</th><th>TCS (A&amp;B)</th><th>CPR (A&amp;B&amp;C)</th><th>Prior Bias</th></tr></thead>
+      <tbody><tr><td><b>gemini-3.1-flash-lite</b></td><td>overall</td><td>23</td><td>95.7%</td><td>95.7%</td><td>95.7%</td><td>91.3%</td><td><b>91.3%</b> <span class='ci'>[73–98%]</span></td><td>4.3%</td></tr><tr><td><b>gemini-3.1-flash-lite</b></td><td>charts</td><td>12</td><td>91.7%</td><td>91.7%</td><td>91.7%</td><td>83.3%</td><td><b>83.3%</b> <span class='ci'>[55–95%]</span></td><td>8.3%</td></tr><tr><td><b>gemini-3.1-flash-lite</b></td><td>topology</td><td>11</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><b>100.0%</b> <span class='ci'>[74–100%]</span></td><td>0.0%</td></tr><tr><td><b>gemini-3.5-flash-lite</b></td><td>overall</td><td>23</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><b>100.0%</b> <span class='ci'>[86–100%]</span></td><td>0.0%</td></tr><tr><td><b>gemini-3.5-flash-lite</b></td><td>charts</td><td>12</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><b>100.0%</b> <span class='ci'>[76–100%]</span></td><td>0.0%</td></tr><tr><td><b>gemini-3.5-flash-lite</b></td><td>topology</td><td>11</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><b>100.0%</b> <span class='ci'>[74–100%]</span></td><td>0.0%</td></tr></tbody>
+    </table>
+    <ul><li><code>gemini-3.5-flash-lite</code>: 1x repeats, exact agreement = <b>100.0%</b></li><li><code>gemini-3.1-flash-lite</code>: 1x repeats, exact agreement = <b>100.0%</b></li></ul>
+    <p style="color:#94A3B8;font-size:12px;">Note: Models prefixed with <code>sim-</code> are explicitly calibrated offline reference profiles for reproducible pipeline verification; live VLM runs carry exact API model IDs.</p>
+    <img class="wide" src="causal_metrics_comparison.png" alt="Causal metrics" style="margin-top:12px;"/>
+  </div>
+
+  <div class="card"><h2>Observable Failure Fingerprint Taxonomy</h2><img class="wide" src="failure_taxonomy.png" alt="Taxonomy"/></div>
+
+  <div class="card">
+    <h2>Experiment 3 — Multi-Seed Adaptive Search Efficiency (AU-BEQC Mean ± Std &amp; 1D Monotonic Verification)</h2>
+    <table>
+      <thead><tr><th>Model</th><th>Domain / Subtask</th><th>Grid AU-BEQC</th><th>Random AU-BEQC</th><th>Adaptive Straddle AU-BEQC</th><th>Queries to &le;0.12 Err (Adp vs Grid)</th><th>Runtime</th></tr></thead>
+      <tbody><tr><td><b>gemini-3.5-flash-lite</b></td><td>topology / gap_vs_connected</td><td>0.173 ± 0.000</td><td>0.180 ± 0.073</td><td><b>0.220 ± 0.000</b></td><td>N/A vs 14.0</td><td>6.588s</td></tr><tr><td><b>gemini-3.5-flash-lite</b></td><td>charts / close_bars</td><td>0.000 ± 0.000</td><td>0.000 ± 0.000</td><td><b>0.000 ± 0.000</b></td><td>6.0 vs 6.0</td><td>23.495s</td></tr><tr><td><b>gemini-3.1-flash-lite</b></td><td>topology / gap_vs_connected</td><td>0.173 ± 0.000</td><td>0.153 ± 0.047</td><td><b>0.183 ± 0.003</b></td><td>14.0 vs 14.0</td><td>6.72s</td></tr><tr><td><b>gemini-3.1-flash-lite</b></td><td>charts / close_bars</td><td>0.000 ± 0.000</td><td>0.000 ± 0.000</td><td><b>0.000 ± 0.000</b></td><td>6.0 vs 6.0</td><td>25.75s</td></tr></tbody>
+    </table>
+    <h3 style="margin-top:14px;">1D Monotonic Binary Search Check</h3>
+    <ul><li><code>gemini-3.5-flash-lite</code> (topology/gap_vs_connected): monotonic=True, threshold=3.49</li><li><code>gemini-3.1-flash-lite</code> (topology/gap_vs_connected): monotonic=True, threshold=3.33</li></ul>
+  </div>
+  
+        <div class="card">
+          <h3>gemini-3.5-flash-lite — topology / gap_vs_connected</h3>
+          <p>Estimated 80% reliability cliff for gemini-3.5-flash-lite on gap_vs_connected: gap_px &lt;= 6.1 (at mid distractor_count).</p>
+          <p>AU-BEQC (lower is better): Grid=<b>0.173</b> | Random=<b>0.253</b> | Adaptive Straddle=<b>0.220</b></p>
+          <img class="wide" src="adaptive_boundary_0.png" alt="Boundary plot"/>
+        </div>
+        
+        <div class="card">
+          <h3>gemini-3.5-flash-lite — charts / close_bars</h3>
+          <p>gemini-3.5-flash-lite remained &gt;= 80% across tested delta slice.</p>
+          <p>AU-BEQC (lower is better): Grid=<b>0.000</b> | Random=<b>0.000</b> | Adaptive Straddle=<b>0.000</b></p>
+          <img class="wide" src="adaptive_boundary_1.png" alt="Boundary plot"/>
+        </div>
+        
+        <div class="card">
+          <h3>gemini-3.1-flash-lite — topology / gap_vs_connected</h3>
+          <p>Estimated 80% reliability cliff for gemini-3.1-flash-lite on gap_vs_connected: gap_px &lt;= 12.0 (at mid distractor_count).</p>
+          <p>AU-BEQC (lower is better): Grid=<b>0.173</b> | Random=<b>0.200</b> | Adaptive Straddle=<b>0.180</b></p>
+          <img class="wide" src="adaptive_boundary_2.png" alt="Boundary plot"/>
+        </div>
+        
+        <div class="card">
+          <h3>gemini-3.1-flash-lite — charts / close_bars</h3>
+          <p>gemini-3.1-flash-lite remained &gt;= 80% across tested delta slice.</p>
+          <p>AU-BEQC (lower is better): Grid=<b>0.000</b> | Random=<b>0.000</b> | Adaptive Straddle=<b>0.000</b></p>
+          <img class="wide" src="adaptive_boundary_3.png" alt="Boundary plot"/>
+        </div>
+        
+
+  <div class="card">
+    <h2>Experiment 4 — Synthetic-to-Real Pilot Study (15 Open-Access CC-BY 4.0 Charts)</h2>
+    <p>Status: <b>evaluated</b> | Sampling: 15 open-access (CC-BY 4.0) Our World in Data charts spanning multi-series crossings, close terminal values, small-multiples, stacked area charts, and ratio reading, verified against official underlying CSV tables and PNG inspection.</p>
+    <table>
+      <thead><tr><th>Model</th><th>Real Charts</th><th>Real-World Accuracy (95% Wilson CI)</th><th>Synthetic Charts Baseline (A)</th></tr></thead>
+      <tbody><tr><td><b>gemini-3.1-flash-lite</b></td><td>15</td><td><b>100.0%</b> <span class='ci'>[80–100%]</span></td><td>91.7%</td></tr><tr><td><b>gemini-3.5-flash-lite</b></td><td>15</td><td><b>93.3%</b> <span class='ci'>[70–99%]</span></td><td>100.0%</td></tr></tbody>
+    </table>
+    <p style="color:#94A3B8;font-size:12px;margin-top:8px;">Exploratory 15-chart open-access CC-BY pilot; demonstrates observable failure alignment without claiming broad generalization across all real-world chart styles or model families.</p>
+  </div>
+
+  <div class="card">
+    <h2>Experiment 5 — Held-Out Generalization on Unseen Parameter Configurations</h2>
+    <table>
+      <thead><tr><th>Model</th><th>Domain / Subtask</th><th>Held-Out Points</th><th>Calibration MAE</th><th>Brier Score</th><th>Failure-Region Accuracy</th></tr></thead>
+      <tbody><tr><td><b>gemini-3.5-flash-lite</b></td><td>topology / gap_vs_connected</td><td>8</td><td>0.167</td><td>0.109</td><td><b>75.0%</b></td></tr><tr><td><b>gemini-3.5-flash-lite</b></td><td>charts / close_bars</td><td>8</td><td>0.000</td><td>0.000</td><td><b>100.0%</b></td></tr><tr><td><b>gemini-3.1-flash-lite</b></td><td>topology / gap_vs_connected</td><td>8</td><td>0.101</td><td>0.043</td><td><b>75.0%</b></td></tr><tr><td><b>gemini-3.1-flash-lite</b></td><td>charts / close_bars</td><td>8</td><td>0.000</td><td>0.000</td><td><b>100.0%</b></td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>Sample Causal Triplets (Baseline A &rarr; Meaningful B &rarr; Nuisance C)</h2>
+  
+            <div class="card">
+              <h3>topo_gap_vs_connected_000 <span class="tag">topology / gap_vs_connected</span></h3>
+              <p class="q">Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.</p>
+              <div class="triplet-grid">
+                <div><img src="../images/topo_gap_vs_connected_000/topo_gap_vs_connected_000_A.png" alt="Baseline A"/><div class="cap"><b>Baseline (A)</b><br/>GT: Yes</div></div>
+                <div><img src="../images/topo_gap_vs_connected_000/topo_gap_vs_connected_000_B.png" alt="Meaningful B"/><div class="cap"><b>Meaningful (B)</b><br/>GT: No</div></div>
+                <div><img src="../images/topo_gap_vs_connected_000/topo_gap_vs_connected_000_C.png" alt="Nuisance C"/><div class="cap"><b>Nuisance (C)</b><br/>GT: Yes</div></div>
+              </div>
+              <div class='pred-row'><code>gemini-3.1-flash-lite</code>: A=Yes (OK) | B=No (OK) | C=Yes (OK)</div><div class='pred-row'><code>gemini-3.5-flash-lite</code>: A=Yes (OK) | B=No (OK) | C=Yes (OK)</div>
+            </div>
+            
+            <div class="card">
+              <h3>topo_gap_vs_connected_001 <span class="tag">topology / gap_vs_connected</span></h3>
+              <p class="q">Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.</p>
+              <div class="triplet-grid">
+                <div><img src="../images/topo_gap_vs_connected_001/topo_gap_vs_connected_001_A.png" alt="Baseline A"/><div class="cap"><b>Baseline (A)</b><br/>GT: No</div></div>
+                <div><img src="../images/topo_gap_vs_connected_001/topo_gap_vs_connected_001_B.png" alt="Meaningful B"/><div class="cap"><b>Meaningful (B)</b><br/>GT: Yes</div></div>
+                <div><img src="../images/topo_gap_vs_connected_001/topo_gap_vs_connected_001_C.png" alt="Nuisance C"/><div class="cap"><b>Nuisance (C)</b><br/>GT: No</div></div>
+              </div>
+              <div class='pred-row'><code>gemini-3.1-flash-lite</code>: A=No (OK) | B=Yes (OK) | C=No (OK)</div><div class='pred-row'><code>gemini-3.5-flash-lite</code>: A=No (OK) | B=Yes (OK) | C=No (OK)</div>
+            </div>
+            
+            <div class="card">
+              <h3>topo_gap_vs_connected_002 <span class="tag">topology / gap_vs_connected</span></h3>
+              <p class="q">Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.</p>
+              <div class="triplet-grid">
+                <div><img src="../images/topo_gap_vs_connected_002/topo_gap_vs_connected_002_A.png" alt="Baseline A"/><div class="cap"><b>Baseline (A)</b><br/>GT: Yes</div></div>
+                <div><img src="../images/topo_gap_vs_connected_002/topo_gap_vs_connected_002_B.png" alt="Meaningful B"/><div class="cap"><b>Meaningful (B)</b><br/>GT: No</div></div>
+                <div><img src="../images/topo_gap_vs_connected_002/topo_gap_vs_connected_002_C.png" alt="Nuisance C"/><div class="cap"><b>Nuisance (C)</b><br/>GT: Yes</div></div>
+              </div>
+              <div class='pred-row'><code>gemini-3.1-flash-lite</code>: A=Yes (OK) | B=No (OK) | C=Yes (OK)</div><div class='pred-row'><code>gemini-3.5-flash-lite</code>: A=Yes (OK) | B=No (OK) | C=Yes (OK)</div>
+            </div>
+            
+            <div class="card">
+              <h3>topo_gap_vs_connected_003 <span class="tag">topology / gap_vs_connected</span></h3>
+              <p class="q">Are anchor circle A and anchor circle B connected by a continuous blue/colored path (ignoring thin gray background gridlines or separate gray distractor bars)? Answer strictly with one word: Yes or No.</p>
+              <div class="triplet-grid">
+                <div><img src="../images/topo_gap_vs_connected_003/topo_gap_vs_connected_003_A.png" alt="Baseline A"/><div class="cap"><b>Baseline (A)</b><br/>GT: No</div></div>
+                <div><img src="../images/topo_gap_vs_connected_003/topo_gap_vs_connected_003_B.png" alt="Meaningful B"/><div class="cap"><b>Meaningful (B)</b><br/>GT: Yes</div></div>
+                <div><img src="../images/topo_gap_vs_connected_003/topo_gap_vs_connected_003_C.png" alt="Nuisance C"/><div class="cap"><b>Nuisance (C)</b><br/>GT: No</div></div>
+              </div>
+              <div class='pred-row'><code>gemini-3.1-flash-lite</code>: A=No (OK) | B=Yes (OK) | C=No (OK)</div><div class='pred-row'><code>gemini-3.5-flash-lite</code>: A=No (OK) | B=Yes (OK) | C=No (OK)</div>
+            </div>
+            
+
+  <div class="card">
+    <h2>Research Limitations &amp; Integrity</h2>
+    <ul>
+      <li>All metrics measure observable model behaviour and do not claim internal neural mechanisms.</li>
+      <li>Synthetic task performance does not establish universal real-world performance; the 15-chart CC-BY pilot is an exploratory transfer study.</li>
+      <li>Simulated reference profiles (<code>sim-*</code>) are strictly labeled and separated from live VLM API evaluations.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
