@@ -10,11 +10,20 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from shapely.ops import nearest_points, unary_union
 
 from blindspot_hunter.schemas import ConditionRole, Domain, TaskSpec
 
 CANVAS_SIZE = 512
+
+
+def _norm_bbox(x1: float, y1: float, x2: float, y2: float) -> list[float]:
+    return [
+        round(max(0.0, min(1.0, x1 / CANVAS_SIZE)), 4),
+        round(max(0.0, min(1.0, y1 / CANVAS_SIZE)), 4),
+        round(max(0.0, min(1.0, x2 / CANVAS_SIZE)), 4),
+        round(max(0.0, min(1.0, y2 / CANVAS_SIZE)), 4),
+    ]
 
 
 def _load_font(size: int = 20) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
@@ -159,6 +168,16 @@ def _generate_gap_vs_connected(
         draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=fill_c, outline=(255, 255, 255), width=2)
         draw.text((cx - 7, cy - 11), label, fill=(255, 255, 255), font=font)
 
+    gap_pad = max(42.0, stroke_px * 2.5 + gap_px / 2.0)
+    ev_bbox = _norm_bbox(mid_x - gap_pad, mid_y - gap_pad, mid_x + gap_pad, mid_y + gap_pad)
+    ev_region = {
+        "evidence_type": "continuous_bridge" if shapely_connected else "bridge_gap",
+        "bbox": ev_bbox,
+        "alt_bboxes": [],
+        "anchor_point": [round(mid_x / CANVAS_SIZE, 4), round(mid_y / CANVAS_SIZE, 4)],
+        "description": "Middle bridge zone connecting or separating path segments between anchor A and anchor B.",
+    }
+
     return {
         "image": img,
         "question": (
@@ -179,6 +198,7 @@ def _generate_gap_vs_connected(
             "foreground_rgb": path_color,
             "background_rgb": bg_color,
             "condition": condition.value,
+            "evidence_region": ev_region,
         },
     }
 
@@ -246,6 +266,28 @@ def _generate_intersection_vs_nearmiss(
     draw.line(list(line1.coords), fill=curve1_color, width=stroke_px, joint="curve")
     draw.line(list(line2.coords), fill=curve2_color, width=stroke_px, joint="curve")
 
+    if actual_intersect:
+        inter = geom1.intersection(geom2)
+        b = inter.bounds
+        cx_i = (b[0] + b[2]) / 2.0
+        cy_i = (b[1] + b[3]) / 2.0
+        ev_bbox = _norm_bbox(b[0] - 36.0, b[1] - 36.0, b[2] + 36.0, b[3] + 36.0)
+        ev_type = "curve_intersection"
+    else:
+        p1, p2 = nearest_points(geom1, geom2)
+        cx_i = (p1.x + p2.x) / 2.0
+        cy_i = (p1.y + p2.y) / 2.0
+        ev_bbox = _norm_bbox(cx_i - 44.0, cy_i - 44.0, cx_i + 44.0, cy_i + 44.0)
+        ev_type = "near_miss_clearance"
+
+    ev_region = {
+        "evidence_type": ev_type,
+        "bbox": ev_bbox,
+        "alt_bboxes": [],
+        "anchor_point": [round(cx_i / CANVAS_SIZE, 4), round(cy_i / CANVAS_SIZE, 4)],
+        "description": "Intersection crossing or minimum-clearance region between the blue and orange curves.",
+    }
+
     gt = "Yes" if actual_intersect else "No"
     return {
         "image": img,
@@ -265,6 +307,7 @@ def _generate_intersection_vs_nearmiss(
             "foreground_rgb": curve1_color,
             "background_rgb": bg_color,
             "condition": condition.value,
+            "evidence_region": ev_region,
         },
     }
 
@@ -338,6 +381,31 @@ def _generate_enclosure_check(
     font = _load_font(18)
     draw.text((px + 15, py - 10), "X", fill=(15, 23, 42), font=font)
 
+    if inside_closed:
+        b = ring_poly.bounds
+        ev_bbox = _norm_bbox(b[0] - 12.0, b[1] - 12.0, b[2] + 12.0, b[3] + 12.0)
+        ex, ey = px, py
+        ev_type = "closed_enclosure"
+        alt_boxes = [_norm_bbox(px - 36.0, py - 36.0, px + 36.0, py + 36.0)]
+    else:
+        if len(open_pts) >= 2:
+            ex = (open_pts[0][0] + open_pts[-1][0]) / 2.0
+            ey = (open_pts[0][1] + open_pts[-1][1]) / 2.0
+        else:
+            ex, ey = cx, cy
+        pad_g = max(44.0, gap_arc_px * 0.65)
+        ev_bbox = _norm_bbox(ex - pad_g, ey - pad_g, ex + pad_g, ey + pad_g)
+        ev_type = "ring_opening_gap"
+        alt_boxes = [_norm_bbox(px - 36.0, py - 36.0, px + 36.0, py + 36.0)]
+
+    ev_region = {
+        "evidence_type": ev_type,
+        "bbox": ev_bbox,
+        "alt_bboxes": alt_boxes,
+        "anchor_point": [round(ex / CANVAS_SIZE, 4), round(ey / CANVAS_SIZE, 4)],
+        "description": "Closed boundary around dot X or opening gap along the perimeter.",
+    }
+
     gt = "Yes" if inside_closed else "No"
     return {
         "image": img,
@@ -356,6 +424,7 @@ def _generate_enclosure_check(
             "foreground_rgb": ring_color,
             "background_rgb": bg_color,
             "condition": condition.value,
+            "evidence_region": ev_region,
         },
     }
 

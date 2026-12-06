@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3B82F6?style=flat-square)](pyproject.toml)
 [![Frontend: React 19 + Vite](https://img.shields.io/badge/Frontend-React_19_%2B_Vite-8B5CF6?style=flat-square)](frontend/package.json)
-[![Tests](https://img.shields.io/badge/pytest-14_passed-22C55E?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-18_passed-22C55E?style=flat-square)](tests/)
 
 **Causal Perception Forensics & Adaptive Failure-Boundary Discovery for Vision-Language Models**
 
@@ -48,9 +48,9 @@ Every evaluated family pairs three deterministic renders from a shared seed so m
 
 Inside the React dashboard (`http://localhost:5173`), users and evaluators can inspect Experiment 1–5 metrics, watch Module 3 reject invalid `< 2px` specs live, query real VLM endpoints in real time, run 1D monotonic boundary bisection, filter the 15 CC-BY real-world charts, and probe custom uploaded PNG/JPG diagrams.
 
-| Overview Metrics (`Exp 1–5`) | Live Causal Triplet Studio |
+| Overview Metrics (`Exp 1–5`) | Live Evidence Overlay & Demo C Detection (`EVS / EAS / ECE`) |
 | :---: | :---: |
-| <img src="docs/screenshots/dashboard_overview.png" width="420" alt="Dashboard Overview Metrics"/> | <img src="docs/screenshots/dashboard_triplet_studio.png" width="420" alt="Live Causal Triplet Studio"/> |
+| <img src="docs/screenshots/dashboard_overview.png" width="420" alt="Dashboard Overview Metrics"/> | <img src="docs/screenshots/dashboard_evidence_overlay.png" width="420" alt="Live Evidence Overlay & Demo C Detection"/> |
 
 ---
 
@@ -67,6 +67,7 @@ Evaluated live on Google Gemini REST endpoints (`gemini-3.5-flash-lite` & `gemin
 | **Exp 3 — 2D Topology AU-BEQC (`seeds=[42,43]`, Adp vs Grid)** | `0.220±0.000` vs `0.173` | `0.183±0.003` vs `0.173` | GP Straddle maps level-set boundary at τ = 0.80 |
 | **Exp 5 — Held-Out Region Accuracy (Topology / Charts)** | `75%` / `100%` | `75%` / `100%` | GP surrogate generalizes to unseen configs |
 | **Exp 4 — Real-World 15-Chart CC-BY Pilot** | `14/15` (`93.3%`, CI `[70.2%, 98.8%]`) | `15/15` (`100.0%`, CI `[79.6%, 100.0%]`) | `gemini-3.5-flash-lite` failed `real_09` ratio check (`1.80x < 2x`) |
+| **Evidence Engine — Answer Acc / `EVS` / `EAS` (`n=18`)** | `100.0%` / `94.4%` / **`94.4%`** | `94.4%` / `61.1%` / **`55.6%`** | `3.1` hit **`7/18` (`38.9%`)** "Right Answer, Wrong Evidence" (`Demo C`), `ECE=0.056` |
 
 | Causal Metrics & Failure Taxonomy | 2D GP Straddle Failure Boundary (`gap_px × distractor_count`) |
 | :---: | :---: |
@@ -76,13 +77,14 @@ Evaluated live on Google Gemini REST endpoints (`gemini-3.5-flash-lite` & `gemin
 
 ---
 
-## Core Modules (Experiments 1–5)
+## Core Modules (Experiments 1–5 + Evidence Engine)
 
-1. **Experiment 1 — Ground-Truth Validity & Diversity** ([topology.py](src/blindspot_hunter/generators/topology.py), [charts.py](src/blindspot_hunter/generators/charts.py), [validator.py](src/blindspot_hunter/validator.py)): Deterministic `shapely` polygons & non-OCR charts (`ocr_labels_omitted=True`), WCAG 2.1 contrast (`>= 3.0`), sub-pixel legibility floors, and SHA-256 uniqueness enforcement.
+1. **Experiment 1 — Ground-Truth Validity & Diversity** ([topology.py](src/blindspot_hunter/generators/topology.py), [charts.py](src/blindspot_hunter/generators/charts.py), [validator.py](src/blindspot_hunter/validator.py)): Deterministic `shapely` polygons & non-OCR charts (`ocr_labels_omitted=True`), WCAG 2.1 contrast (`>= 3.0`), sub-pixel legibility floors, SHA-256 uniqueness, and perceptual pixel-diff near-duplicate rejection.
 2. **Experiment 2 — Counterfactual Causal Reliability** ([interventions.py](src/blindspot_hunter/interventions.py), [metrics.py](src/blindspot_hunter/metrics.py), [models.py](src/blindspot_hunter/models.py), [cache.py](src/blindspot_hunter/cache.py)): Separates `TCS` (`A & B`) from full `CPR` (`A & B & C`), computes `IS`, `NI`, `Prior Bias Rate`, 95% Wilson Score CIs, and failure taxonomy with SQLite caching and exponential `429`/`5xx` backoff.
-3. **Experiment 3 — Adaptive Failure-Boundary Discovery** ([adaptive_search.py](src/blindspot_hunter/adaptive_search.py)): 1D monotonic binary search (empirical endpoint check) + 2D Gaussian Process Straddle (`Matern(nu=2.5) + WhiteKernel`) benchmarked against Fixed Grid and Random Sampling using **AU-BEQC** across multiple seeds.
-4. **Experiment 4 — Real-World 15-Chart CC-BY Pilot** ([pilot.py](src/blindspot_hunter/pilot.py), [data/real_pilot/manifest.json](data/real_pilot/manifest.json)): 15 *Our World in Data* charts (`CC-BY 4.0`) paired with official downloaded CSV verification tables (`data/real_pilot/csv/`).
-5. **Experiment 5 — Held-Out Generalization** ([adaptive_search.py](src/blindspot_hunter/adaptive_search.py)): Evaluates GP boundary Calibration MAE, Brier Score, and Failure-Region Classification Accuracy on unseen parameters.
+3. **Visual Evidence Verification & Self-Reported Confidence** ([evidence.py](src/blindspot_hunter/evidence.py)): Validates model-cited bounding boxes and points against exact deterministic Shapely/Matplotlib feature regions (`EVS`, `EAS`, full-image cheat rejection `<=72%`, and **Demo C** detection), alongside `self_reported_confidence`, abstention coverage, selective risk, Brier Score, and 5-bin ECE.
+4. **Experiment 3 — Adaptive Failure-Boundary Discovery** ([adaptive_search.py](src/blindspot_hunter/adaptive_search.py)): 1D monotonic binary search (empirical endpoint check) + 2D Gaussian Process Straddle (`Matern(nu=2.5) + WhiteKernel`) benchmarked against Fixed Grid and Random Sampling using **AU-BEQC** across multiple seeds.
+5. **Experiment 4 — Real-World 15-Chart CC-BY Pilot** ([pilot.py](src/blindspot_hunter/pilot.py), [data/real_pilot/manifest.json](data/real_pilot/manifest.json)): 15 *Our World in Data* charts (`CC-BY 4.0`) paired with official downloaded CSV verification tables (`data/real_pilot/csv/`).
+6. **Experiment 5 — Held-Out Generalization** ([adaptive_search.py](src/blindspot_hunter/adaptive_search.py)): Evaluates GP boundary Calibration MAE, Brier Score, and Failure-Region Classification Accuracy on unseen parameters.
 
 Detailed methodology and engineering logs are in [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) and [VALIDATION_EVIDENCE.md](VALIDATION_EVIDENCE.md).
 
@@ -124,6 +126,9 @@ open outputs/atlas/robustness_atlas.html
 # Generate & validate causal families (Exp 1)
 PYTHONPATH=src .venv/bin/python -m blindspot_hunter.cli generate --families-per-subtask 4
 
+# Run Visual Evidence Verification & Self-Reported Confidence benchmark
+PYTHONPATH=src .venv/bin/python -m blindspot_hunter.cli evidence --families-per-subtask 1 --models gemini-3.5-flash-lite gemini-3.1-flash-lite
+
 # Run Real-World 15-Chart CC-BY Pilot (Exp 4)
 PYTHONPATH=src .venv/bin/python -m blindspot_hunter.cli pilot --models gemini-3.5-flash-lite gemini-3.1-flash-lite
 
@@ -155,7 +160,8 @@ blindspot-hunter/
 ├── src/blindspot_hunter/
 │   ├── generators/               # Deterministic Shapely topology & Matplotlib charts
 │   ├── interventions.py          # (A, B, C) causal triplet builder
-│   ├── validator.py              # Contrast, >=2px legibility, invariant & SHA-256 checks
+│   ├── validator.py              # Contrast, >=2px legibility, invariant, SHA-256 & perceptual diff checks
+│   ├── evidence.py               # Visual Evidence Verification (EVS/EAS, Demo C) & Confidence Calibration (ECE)
 │   ├── models.py / cache.py      # Gemini/OpenAI/OpenRouter REST clients + SQLite cache
 │   ├── metrics.py                # TCS, CPR, IS, NI, Prior Bias, Wilson CI, taxonomy
 │   ├── adaptive_search.py        # 1D monotonic bisection & 2D GP Straddle + Exp 5 held-out
@@ -168,7 +174,7 @@ blindspot-hunter/
 ├── data/real_pilot/              # 15 CC-BY OWID PNG charts + verified CSV data
 ├── outputs/                      # Pre-generated live Experiment 1-5 JSONs, PNGs & HTML Atlas
 ├── docs/screenshots/             # Dashboard screenshots
-├── tests/                        # 14 unit & integration tests (backend, API, Streamlit)
+├── tests/                        # 18 unit & integration tests (backend, evidence, API, Streamlit)
 ├── TECHNICAL_REPORT.md           # Design choices, variation strategy & measured findings
 ├── VALIDATION_EVIDENCE.md        # Validator rejection logs, live failures & engineering fixes
 └── LICENSE                       # MIT License

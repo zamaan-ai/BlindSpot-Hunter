@@ -69,6 +69,8 @@ export default function App() {
   const [studioData, setStudioData] = useState<any>(null);
   const [studioLoading, setStudioLoading] = useState<boolean>(false);
   const [evalLoading, setEvalLoading] = useState<boolean>(false);
+  const [evidenceLoading, setEvidenceLoading] = useState<boolean>(false);
+  const [showGtOverlay, setShowGtOverlay] = useState<boolean>(true);
   const [evalError, setEvalError] = useState<string>('');
 
   // 1D Hunt state
@@ -177,6 +179,32 @@ export default function App() {
     }
   };
 
+  const verifyVisualEvidence = async () => {
+    setEvidenceLoading(true);
+    setEvalError('');
+    try {
+      const resp = await fetch('/api/eval-evidence', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          domain,
+          subtask,
+          seed,
+          params: currentStudioParams(),
+          model_id: effectiveModel,
+          api_key: apiKey || null,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.detail || 'Evidence verification failed');
+      setStudioData(data);
+    } catch (e: any) {
+      setEvalError(e.message || String(e));
+    } finally {
+      setEvidenceLoading(false);
+    }
+  };
+
   const run1DHunt = async () => {
     setHuntLoading(true);
     try {
@@ -232,6 +260,7 @@ export default function App() {
   const boundaries = overview?.boundaries || {};
   const heldout = overview?.heldout || [];
   const pilot = overview?.pilot || {};
+  const evidenceOverview = overview?.evidence || {};
   const pilotEntries = overview?.pilot_manifest?.entries || [];
 
   const summaries: SummaryRow[] = evals?.summaries || [];
@@ -442,6 +471,53 @@ export default function App() {
               </div>
             </div>
 
+            {/* Evidence Verification & Self-Reported Confidence Calibration */}
+            {(evidenceOverview?.summaries || []).length > 0 && (
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-lg font-medium text-white">Visual Evidence Verification (EVS / EAS) &amp; Self-Reported Confidence (ECE)</h3>
+                    <p className="text-xs text-zinc-400">
+                      Checks whether models ground answers in the deterministic feature box rather than guessing right from wrong regions (Demo C).
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] text-emerald-300">
+                    {evidenceOverview.n_families} Families · {evidenceOverview.n_tasks_per_model} Tasks / Model
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="border-b border-white/10 text-xs text-zinc-400 uppercase">
+                      <tr>
+                        <th className="py-2 pr-4">Model</th>
+                        <th className="py-2 pr-4">Answer Acc</th>
+                        <th className="py-2 pr-4">EVS (Valid Region)</th>
+                        <th className="py-2 pr-4">EAS (Agreed)</th>
+                        <th className="py-2 pr-4">Demo C (Right/WrongEv)</th>
+                        <th className="py-2 pr-4">Coverage</th>
+                        <th className="py-2 pr-4">Self-Conf ECE</th>
+                        <th className="py-2">Brier</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                      {evidenceOverview.summaries.map((ev: any) => (
+                        <tr key={ev.model_id}>
+                          <td className="py-2.5 pr-4 font-medium text-amber-300">{ev.model_id}</td>
+                          <td className="py-2.5 pr-4">{(ev.answer_accuracy * 100).toFixed(1)}%</td>
+                          <td className="py-2.5 pr-4 text-emerald-300">{(ev.evs * 100).toFixed(1)}%</td>
+                          <td className="py-2.5 pr-4 font-semibold text-white">{(ev.eas * 100).toFixed(1)}%</td>
+                          <td className="py-2.5 pr-4 text-rose-300">{ev.right_answer_wrong_evidence_count} ({(ev.right_answer_wrong_evidence_rate * 100).toFixed(1)}%)</td>
+                          <td className="py-2.5 pr-4">{(ev.coverage * 100).toFixed(0)}%</td>
+                          <td className="py-2.5 pr-4">{ev.ece !== null ? ev.ece.toFixed(3) : 'N/A'}</td>
+                          <td className="py-2.5">{ev.brier_score !== null ? ev.brier_score.toFixed(3) : 'N/A'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
             {/* Exp 1 Rejections */}
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
               <h3 className="mb-3 text-lg font-medium">Experiment 1 — Independent Validator Rejection Audit</h3>
@@ -524,14 +600,33 @@ export default function App() {
                     Drag sliders below legibility thresholds (&lt;2px gap or &lt;2.5 delta) to watch Module 3 Validator reject ambiguous specs live.
                   </p>
                 </div>
-                <button
-                  onClick={queryLiveTriplet}
-                  disabled={evalLoading || !studioData}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4514C1] via-[#E8522D] to-[#F59E45] px-5 py-2.5 text-sm font-medium text-white shadow-lg transition hover:brightness-110 disabled:opacity-50"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  {evalLoading ? `Querying ${effectiveModel}...` : `Query ${effectiveModel} Live (A, B, C)`}
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <label className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-zinc-300">
+                    <input
+                      type="checkbox"
+                      checked={showGtOverlay}
+                      onChange={(e) => setShowGtOverlay(e.target.checked)}
+                      className="accent-emerald-500"
+                    />
+                    GT Region Overlay
+                  </label>
+                  <button
+                    onClick={queryLiveTriplet}
+                    disabled={evalLoading || evidenceLoading || !studioData}
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/10 disabled:opacity-50"
+                  >
+                    <Sparkles className="h-4 w-4 text-amber-300" />
+                    {evalLoading ? `Querying ${effectiveModel}...` : `Query ${effectiveModel} (A, B, C)`}
+                  </button>
+                  <button
+                    onClick={verifyVisualEvidence}
+                    disabled={evalLoading || evidenceLoading || !studioData}
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4514C1] via-[#E8522D] to-[#F59E45] px-5 py-2.5 text-sm font-medium text-white shadow-lg transition hover:brightness-110 disabled:opacity-50"
+                  >
+                    <Target className="h-4 w-4" />
+                    {evidenceLoading ? `Verifying Evidence...` : `Verify Evidence + Confidence`}
+                  </button>
+                </div>
               </div>
 
               <div className="grid gap-4 md:grid-cols-3">
@@ -685,22 +780,137 @@ export default function App() {
                     {(['baseline', 'meaningful', 'nuisance'] as const).map((role) => {
                       const task = studioData.family[role];
                       const pred = studioData.predictions?.[role];
+                      const evRec = studioData.evidence_records?.[role];
+                      const gtRegion = task?.metadata?.evidence_region;
+                      const gtBox = gtRegion?.bbox as [number, number, number, number] | undefined;
+                      const citedBox = evRec?.cited_bbox as [number, number, number, number] | undefined;
+                      const citedPt = evRec?.cited_point as [number, number] | undefined;
                       return (
                         <div key={role} className="rounded-xl border border-white/10 bg-slate-900/70 p-3">
-                          <img src={`${studioData.image_urls[role]}?t=${seed}-${gapPx}-${barDelta}`} alt={role} className="w-full rounded-lg bg-white" />
+                          <div className="relative overflow-hidden rounded-lg bg-white">
+                            <img src={`${studioData.image_urls[role]}?t=${seed}-${gapPx}-${barDelta}`} alt={role} className="block w-full" />
+                            {(showGtOverlay || evRec) && (
+                              <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
+                                {showGtOverlay && gtBox && (
+                                  <rect
+                                    x={gtBox[0] * 100}
+                                    y={gtBox[1] * 100}
+                                    width={(gtBox[2] - gtBox[0]) * 100}
+                                    height={(gtBox[3] - gtBox[1]) * 100}
+                                    fill="rgba(16, 185, 129, 0.12)"
+                                    stroke="#10B981"
+                                    strokeWidth="1.2"
+                                    strokeDasharray="3 2"
+                                  />
+                                )}
+                                {citedBox && (
+                                  <rect
+                                    x={citedBox[0] * 100}
+                                    y={citedBox[1] * 100}
+                                    width={(citedBox[2] - citedBox[0]) * 100}
+                                    height={(citedBox[3] - citedBox[1]) * 100}
+                                    fill="rgba(245, 158, 11, 0.14)"
+                                    stroke="#F59E0B"
+                                    strokeWidth="1.4"
+                                  />
+                                )}
+                                {citedPt && (
+                                  <circle
+                                    cx={citedPt[0] * 100}
+                                    cy={citedPt[1] * 100}
+                                    r="2.2"
+                                    fill="#F59E0B"
+                                    stroke="#0F172A"
+                                    strokeWidth="0.6"
+                                  />
+                                )}
+                              </svg>
+                            )}
+                          </div>
                           <div className="mt-3 flex items-center justify-between text-xs">
                             <span className="font-semibold capitalize text-amber-300">{role}</span>
                             <span className="rounded bg-white/10 px-2 py-0.5 font-mono">GT: {task.ground_truth}</span>
                           </div>
+                          {showGtOverlay && gtBox && (
+                            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
+                              <span className="inline-flex items-center gap-1 text-emerald-300">
+                                <span className="h-2 w-2 rounded-xs border border-emerald-400 bg-emerald-400/20" />
+                                GT: {gtRegion?.evidence_type}
+                              </span>
+                              {evRec && (
+                                <span className="inline-flex items-center gap-1 text-amber-300">
+                                  <span className="h-2 w-2 rounded-xs border border-amber-400 bg-amber-400/20" />
+                                  Model Cited
+                                </span>
+                              )}
+                            </div>
+                          )}
                           {pred && (
                             <div className={`mt-2 rounded-lg px-2.5 py-1.5 text-xs font-medium ${pred.is_correct ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}`}>
                               {pred.model_id}: <b>{pred.parsed_answer}</b> ({pred.is_correct ? 'PASS' : 'FAIL'} · {pred.latency_ms}ms)
+                            </div>
+                          )}
+                          {evRec && (
+                            <div className="mt-2 space-y-1.5 rounded-lg border border-white/10 bg-slate-950/70 p-2.5 text-[11px]">
+                              <div className="flex flex-wrap items-center justify-between gap-1">
+                                <span className={evRec.is_correct ? 'font-semibold text-emerald-300' : 'font-semibold text-rose-300'}>
+                                  Ans: {evRec.parsed_answer} ({evRec.is_correct ? 'OK' : 'FAIL'})
+                                </span>
+                                <span className="text-zinc-300">
+                                  Self-Conf: <b>{evRec.self_reported_confidence !== null ? `${Math.round(evRec.self_reported_confidence * 100)}%` : 'N/A'}</b>
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap items-center justify-between gap-1">
+                                <span className={evRec.evidence_valid ? 'text-emerald-300' : 'text-rose-300'}>
+                                  EVS: <b>{evRec.evidence_valid ? 'VALID' : 'INVALID'}</b> (IoU {evRec.evidence_iou.toFixed(2)})
+                                </span>
+                                <span className={evRec.evidence_answer_agreement ? 'text-emerald-300' : 'text-amber-300'}>
+                                  EAS: <b>{evRec.evidence_answer_agreement ? 'AGREED' : 'MISMATCH'}</b>
+                                </span>
+                              </div>
+                              {evRec.right_answer_wrong_evidence && (
+                                <div className="rounded bg-amber-500/20 px-2 py-1 font-medium text-amber-200">
+                                  Demo C: Right Answer, Wrong Visual Region
+                                </div>
+                              )}
+                              {evRec.visual_observation && (
+                                <p className="text-zinc-400">{evRec.visual_observation}</p>
+                              )}
                             </div>
                           )}
                         </div>
                       );
                     })}
                   </div>
+
+                  {studioData.summary && (
+                    <div className="grid gap-3 sm:grid-cols-4">
+                      <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                        <div className="text-xs text-zinc-400">Evidence Validity (EVS)</div>
+                        <div className="mt-1 text-lg font-semibold text-emerald-300">
+                          {(studioData.summary.evs * 100).toFixed(1)}%
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                        <div className="text-xs text-zinc-400">Evidence–Answer (EAS)</div>
+                        <div className="mt-1 text-lg font-semibold text-white">
+                          {(studioData.summary.eas * 100).toFixed(1)}%
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                        <div className="text-xs text-zinc-400">Demo C (Right/WrongEv)</div>
+                        <div className="mt-1 text-lg font-semibold text-amber-300">
+                          {studioData.summary.right_answer_wrong_evidence_count} / {studioData.summary.n_tasks}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                        <div className="text-xs text-zinc-400">Self-Reported ECE</div>
+                        <div className="mt-1 text-lg font-semibold text-cyan-300">
+                          {studioData.summary.ece !== null ? studioData.summary.ece.toFixed(3) : 'N/A'}
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {studioData.predictions && (
                     <div className="grid gap-3 sm:grid-cols-4">

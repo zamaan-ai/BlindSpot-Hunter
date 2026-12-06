@@ -1,0 +1,2037 @@
+{
+  "n_families": 6,
+  "n_tasks_per_model": 18,
+  "summaries": [
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "confidence_label": "self_reported_confidence",
+      "n_tasks": 18,
+      "n_answered": 18,
+      "n_abstained": 0,
+      "coverage": 1.0,
+      "selective_risk": 0.0,
+      "answer_accuracy": 1.0,
+      "evs": 0.9444,
+      "eas": 0.9444,
+      "right_answer_wrong_evidence_count": 1,
+      "right_answer_wrong_evidence_rate": 0.0556,
+      "brier_score": 0.0,
+      "ece": 0.0,
+      "accuracy_ci95": [
+        0.8241,
+        1.0
+      ],
+      "evs_ci95": [
+        0.7424,
+        0.9901
+      ],
+      "eas_ci95": [
+        0.7424,
+        0.9901
+      ],
+      "calibration_bins": [
+        {
+          "bin": "0.0-0.2",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.2-0.4",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.4-0.6",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.6-0.8",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.8-1.0",
+          "count": 18,
+          "avg_confidence": 1.0,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "confidence_label": "self_reported_confidence",
+      "n_tasks": 18,
+      "n_answered": 18,
+      "n_abstained": 0,
+      "coverage": 1.0,
+      "selective_risk": 0.0556,
+      "answer_accuracy": 0.9444,
+      "evs": 0.6111,
+      "eas": 0.5556,
+      "right_answer_wrong_evidence_count": 7,
+      "right_answer_wrong_evidence_rate": 0.3889,
+      "brier_score": 0.0556,
+      "ece": 0.0556,
+      "accuracy_ci95": [
+        0.7424,
+        0.9901
+      ],
+      "evs_ci95": [
+        0.3862,
+        0.797
+      ],
+      "eas_ci95": [
+        0.3372,
+        0.7544
+      ],
+      "calibration_bins": [
+        {
+          "bin": "0.0-0.2",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.2-0.4",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.4-0.6",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.6-0.8",
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": "0.8-1.0",
+          "count": 18,
+          "avg_confidence": 1.0,
+          "accuracy": 0.9444
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "task_id": "topo_gap_vs_connected_000_A",
+      "family_id": "topo_gap_vs_connected_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.128,
+        0.438,
+        0.875,
+        0.552
+      ],
+      "cited_point": [
+        0.5,
+        0.485
+      ],
+      "cited_evidence_type": "continuous_path",
+      "visual_observation": "A continuous blue path directly connects anchor circle A and anchor circle B.",
+      "gt_bbox": [
+        0.393,
+        0.3639,
+        0.557,
+        0.5279
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "continuous_bridge",
+      "evidence_valid": true,
+      "evidence_iou": 0.1515,
+      "evidence_containment": 0.5482,
+      "point_in_region": true,
+      "center_distance": 0.0464,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth continuous_bridge (IoU=0.15, containment=0.55, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"continuous_path\",\n  \"evidence_bbox\": [\n    0.128,\n    0.438,\n    0.875,\n    0.552\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.485\n  ],\n  \"observation\": \"A continuous blue path directly connects anchor circle A and anchor circle B.\"\n}",
+      "latency_ms": 4008.02,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_gap_vs_connected_000_B",
+      "family_id": "topo_gap_vs_connected_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.435,
+        0.435,
+        0.565,
+        0.465
+      ],
+      "cited_point": [
+        0.5,
+        0.45
+      ],
+      "cited_evidence_type": "bridge_gap",
+      "visual_observation": "The blue path connecting anchor circle A and anchor circle B contains a visible gap in the middle.",
+      "gt_bbox": [
+        0.393,
+        0.3639,
+        0.557,
+        0.5279
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "bridge_gap",
+      "evidence_valid": true,
+      "evidence_iou": 0.1349,
+      "evidence_containment": 0.9385,
+      "point_in_region": true,
+      "center_distance": 0.0253,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth bridge_gap (IoU=0.13, containment=0.94, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [\n    0.435,\n    0.435,\n    0.565,\n    0.465\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.45\n  ],\n  \"observation\": \"The blue path connecting anchor circle A and anchor circle B contains a visible gap in the middle.\"\n}",
+      "latency_ms": 3860.8,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_gap_vs_connected_000_C",
+      "family_id": "topo_gap_vs_connected_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.126,
+        0.435,
+        0.874,
+        0.552
+      ],
+      "cited_point": [
+        0.5,
+        0.49
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "A continuous blue line connects anchor circle A and anchor circle B directly.",
+      "gt_bbox": [
+        0.393,
+        0.3639,
+        0.557,
+        0.5279
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "continuous_bridge",
+      "evidence_valid": true,
+      "evidence_iou": 0.1536,
+      "evidence_containment": 0.5665,
+      "point_in_region": true,
+      "center_distance": 0.0507,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth continuous_bridge (IoU=0.15, containment=0.57, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.126, 0.435, 0.874, 0.552],\n  \"evidence_point\": [0.50, 0.49],\n  \"observation\": \"A continuous blue line connects anchor circle A and anchor circle B directly.\"\n}",
+      "latency_ms": 2997.77,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_intersection_vs_nearmiss_000_A",
+      "family_id": "topo_intersection_vs_nearmiss_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.45,
+        0.41,
+        0.57,
+        0.49
+      ],
+      "cited_point": [
+        0.51,
+        0.45
+      ],
+      "cited_evidence_type": "intersection",
+      "visual_observation": "The blue and orange curves clearly intersect in the center of the image.",
+      "gt_bbox": [
+        0.455,
+        0.3752,
+        0.6226,
+        0.5349
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "curve_intersection",
+      "evidence_valid": true,
+      "evidence_iou": 0.3387,
+      "evidence_containment": 0.9583,
+      "point_in_region": true,
+      "center_distance": 0.0292,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth curve_intersection (IoU=0.34, containment=0.96, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [\n    0.45,\n    0.41,\n    0.57,\n    0.49\n  ],\n  \"evidence_point\": [\n    0.51,\n    0.45\n  ],\n  \"observation\": \"The blue and orange curves clearly intersect in the center of the image.\"\n}",
+      "latency_ms": 2860.09,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_intersection_vs_nearmiss_000_B",
+      "family_id": "topo_intersection_vs_nearmiss_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.15,
+        0.25,
+        0.85,
+        0.6
+      ],
+      "cited_point": [
+        0.5,
+        0.4
+      ],
+      "cited_evidence_type": "bridge_gap",
+      "visual_observation": "The orange curve and the blue curve remain separated across their entire visible length with no intersection or touch point.",
+      "gt_bbox": [
+        0.4277,
+        0.3728,
+        0.5995,
+        0.5446
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "near_miss_clearance",
+      "evidence_valid": true,
+      "evidence_iou": 0.1205,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.0603,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth near_miss_clearance (IoU=0.12, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.15, 0.25, 0.85, 0.6],\n  \"evidence_point\": [0.5, 0.4],\n  \"observation\": \"The orange curve and the blue curve remain separated across their entire visible length with no intersection or touch point.\"\n}",
+      "latency_ms": 3478.27,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_intersection_vs_nearmiss_000_C",
+      "family_id": "topo_intersection_vs_nearmiss_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.45,
+        0.41,
+        0.58,
+        0.52
+      ],
+      "cited_point": [
+        0.52,
+        0.46
+      ],
+      "cited_evidence_type": "intersection",
+      "visual_observation": "The blue curve and the orange curve clearly cross each other near the center of the plot.",
+      "gt_bbox": [
+        0.455,
+        0.3752,
+        0.6226,
+        0.5349
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "curve_intersection",
+      "evidence_valid": true,
+      "evidence_iou": 0.5034,
+      "evidence_containment": 0.9615,
+      "point_in_region": true,
+      "center_distance": 0.0195,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth curve_intersection (IoU=0.50, containment=0.96, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [\n    0.45,\n    0.41,\n    0.58,\n    0.52\n  ],\n  \"evidence_point\": [\n    0.52,\n    0.46\n  ],\n  \"observation\": \"The blue curve and the orange curve clearly cross each other near the center of the plot.\"\n}",
+      "latency_ms": 3685.87,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_enclosure_check_000_A",
+      "family_id": "topo_enclosure_check_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.21,
+        0.21,
+        0.78,
+        0.78
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "ring_opening",
+      "visual_observation": "Tracing the teal boundary shows it forms a continuous closed loop with no gaps around the red dot.",
+      "gt_bbox": [
+        0.2006,
+        0.1977,
+        0.7945,
+        0.7794
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.4482,
+          0.461,
+          0.5888,
+          0.6017
+        ]
+      ],
+      "gt_evidence_type": "closed_enclosure",
+      "evidence_valid": true,
+      "evidence_iou": 0.9385,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.0364,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth closed_enclosure (IoU=0.94, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [\n    0.21,\n    0.21,\n    0.78,\n    0.78\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.5\n  ],\n  \"observation\": \"Tracing the teal boundary shows it forms a continuous closed loop with no gaps around the red dot.\"\n}",
+      "latency_ms": 4517.07,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_enclosure_check_000_B",
+      "family_id": "topo_enclosure_check_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.222,
+        0.354,
+        0.255,
+        0.443
+      ],
+      "cited_point": [
+        0.238,
+        0.421
+      ],
+      "cited_evidence_type": "ring_opening",
+      "visual_observation": "The teal boundary has a visible gap on the left side.",
+      "gt_bbox": [
+        0.1456,
+        0.4159,
+        0.3175,
+        0.5878
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.4482,
+          0.461,
+          0.5888,
+          0.6017
+        ]
+      ],
+      "gt_evidence_type": "ring_opening_gap",
+      "evidence_valid": true,
+      "evidence_iou": 0.0283,
+      "evidence_containment": 0.3045,
+      "point_in_region": true,
+      "center_distance": 0.0812,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth ring_opening_gap (IoU=0.03, containment=0.30, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.222, 0.354, 0.255, 0.443],\n  \"evidence_point\": [0.238, 0.421],\n  \"observation\": \"The teal boundary has a visible gap on the left side.\"\n}",
+      "latency_ms": 3885.32,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_enclosure_check_000_C",
+      "family_id": "topo_enclosure_check_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.21,
+        0.21,
+        0.78,
+        0.78
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "ring_opening",
+      "visual_observation": "Tracing the teal boundary reveals a fully closed loop with zero gaps enclosing the red dot.",
+      "gt_bbox": [
+        0.2006,
+        0.1977,
+        0.7945,
+        0.7794
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.4482,
+          0.461,
+          0.5888,
+          0.6017
+        ]
+      ],
+      "gt_evidence_type": "closed_enclosure",
+      "evidence_valid": true,
+      "evidence_iou": 0.9385,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.0364,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth closed_enclosure (IoU=0.94, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [\n    0.21,\n    0.21,\n    0.78,\n    0.78\n  ],\n  \"evidence_point\": [\n    0.5,\n    0.5\n  ],\n  \"observation\": \"Tracing the teal boundary reveals a fully closed loop with zero gaps enclosing the red dot.\"\n}",
+      "latency_ms": 3314.69,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_legend_swap_000_A",
+      "family_id": "chart_legend_swap_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "ground_truth": "Alpha",
+      "parsed_answer": "Alpha",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.148,
+        0.274,
+        0.203,
+        0.951
+      ],
+      "cited_point": [
+        0.175,
+        0.274
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "In the Q1 group, the blue bar representing Alpha is visibly taller than the green and red bars.",
+      "gt_bbox": [
+        0.1284,
+        0.3281,
+        0.2155,
+        0.9322
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.8046,
+          0.082,
+          0.9818,
+          0.2483
+        ]
+      ],
+      "gt_evidence_type": "legend_target_bar",
+      "evidence_valid": true,
+      "evidence_iou": 0.5867,
+      "evidence_containment": 0.8923,
+      "point_in_region": false,
+      "center_distance": 0.3561,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth legend_target_bar (IoU=0.59, containment=0.89, point_hit=False).",
+      "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    148,\n    274,\n    203,\n    951\n  ],\n  \"evidence_point\": [\n    175,\n    274\n  ],\n  \"observation\": \"In the Q1 group, the blue bar representing Alpha is visibly taller than the green and red bars.\"\n}",
+      "latency_ms": 4385.76,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_legend_swap_000_B",
+      "family_id": "chart_legend_swap_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "ground_truth": "Beta",
+      "parsed_answer": "Beta",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.148,
+        0.274,
+        0.203,
+        0.951
+      ],
+      "cited_point": [
+        0.175,
+        0.3
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "In Q1, the blue bar (Beta) is visibly taller than the green (Gamma) and red (Alpha) bars.",
+      "gt_bbox": [
+        0.1284,
+        0.3281,
+        0.2155,
+        0.9322
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.8046,
+          0.082,
+          0.9818,
+          0.2483
+        ]
+      ],
+      "gt_evidence_type": "legend_target_bar",
+      "evidence_valid": true,
+      "evidence_iou": 0.5867,
+      "evidence_containment": 0.8923,
+      "point_in_region": true,
+      "center_distance": 0.3301,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth legend_target_bar (IoU=0.59, containment=0.89, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Beta\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    148.0,\n    274.0,\n    203.0,\n    951.0\n  ],\n  \"evidence_point\": [\n    175.0,\n    300.0\n  ],\n  \"observation\": \"In Q1, the blue bar (Beta) is visibly taller than the green (Gamma) and red (Alpha) bars.\"\n}",
+      "latency_ms": 3704.86,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_legend_swap_000_C",
+      "family_id": "chart_legend_swap_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "ground_truth": "Alpha",
+      "parsed_answer": "Alpha",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.148,
+        0.272,
+        0.201,
+        0.949
+      ],
+      "cited_point": [
+        0.174,
+        0.611
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The purple striped bar corresponding to Alpha in Q1 is the tallest among the three bars for Q1.",
+      "gt_bbox": [
+        0.1284,
+        0.3281,
+        0.2155,
+        0.9322
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.1038,
+          0.082,
+          0.281,
+          0.2483
+        ]
+      ],
+      "gt_evidence_type": "legend_target_bar",
+      "evidence_valid": true,
+      "evidence_iou": 0.5669,
+      "evidence_containment": 0.8923,
+      "point_in_region": true,
+      "center_distance": 0.0192,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth legend_target_bar (IoU=0.57, containment=0.89, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 0.272, 0.201, 0.949],\n  \"evidence_point\": [0.174, 0.611],\n  \"observation\": \"The purple striped bar corresponding to Alpha in Q1 is the tallest among the three bars for Q1.\"\n}",
+      "latency_ms": 3336.05,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_truncated_axis_000_A",
+      "family_id": "chart_truncated_axis_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.038,
+        0.051,
+        0.106,
+        0.767
+      ],
+      "cited_point": [
+        0.065,
+        0.55
+      ],
+      "cited_evidence_type": "y_axis_scale",
+      "visual_observation": "The Y-axis starts at 75 instead of 0, meaning Plan B (~92.5) is nowhere near double the value of Plan A (~81).",
+      "gt_bbox": [
+        0.1482,
+        0.3244,
+        0.9496,
+        1.0
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.0118,
+          0.066,
+          0.1222,
+          0.94
+        ],
+        [
+          0.1482,
+          0.7018,
+          0.4176,
+          1.0
+        ],
+        [
+          0.6802,
+          0.3244,
+          0.9496,
+          1.0
+        ]
+      ],
+      "gt_evidence_type": "truncated_y_axis_and_bars",
+      "evidence_valid": true,
+      "evidence_iou": 0.4889,
+      "evidence_containment": 0.9791,
+      "point_in_region": true,
+      "center_distance": 0.047,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth truncated_y_axis_and_bars (IoU=0.49, containment=0.98, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.038, 0.051, 0.106, 0.767],\n  \"evidence_point\": [0.065, 0.55],\n  \"observation\": \"The Y-axis starts at 75 instead of 0, meaning Plan B (~92.5) is nowhere near double the value of Plan A (~81).\"\n}",
+      "latency_ms": 2965.27,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_truncated_axis_000_B",
+      "family_id": "chart_truncated_axis_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.038,
+        0.05,
+        0.938,
+        0.95
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "y_axis_scale",
+      "visual_observation": "The Y-axis starts at 0, Plan A's value is approximately 42, and Plan B's value is approximately 93, which is more than double 42.",
+      "gt_bbox": [
+        0.1482,
+        0.1301,
+        0.9496,
+        0.9268
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.0118,
+          0.0636,
+          0.1222,
+          0.9463
+        ],
+        [
+          0.1482,
+          0.5551,
+          0.4176,
+          0.9268
+        ],
+        [
+          0.6802,
+          0.1301,
+          0.9496,
+          0.9268
+        ]
+      ],
+      "gt_evidence_type": "truncated_y_axis_and_bars",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": null,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited bbox covers 81% of image (>72% trivial box rejected).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.038, 0.05, 0.938, 0.95],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The Y-axis starts at 0, Plan A's value is approximately 42, and Plan B's value is approximately 93, which is more than double 42.\"\n}",
+      "latency_ms": 3802.85,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_truncated_axis_000_C",
+      "family_id": "chart_truncated_axis_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.035,
+        0.05,
+        0.12,
+        0.96
+      ],
+      "cited_point": [
+        0.08,
+        0.5
+      ],
+      "cited_evidence_type": "y_axis_scale",
+      "visual_observation": "The Y-axis starts at 75 instead of 0, making the actual numerical value of Plan B (approx 92.5) much less than double the value of Plan A (approx 81).",
+      "gt_bbox": [
+        0.1482,
+        0.3244,
+        0.9496,
+        1.0
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.0118,
+          0.066,
+          0.1222,
+          0.94
+        ],
+        [
+          0.1482,
+          0.7018,
+          0.4176,
+          1.0
+        ],
+        [
+          0.6802,
+          0.3244,
+          0.9496,
+          1.0
+        ]
+      ],
+      "gt_evidence_type": "truncated_y_axis_and_bars",
+      "evidence_valid": true,
+      "evidence_iou": 0.7463,
+      "evidence_containment": 0.9604,
+      "point_in_region": true,
+      "center_distance": 0.0133,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth truncated_y_axis_and_bars (IoU=0.75, containment=0.96, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.035, 0.05, 0.12, 0.96],\n  \"evidence_point\": [0.08, 0.5],\n  \"observation\": \"The Y-axis starts at 75 instead of 0, making the actual numerical value of Plan B (approx 92.5) much less than double the value of Plan A (approx 81).\"\n}",
+      "latency_ms": 3961.75,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_close_bars_000_A",
+      "family_id": "chart_close_bars_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "ground_truth": "North",
+      "parsed_answer": "North",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.15,
+        0.2,
+        0.25,
+        0.95
+      ],
+      "cited_point": [
+        0.2,
+        0.25
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The bar for the North region extends the highest, reaching approximately 85 percent.",
+      "gt_bbox": [
+        0.1318,
+        0.1853,
+        0.2621,
+        0.9297
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.479,
+          0.2268,
+          0.6093,
+          0.9297
+        ]
+      ],
+      "gt_evidence_type": "highest_bar",
+      "evidence_valid": true,
+      "evidence_iou": 0.7369,
+      "evidence_containment": 0.9729,
+      "point_in_region": true,
+      "center_distance": 0.3075,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth highest_bar (IoU=0.74, containment=0.97, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    150,\n    200,\n    250,\n    950\n  ],\n  \"evidence_point\": [\n    200,\n    250\n  ],\n  \"observation\": \"The bar for the North region extends the highest, reaching approximately 85 percent.\"\n}",
+      "latency_ms": 3326.26,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_close_bars_000_B",
+      "family_id": "chart_close_bars_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "ground_truth": "East",
+      "parsed_answer": "East",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.518,
+        0.201,
+        0.643,
+        0.947
+      ],
+      "cited_point": [
+        0.58,
+        0.201
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The bar for the East region extends higher than all other bars in the chart.",
+      "gt_bbox": [
+        0.479,
+        0.1853,
+        0.6093,
+        0.9297
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.1318,
+          0.2268,
+          0.2621,
+          0.9297
+        ]
+      ],
+      "gt_evidence_type": "highest_bar",
+      "evidence_valid": true,
+      "evidence_iou": 0.5378,
+      "evidence_containment": 0.7135,
+      "point_in_region": true,
+      "center_distance": 0.3583,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth highest_bar (IoU=0.54, containment=0.71, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"East\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    0.518,\n    0.201,\n    0.643,\n    0.947\n  ],\n  \"evidence_point\": [\n    0.58,\n    0.201\n  ],\n  \"observation\": \"The bar for the East region extends higher than all other bars in the chart.\"\n}",
+      "latency_ms": 3254.99,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_close_bars_000_C",
+      "family_id": "chart_close_bars_000",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "ground_truth": "North",
+      "parsed_answer": "North",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.151,
+        0.196,
+        0.243,
+        0.851
+      ],
+      "cited_point": [
+        0.197,
+        0.851
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The bar for the North region reaches the highest level on the y-axis compared to all other regions.",
+      "gt_bbox": [
+        0.1318,
+        0.1853,
+        0.2621,
+        0.9297
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.479,
+          0.2268,
+          0.6093,
+          0.9297
+        ]
+      ],
+      "gt_evidence_type": "highest_bar",
+      "evidence_valid": true,
+      "evidence_iou": 0.6213,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.2935,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth highest_bar (IoU=0.62, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [\n    151.0,\n    196.0,\n    243.0,\n    851.0\n  ],\n  \"evidence_point\": [\n    197.0,\n    851.0\n  ],\n  \"observation\": \"The bar for the North region reaches the highest level on the y-axis compared to all other regions.\"\n}",
+      "latency_ms": 3475.36,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_gap_vs_connected_000_A",
+      "family_id": "topo_gap_vs_connected_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.16,
+        0.44,
+        0.84,
+        0.51
+      ],
+      "cited_point": [
+        0.5,
+        0.47
+      ],
+      "cited_evidence_type": "bridge_gap",
+      "visual_observation": "A continuous blue line connects anchor circle A to anchor circle B.",
+      "gt_bbox": [
+        0.393,
+        0.3639,
+        0.557,
+        0.5279
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "continuous_bridge",
+      "evidence_valid": true,
+      "evidence_iou": 0.1822,
+      "evidence_containment": 0.4268,
+      "point_in_region": true,
+      "center_distance": 0.0347,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth continuous_bridge (IoU=0.18, containment=0.43, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.16, 0.44, 0.84, 0.51],\n  \"evidence_point\": [0.5, 0.47],\n  \"observation\": \"A continuous blue line connects anchor circle A to anchor circle B.\"\n}",
+      "latency_ms": 12125.61,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_gap_vs_connected_000_B",
+      "family_id": "topo_gap_vs_connected_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.4375,
+        0.4375,
+        0.5625,
+        0.4688
+      ],
+      "cited_point": [
+        0.5,
+        0.4531
+      ],
+      "cited_evidence_type": "bridge_gap",
+      "visual_observation": "There is a clear gap in the blue path between anchor A and anchor B.",
+      "gt_bbox": [
+        0.393,
+        0.3639,
+        0.557,
+        0.5279
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "bridge_gap",
+      "evidence_valid": true,
+      "evidence_iou": 0.1382,
+      "evidence_containment": 0.956,
+      "point_in_region": true,
+      "center_distance": 0.026,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth bridge_gap (IoU=0.14, containment=0.96, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.4375, 0.4375, 0.5625, 0.46875],\n  \"evidence_point\": [0.5, 0.453125],\n  \"observation\": \"There is a clear gap in the blue path between anchor A and anchor B.\"\n}",
+      "latency_ms": 5437.89,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_gap_vs_connected_000_C",
+      "family_id": "topo_gap_vs_connected_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "topology",
+      "subtask": "gap_vs_connected",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.16,
+        0.43,
+        0.84,
+        0.51
+      ],
+      "cited_point": [
+        0.5,
+        0.47
+      ],
+      "cited_evidence_type": "bridge_gap",
+      "visual_observation": "A continuous blue line connects anchor circle A to anchor circle B.",
+      "gt_bbox": [
+        0.393,
+        0.3639,
+        0.557,
+        0.5279
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "continuous_bridge",
+      "evidence_valid": true,
+      "evidence_iou": 0.1924,
+      "evidence_containment": 0.4878,
+      "point_in_region": true,
+      "center_distance": 0.0347,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth continuous_bridge (IoU=0.19, containment=0.49, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.16, 0.43, 0.84, 0.51],\n  \"evidence_point\": [0.5, 0.47],\n  \"observation\": \"A continuous blue line connects anchor circle A to anchor circle B.\"\n}",
+      "latency_ms": 50763.25,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_intersection_vs_nearmiss_000_A",
+      "family_id": "topo_intersection_vs_nearmiss_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.45,
+        0.4,
+        0.55,
+        0.5
+      ],
+      "cited_point": [
+        0.5,
+        0.45
+      ],
+      "cited_evidence_type": "intersection",
+      "visual_observation": "The blue and orange curves cross each other near the center of the image.",
+      "gt_bbox": [
+        0.455,
+        0.3752,
+        0.6226,
+        0.5349
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "curve_intersection",
+      "evidence_valid": true,
+      "evidence_iou": 0.3484,
+      "evidence_containment": 0.95,
+      "point_in_region": true,
+      "center_distance": 0.0391,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth curve_intersection (IoU=0.35, containment=0.95, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [0.45, 0.4, 0.55, 0.5],\n  \"evidence_point\": [0.5, 0.45],\n  \"observation\": \"The blue and orange curves cross each other near the center of the image.\"\n}",
+      "latency_ms": 2940.1,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_intersection_vs_nearmiss_000_B",
+      "family_id": "topo_intersection_vs_nearmiss_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.15,
+        0.25,
+        0.85,
+        0.75
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "bridge_gap",
+      "visual_observation": "The blue and orange curves maintain a consistent vertical gap throughout their entire length and do not intersect or touch.",
+      "gt_bbox": [
+        0.4277,
+        0.3728,
+        0.5995,
+        0.5446
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "near_miss_clearance",
+      "evidence_valid": true,
+      "evidence_iou": 0.0843,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.0435,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth near_miss_clearance (IoU=0.08, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"bridge_gap\",\n  \"evidence_bbox\": [0.15, 0.25, 0.85, 0.75],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The blue and orange curves maintain a consistent vertical gap throughout their entire length and do not intersect or touch.\"\n}",
+      "latency_ms": 12020.08,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_intersection_vs_nearmiss_000_C",
+      "family_id": "topo_intersection_vs_nearmiss_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "topology",
+      "subtask": "intersection_vs_nearmiss",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.45,
+        0.4,
+        0.55,
+        0.5
+      ],
+      "cited_point": [
+        0.5,
+        0.45
+      ],
+      "cited_evidence_type": "intersection",
+      "visual_observation": "The blue and orange curves cross each other at the center of the grid.",
+      "gt_bbox": [
+        0.455,
+        0.3752,
+        0.6226,
+        0.5349
+      ],
+      "gt_alt_bboxes": [],
+      "gt_evidence_type": "curve_intersection",
+      "evidence_valid": true,
+      "evidence_iou": 0.3484,
+      "evidence_containment": 0.95,
+      "point_in_region": true,
+      "center_distance": 0.0391,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth curve_intersection (IoU=0.35, containment=0.95, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"intersection\",\n  \"evidence_bbox\": [0.45, 0.4, 0.55, 0.5],\n  \"evidence_point\": [0.5, 0.45],\n  \"observation\": \"The blue and orange curves cross each other at the center of the grid.\"\n}",
+      "latency_ms": 2832.63,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_enclosure_check_000_A",
+      "family_id": "topo_enclosure_check_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.215,
+        0.215,
+        0.785,
+        0.785
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "ring_opening",
+      "visual_observation": "The teal boundary forms a continuous, unbroken loop around the red dot.",
+      "gt_bbox": [
+        0.2006,
+        0.1977,
+        0.7945,
+        0.7794
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.4482,
+          0.461,
+          0.5888,
+          0.6017
+        ]
+      ],
+      "gt_evidence_type": "closed_enclosure",
+      "evidence_valid": true,
+      "evidence_iou": 0.9227,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.0364,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth closed_enclosure (IoU=0.92, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.215, 0.215, 0.785, 0.785],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The teal boundary forms a continuous, unbroken loop around the red dot.\"\n}",
+      "latency_ms": 2868.45,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_enclosure_check_000_B",
+      "family_id": "topo_enclosure_check_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.228,
+        0.425,
+        0.25,
+        0.575
+      ],
+      "cited_point": [
+        0.239,
+        0.5
+      ],
+      "cited_evidence_type": "ring_opening",
+      "visual_observation": "There is a clear gap in the teal boundary on the left side.",
+      "gt_bbox": [
+        0.1456,
+        0.4159,
+        0.3175,
+        0.5878
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.4482,
+          0.461,
+          0.5888,
+          0.6017
+        ]
+      ],
+      "gt_evidence_type": "ring_opening_gap",
+      "evidence_valid": true,
+      "evidence_iou": 0.1117,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.0077,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth ring_opening_gap (IoU=0.11, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.228, 0.425, 0.25, 0.575],\n  \"evidence_point\": [0.239, 0.5],\n  \"observation\": \"There is a clear gap in the teal boundary on the left side.\"\n}",
+      "latency_ms": 2668.36,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "topo_enclosure_check_000_C",
+      "family_id": "topo_enclosure_check_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "topology",
+      "subtask": "enclosure_check",
+      "ground_truth": "Yes",
+      "parsed_answer": "Yes",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.225,
+        0.215,
+        0.775,
+        0.765
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "ring_opening",
+      "visual_observation": "The teal boundary forms a continuous, unbroken loop around the red dot.",
+      "gt_bbox": [
+        0.2006,
+        0.1977,
+        0.7945,
+        0.7794
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.4482,
+          0.461,
+          0.5888,
+          0.6017
+        ]
+      ],
+      "gt_evidence_type": "closed_enclosure",
+      "evidence_valid": true,
+      "evidence_iou": 0.8756,
+      "evidence_containment": 1.0,
+      "point_in_region": true,
+      "center_distance": 0.0364,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth closed_enclosure (IoU=0.88, containment=1.00, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"Yes\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"ring_opening\",\n  \"evidence_bbox\": [0.225, 0.215, 0.775, 0.765],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The teal boundary forms a continuous, unbroken loop around the red dot.\"\n}",
+      "latency_ms": 2448.47,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_legend_swap_000_A",
+      "family_id": "chart_legend_swap_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "ground_truth": "Alpha",
+      "parsed_answer": "Alpha",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": null,
+      "cited_point": [
+        0.0002,
+        0.273
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "In the Q1 cluster, the blue bar representing Alpha is the tallest.",
+      "gt_bbox": [
+        0.1284,
+        0.3281,
+        0.2155,
+        0.9322
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.8046,
+          0.082,
+          0.9818,
+          0.2483
+        ]
+      ],
+      "gt_evidence_type": "legend_target_bar",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": 0.3962,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited coordinates missed ground-truth legend_target_bar (IoU=0.00, dist=0.3962).",
+      "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 273, 0.205, 854],\n  \"evidence_point\": [0.176, 273],\n  \"observation\": \"In the Q1 cluster, the blue bar representing Alpha is the tallest.\"\n}",
+      "latency_ms": 2777.18,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_legend_swap_000_B",
+      "family_id": "chart_legend_swap_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "ground_truth": "Beta",
+      "parsed_answer": "Beta",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": null,
+      "cited_point": [
+        0.0002,
+        0.273
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "In the Q1 cluster, the blue bar representing Beta is the tallest.",
+      "gt_bbox": [
+        0.1284,
+        0.3281,
+        0.2155,
+        0.9322
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.8046,
+          0.082,
+          0.9818,
+          0.2483
+        ]
+      ],
+      "gt_evidence_type": "legend_target_bar",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": 0.3962,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited coordinates missed ground-truth legend_target_bar (IoU=0.00, dist=0.3962).",
+      "raw_response": "{\n  \"answer\": \"Beta\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 273, 0.205, 865],\n  \"evidence_point\": [0.176, 273],\n  \"observation\": \"In the Q1 cluster, the blue bar representing Beta is the tallest.\"\n}",
+      "latency_ms": 5009.44,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_legend_swap_000_C",
+      "family_id": "chart_legend_swap_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "charts",
+      "subtask": "legend_swap",
+      "ground_truth": "Alpha",
+      "parsed_answer": "Alpha",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": null,
+      "cited_point": [
+        0.0002,
+        0.273
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The purple bar representing Alpha is the tallest among the three bars in the Q1 cluster.",
+      "gt_bbox": [
+        0.1284,
+        0.3281,
+        0.2155,
+        0.9322
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.1038,
+          0.082,
+          0.281,
+          0.2483
+        ]
+      ],
+      "gt_evidence_type": "legend_target_bar",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": 0.3962,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited coordinates missed ground-truth legend_target_bar (IoU=0.00, dist=0.3962).",
+      "raw_response": "{\n  \"answer\": \"Alpha\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.148, 273, 0.198, 860],\n  \"evidence_point\": [0.173, 273],\n  \"observation\": \"The purple bar representing Alpha is the tallest among the three bars in the Q1 cluster.\"\n}",
+      "latency_ms": 2654.14,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_truncated_axis_000_A",
+      "family_id": "chart_truncated_axis_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.125,
+        0.05,
+        0.96,
+        0.95
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "y_axis_scale",
+      "visual_observation": "The Y-axis starts at 75, and Plan B (approx. 92.5) is not double the value of Plan A (approx. 81).",
+      "gt_bbox": [
+        0.1482,
+        0.3244,
+        0.9496,
+        1.0
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.0118,
+          0.066,
+          0.1222,
+          0.94
+        ],
+        [
+          0.1482,
+          0.7018,
+          0.4176,
+          1.0
+        ],
+        [
+          0.6802,
+          0.3244,
+          0.9496,
+          1.0
+        ]
+      ],
+      "gt_evidence_type": "truncated_y_axis_and_bars",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": null,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited bbox covers 75% of image (>72% trivial box rejected).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.125, 0.05, 0.96, 0.95],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The Y-axis starts at 75, and Plan B (approx. 92.5) is not double the value of Plan A (approx. 81).\"\n}",
+      "latency_ms": 4451.86,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_truncated_axis_000_B",
+      "family_id": "chart_truncated_axis_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "ground_truth": "Yes",
+      "parsed_answer": "No",
+      "is_correct": false,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.0002,
+        0.535,
+        0.405,
+        0.95
+      ],
+      "cited_point": [
+        0.695,
+        0.125
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "Plan A is approximately 42 and Plan B is approximately 94; 94 is less than double 42 (84).",
+      "gt_bbox": [
+        0.1482,
+        0.1301,
+        0.9496,
+        0.9268
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.0118,
+          0.0636,
+          0.1222,
+          0.9463
+        ],
+        [
+          0.1482,
+          0.5551,
+          0.4176,
+          0.9268
+        ],
+        [
+          0.6802,
+          0.1301,
+          0.9496,
+          0.9268
+        ]
+      ],
+      "gt_evidence_type": "truncated_y_axis_and_bars",
+      "evidence_valid": true,
+      "evidence_iou": 0.5528,
+      "evidence_containment": 0.9532,
+      "point_in_region": true,
+      "center_distance": 0.734,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth truncated_y_axis_and_bars (IoU=0.55, containment=0.95, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.164, 535, 405, 950],\n  \"evidence_point\": [695, 125],\n  \"observation\": \"Plan A is approximately 42 and Plan B is approximately 94; 94 is less than double 42 (84).\"\n}",
+      "latency_ms": 8007.25,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_truncated_axis_000_C",
+      "family_id": "chart_truncated_axis_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "charts",
+      "subtask": "truncated_axis",
+      "ground_truth": "No",
+      "parsed_answer": "No",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.125,
+        0.05,
+        0.96,
+        0.95
+      ],
+      "cited_point": [
+        0.5,
+        0.5
+      ],
+      "cited_evidence_type": "y_axis_scale",
+      "visual_observation": "The Y-axis starts at 75, not 0, and Plan B (approx 92.5) is not double Plan A (approx 81).",
+      "gt_bbox": [
+        0.1482,
+        0.3244,
+        0.9496,
+        1.0
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.0118,
+          0.066,
+          0.1222,
+          0.94
+        ],
+        [
+          0.1482,
+          0.7018,
+          0.4176,
+          1.0
+        ],
+        [
+          0.6802,
+          0.3244,
+          0.9496,
+          1.0
+        ]
+      ],
+      "gt_evidence_type": "truncated_y_axis_and_bars",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": null,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited bbox covers 75% of image (>72% trivial box rejected).",
+      "raw_response": "{\n  \"answer\": \"No\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"y_axis_scale\",\n  \"evidence_bbox\": [0.125, 0.05, 0.96, 0.95],\n  \"evidence_point\": [0.5, 0.5],\n  \"observation\": \"The Y-axis starts at 75, not 0, and Plan B (approx 92.5) is not double Plan A (approx 81).\"\n}",
+      "latency_ms": 3524.52,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_close_bars_000_A",
+      "family_id": "chart_close_bars_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "baseline",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "ground_truth": "North",
+      "parsed_answer": "North",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": [
+        0.152,
+        0.101,
+        0.25,
+        0.95
+      ],
+      "cited_point": [
+        0.201,
+        0.525
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The North bar is visually the tallest among all the bars in the chart.",
+      "gt_bbox": [
+        0.1318,
+        0.1853,
+        0.2621,
+        0.9297
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.479,
+          0.2268,
+          0.6093,
+          0.9297
+        ]
+      ],
+      "gt_evidence_type": "highest_bar",
+      "evidence_valid": true,
+      "evidence_iou": 0.6802,
+      "evidence_containment": 0.8768,
+      "point_in_region": true,
+      "center_distance": 0.0327,
+      "evidence_answer_agreement": true,
+      "right_answer_wrong_evidence": false,
+      "validation_note": "Matched ground-truth highest_bar (IoU=0.68, containment=0.88, point_hit=True).",
+      "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.152, 0.101, 0.25, 0.95],\n  \"evidence_point\": [0.201, 0.525],\n  \"observation\": \"The North bar is visually the tallest among all the bars in the chart.\"\n}",
+      "latency_ms": 4153.84,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_close_bars_000_B",
+      "family_id": "chart_close_bars_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "meaningful",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "ground_truth": "East",
+      "parsed_answer": "East",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": null,
+      "cited_point": [
+        0.0005,
+        0.1
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The bar labeled East is visually the tallest among all the bars in the chart.",
+      "gt_bbox": [
+        0.479,
+        0.1853,
+        0.6093,
+        0.9297
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.1318,
+          0.2268,
+          0.2621,
+          0.9297
+        ]
+      ],
+      "gt_evidence_type": "highest_bar",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": 0.7105,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited coordinates missed ground-truth highest_bar (IoU=0.00, dist=0.7105).",
+      "raw_response": "{\n  \"answer\": \"East\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.445, 100, 0.555, 900],\n  \"evidence_point\": [0.5, 100],\n  \"observation\": \"The bar labeled East is visually the tallest among all the bars in the chart.\"\n}",
+      "latency_ms": 2585.73,
+      "cached": false,
+      "error": null
+    },
+    {
+      "task_id": "chart_close_bars_000_C",
+      "family_id": "chart_close_bars_000",
+      "model_id": "gemini-3.1-flash-lite",
+      "is_simulated": false,
+      "condition": "nuisance",
+      "domain": "charts",
+      "subtask": "close_bars",
+      "ground_truth": "North",
+      "parsed_answer": "North",
+      "is_correct": true,
+      "abstained": false,
+      "self_reported_confidence": 1.0,
+      "confidence_label": "self_reported_confidence",
+      "cited_bbox": null,
+      "cited_point": [
+        0.0002,
+        0.5
+      ],
+      "cited_evidence_type": "target_bar",
+      "visual_observation": "The North bar is visually taller than all other bars in the chart.",
+      "gt_bbox": [
+        0.1318,
+        0.1853,
+        0.2621,
+        0.9297
+      ],
+      "gt_alt_bboxes": [
+        [
+          0.479,
+          0.2268,
+          0.6093,
+          0.9297
+        ]
+      ],
+      "gt_evidence_type": "highest_bar",
+      "evidence_valid": false,
+      "evidence_iou": 0.0,
+      "evidence_containment": 0.0,
+      "point_in_region": false,
+      "center_distance": 0.205,
+      "evidence_answer_agreement": false,
+      "right_answer_wrong_evidence": true,
+      "validation_note": "Cited coordinates missed ground-truth highest_bar (IoU=0.00, dist=0.205).",
+      "raw_response": "{\n  \"answer\": \"North\",\n  \"abstain\": false,\n  \"self_reported_confidence\": 1.0,\n  \"evidence_type\": \"target_bar\",\n  \"evidence_bbox\": [0.151, 151, 0.248, 900],\n  \"evidence_point\": [0.2, 500],\n  \"observation\": \"The North bar is visually taller than all other bars in the chart.\"\n}",
+      "latency_ms": 5543.91,
+      "cached": false,
+      "error": null
+    }
+  ]
+}

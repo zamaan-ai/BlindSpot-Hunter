@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 from blindspot_hunter.adaptive_search import run_1d_monotonic_binary_search
 from blindspot_hunter.cache import ResponseCache
+from blindspot_hunter.evidence import evaluate_evidence_task, summarize_evidence_records
 from blindspot_hunter.interventions import build_chart_family, build_topology_family
 from blindspot_hunter.models import build_vlm_client, evaluate_task_with_cache, normalize_choice_answer
 from blindspot_hunter.pilot import PilotManifest
@@ -96,6 +97,7 @@ def overview() -> dict[str, Any]:
     boundaries = _read_json(OUT_DIR / "boundary_experiments.json", {})
     heldout = _read_json(OUT_DIR / "heldout_generalization.json", [])
     pilot = _read_json(OUT_DIR / "pilot_report.json", {})
+    evidence = _read_json(OUT_DIR / "evidence_calibration.json", {})
     pilot_manifest = (
         PilotManifest.model_validate_json(PILOT_MANIFEST_PATH.read_text(encoding="utf-8")).model_dump()
         if PILOT_MANIFEST_PATH.exists()
@@ -107,19 +109,20 @@ def overview() -> dict[str, Any]:
         "boundaries": boundaries,
         "heldout": heldout,
         "pilot": pilot,
+        "evidence": evidence,
         "pilot_manifest": pilot_manifest,
     }
 
 
-@app.post("/api/live-triplet")
-def generate_live_triplet(req: TripletRequest) -> dict[str, Any]:
+def _build_live_family(req: TripletRequest):
     if req.domain == Domain.TOPOLOGY.value:
-        fam = build_topology_family(0, req.subtask, req.seed, LIVE_SANDBOX_DIR, override_params=req.params)
-    elif req.domain == Domain.CHARTS.value:
-        fam = build_chart_family(0, req.subtask, req.seed, LIVE_SANDBOX_DIR, override_params=req.params)
-    else:
-        raise HTTPException(status_code=400, detail=f"Unsupported domain: {req.domain}")
+        return build_topology_family(0, req.subtask, req.seed, LIVE_SANDBOX_DIR, override_params=req.params)
+    if req.domain == Domain.CHARTS.value:
+        return build_chart_family(0, req.subtask, req.seed, LIVE_SANDBOX_DIR, override_params=req.params)
+    raise HTTPException(status_code=400, detail=f"Unsupported domain: {req.domain}")
 
+
+def _format_live_family(fam) -> dict[str, Any]:
     def _rel_url(img_path: str) -> str:
         p = Path(img_path)
         try:
@@ -142,13 +145,15 @@ def generate_live_triplet(req: TripletRequest) -> dict[str, Any]:
     }
 
 
+@app.post("/api/live-triplet")
+def generate_live_triplet(req: TripletRequest) -> dict[str, Any]:
+    return _format_live_family(_build_live_family(req))
+
+
 @app.post("/api/eval-triplet")
 def eval_live_triplet(req: EvalTripletRequest) -> dict[str, Any]:
-    built = generate_live_triplet(req)
-    if req.domain == Domain.TOPOLOGY.value:
-        fam = build_topology_family(0, req.subtask, req.seed, LIVE_SANDBOX_DIR, override_params=req.params)
-    else:
-        fam = build_chart_family(0, req.subtask, req.seed, LIVE_SANDBOX_DIR, override_params=req.params)
+    fam = _build_live_family(req)
+    built = _format_live_family(fam)
 
     try:
         client = _resolve_client(req.model_id, req.api_key)
@@ -173,6 +178,32 @@ def eval_live_triplet(req: EvalTripletRequest) -> dict[str, Any]:
         "cpr_pass": cpr,
         "prior_bias_detected": pa.is_correct and not pb.is_correct,
         "nuisance_drift_detected": pa.is_correct and not pc.is_correct,
+    }
+
+
+@app.post("/api/eval-evidence")
+def eval_live_evidence(req: EvalTripletRequest) -> dict[str, Any]:
+    fam = _build_live_family(req)
+    built = _format_live_family(fam)
+
+    try:
+        client = _resolve_client(req.model_id, req.api_key)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    cache = ResponseCache(CACHE_PATH)
+    ra = evaluate_evidence_task(client, fam.baseline, cache=cache)
+    rb = evaluate_evidence_task(client, fam.meaningful, cache=cache)
+    rc = evaluate_evidence_task(client, fam.nuisance, cache=cache)
+    summary = summarize_evidence_records([ra, rb, rc], client.model_id)
+    return {
+        **built,
+        "evidence_records": {
+            "baseline": ra.model_dump(mode="json"),
+            "meaningful": rb.model_dump(mode="json"),
+            "nuisance": rc.model_dump(mode="json"),
+        },
+        "summary": summary.model_dump(mode="json"),
     }
 
 

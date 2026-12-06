@@ -32,6 +32,19 @@ def contrast_ratio(fg: tuple[int, int, int], bg: tuple[int, int, int]) -> float:
     return (lighter + 0.05) / (darker + 0.05)
 
 
+def perceptual_image_diff(path_a: str | Path, path_b: str | Path) -> tuple[float, int]:
+    """Compute normalized mean RGB L1 difference and count of visibly changed pixels."""
+    with Image.open(path_a) as im_a, Image.open(path_b) as im_b:
+        arr_a = np.asarray(im_a.convert("RGB"), dtype=np.int16)
+        if im_b.size != im_a.size:
+            im_b = im_b.resize(im_a.size, Image.Resampling.BILINEAR)
+        arr_b = np.asarray(im_b.convert("RGB"), dtype=np.int16)
+    diff = np.abs(arr_a - arr_b)
+    mean_l1 = float(np.mean(diff) / 255.0)
+    changed_pixels = int(np.sum(np.max(diff, axis=2) >= 12))
+    return mean_l1, changed_pixels
+
+
 def validate_task(task: TaskSpec) -> ValidationReport:
     """Validate visual legibility, contrast, non-ambiguity, and ground-truth integrity."""
     checks: dict[str, bool] = {}
@@ -170,8 +183,16 @@ def validate_family(family: InterventionFamily) -> tuple[bool, list[str]]:
 
     if family.baseline.image_sha256 == family.meaningful.image_sha256:
         notes.append("Meaningful image is byte-identical to Baseline")
+    elif Path(family.baseline.image_path).exists() and Path(family.meaningful.image_path).exists():
+        _, changed_ab = perceptual_image_diff(family.baseline.image_path, family.meaningful.image_path)
+        if changed_ab < 8:
+            notes.append(f"Meaningful image is perceptually near-identical to Baseline ({changed_ab} changed px < 8)")
 
     if family.baseline.image_sha256 == family.nuisance.image_sha256:
         notes.append("Nuisance image is byte-identical to Baseline")
+    elif Path(family.baseline.image_path).exists() and Path(family.nuisance.image_path).exists():
+        _, changed_ac = perceptual_image_diff(family.baseline.image_path, family.nuisance.image_path)
+        if changed_ac < 8:
+            notes.append(f"Nuisance image is perceptually near-identical to Baseline ({changed_ac} changed px < 8)")
 
     return len(notes) == 0, notes

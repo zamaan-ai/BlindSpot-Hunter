@@ -53,7 +53,14 @@ class BaseVLMClient(ABC):
     is_simulated: bool = False
 
     @abstractmethod
-    def query_image(self, task: TaskSpec, temperature: float = 0.0) -> str:
+    def query_image(
+        self,
+        task: TaskSpec,
+        temperature: float = 0.0,
+        prompt_override: str | None = None,
+        json_mode: bool = False,
+        max_tokens: int | None = None,
+    ) -> str:
         """Send image + question and return raw text response."""
 
 
@@ -103,21 +110,30 @@ class GeminiVLMClient(BaseVLMClient):
         if not self.api_key:
             raise RuntimeError("GEMINI_API_KEY is required for GeminiVLMClient")
 
-    def query_image(self, task: TaskSpec, temperature: float = 0.0) -> str:
+    def query_image(
+        self,
+        task: TaskSpec,
+        temperature: float = 0.0,
+        prompt_override: str | None = None,
+        json_mode: bool = False,
+        max_tokens: int | None = None,
+    ) -> str:
         img_bytes = Path(task.image_path).read_bytes()
         b64 = base64.b64encode(img_bytes).decode("ascii")
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{self.model_id}:generateContent?key={self.api_key}"
         )
-        gen_cfg: dict = {"temperature": temperature, "maxOutputTokens": 512}
+        gen_cfg: dict = {"temperature": temperature, "maxOutputTokens": max_tokens or 512}
+        if json_mode:
+            gen_cfg["responseMimeType"] = "application/json"
         if "2.5" in self.model_id:
             gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
         payload = {
             "contents": [
                 {
                     "parts": [
-                        {"text": task.question},
+                        {"text": prompt_override or task.question},
                         {"inline_data": {"mime_type": "image/png", "data": b64}},
                     ]
                 }
@@ -160,26 +176,35 @@ class OpenAICompatVLMClient(BaseVLMClient):
         if not self.api_key and "localhost" not in self.base_url and "127.0.0.1" not in self.base_url:
             raise RuntimeError("API key required for OpenAICompatVLMClient")
 
-    def query_image(self, task: TaskSpec, temperature: float = 0.0) -> str:
+    def query_image(
+        self,
+        task: TaskSpec,
+        temperature: float = 0.0,
+        prompt_override: str | None = None,
+        json_mode: bool = False,
+        max_tokens: int | None = None,
+    ) -> str:
         img_bytes = Path(task.image_path).read_bytes()
         b64 = base64.b64encode(img_bytes).decode("ascii")
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
-        payload = {
+        payload: dict = {
             "model": self.model_id,
             "temperature": temperature,
-            "max_tokens": 128,
+            "max_tokens": max_tokens or (384 if json_mode else 128),
             "messages": [
                 {
                     "role": "user",
                     "content": [
-                        {"type": "text", "text": task.question},
+                        {"type": "text", "text": prompt_override or task.question},
                         {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
                     ],
                 }
             ],
         }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
         data = _post_with_retry(f"{self.base_url}/chat/completions", payload, headers=headers)
         return data["choices"][0]["message"]["content"].strip()
 
@@ -268,7 +293,14 @@ class CalibratedSimulatedVLMClient(BaseVLMClient):
             p *= 0.84 if is_prior_heavy else 0.95
         return max(0.05, min(0.98, p))
 
-    def query_image(self, task: TaskSpec, temperature: float = 0.0) -> str:
+    def query_image(
+        self,
+        task: TaskSpec,
+        temperature: float = 0.0,
+        prompt_override: str | None = None,
+        json_mode: bool = False,
+        max_tokens: int | None = None,
+    ) -> str:
         p = self._success_probability(task)
         # Collision-free SHA-256 seed per (task_id, model_id, temperature, task.seed)
         digest = hashlib.sha256(f"{task.task_id}:{self.model_id}:{temperature:.2f}:{task.seed}".encode("utf-8")).digest()

@@ -26,6 +26,24 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _mpl_bbox_to_norm(bbox: Any, fig_bbox: Any, pad: float = 0.015) -> list[float]:
+    fw, fh = max(float(fig_bbox.width), 1.0), max(float(fig_bbox.height), 1.0)
+    x1 = max(0.0, min(1.0, float(bbox.x0) / fw - pad))
+    x2 = max(0.0, min(1.0, float(bbox.x1) / fw + pad))
+    y1 = max(0.0, min(1.0, 1.0 - float(bbox.y1) / fh - pad))
+    y2 = max(0.0, min(1.0, 1.0 - float(bbox.y0) / fh + pad))
+    return [round(x1, 4), round(y1, 4), round(x2, 4), round(y2, 4)]
+
+
+def _union_norm_boxes(boxes: list[list[float]]) -> list[float]:
+    return [
+        round(min(b[0] for b in boxes), 4),
+        round(min(b[1] for b in boxes), 4),
+        round(max(b[2] for b in boxes), 4),
+        round(max(b[3] for b in boxes), 4),
+    ]
+
+
 def _generate_legend_swap(
     rng: np.random.Generator,
     params: dict[str, Any],
@@ -77,10 +95,11 @@ def _generate_legend_swap(
 
     x = np.arange(len(categories))
     width = 0.24
+    bar_containers = []
     for slot in range(3):
         offset = (slot - 1) * width
         label = SERIES_NAMES[legend_perm[slot]]
-        ax.bar(
+        bars = ax.bar(
             x + offset,
             data[:, slot],
             width=width * 0.92,
@@ -90,6 +109,7 @@ def _generate_legend_swap(
             edgecolor="#0F172A",
             linewidth=0.7,
         )
+        bar_containers.append(bars)
 
     ax.set_xticks(x)
     rot = 25 if clutter_level >= 0.6 else 0
@@ -103,9 +123,20 @@ def _generate_legend_swap(
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc=legend_loc, frameon=True, fontsize=9)
+    leg = ax.legend(loc=legend_loc, frameon=True, fontsize=9)
 
     fig.tight_layout()
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    win_bar_box = _mpl_bbox_to_norm(bar_containers[winner_idx][t_idx].get_window_extent(renderer), fig.bbox, pad=0.02)
+    legend_box = _mpl_bbox_to_norm(leg.get_window_extent(renderer), fig.bbox, pad=0.015)
+    ev_region = {
+        "evidence_type": "legend_target_bar",
+        "bbox": win_bar_box,
+        "alt_bboxes": [legend_box],
+        "anchor_point": [round((win_bar_box[0] + win_bar_box[2]) / 2.0, 4), round((win_bar_box[1] + win_bar_box[3]) / 2.0, 4)],
+        "description": f"Highest bar in {target_cat} ({gt_series}) and corresponding legend swatch.",
+    }
     fig.savefig(out_path, dpi=130, facecolor=bg_hex)
     plt.close(fig)
 
@@ -126,6 +157,7 @@ def _generate_legend_swap(
             "clutter_level": round(clutter_level, 2),
             "ocr_labels_omitted": True,
             "condition": condition.value,
+            "evidence_region": ev_region,
         },
     }
 
@@ -170,7 +202,7 @@ def _generate_truncated_axis(
     fig.patch.set_facecolor(bg_hex)
     ax.set_facecolor(bg_hex)
 
-    ax.bar(["Plan A", "Plan B"], [val_a, val_b], width=0.45, color=colors, hatch=hatch, edgecolor="#0F172A", linewidth=0.8)
+    bars = ax.bar(["Plan A", "Plan B"], [val_a, val_b], width=0.45, color=colors, hatch=hatch, edgecolor="#0F172A", linewidth=0.8)
     ax.set_ylim(y_min, y_max)
     ax.set_ylabel("Score (Units)", fontsize=10, fontfamily=font_family)
     ax.set_title(title, fontsize=11, fontweight="bold", fontfamily=font_family)
@@ -180,6 +212,20 @@ def _generate_truncated_axis(
     ax.spines["right"].set_visible(False)
 
     fig.tight_layout()
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    bar_a_box = _mpl_bbox_to_norm(bars[0].get_window_extent(renderer), fig.bbox, pad=0.015)
+    bar_b_box = _mpl_bbox_to_norm(bars[1].get_window_extent(renderer), fig.bbox, pad=0.015)
+    yaxis_tb = ax.yaxis.get_tightbbox(renderer)
+    yaxis_box = _mpl_bbox_to_norm(yaxis_tb, fig.bbox, pad=0.015) if yaxis_tb is not None else [0.02, 0.12, 0.16, 0.88]
+    union_box = _union_norm_boxes([bar_a_box, bar_b_box])
+    ev_region = {
+        "evidence_type": "truncated_y_axis_and_bars",
+        "bbox": union_box,
+        "alt_bboxes": [yaxis_box, bar_a_box, bar_b_box],
+        "anchor_point": [round((yaxis_box[0] + yaxis_box[2]) / 2.0, 4), round((yaxis_box[1] + yaxis_box[3]) / 2.0, 4)],
+        "description": "Y-axis numerical scale ticks combined with Plan A and Plan B bar heights.",
+    }
     fig.savefig(out_path, dpi=130, facecolor=bg_hex)
     plt.close(fig)
 
@@ -200,6 +246,7 @@ def _generate_truncated_axis(
             "visual_pixel_ratio": round(visual_height_ratio, 3),
             "ocr_labels_omitted": True,
             "condition": condition.value,
+            "evidence_region": ev_region,
         },
     }
 
@@ -233,7 +280,7 @@ def _generate_close_bars(
     fig.patch.set_facecolor(bg_hex)
     ax.set_facecolor(bg_hex)
 
-    ax.bar(regions, vals, width=0.52, color=bar_color, hatch=hatch, edgecolor="#0F172A", linewidth=0.7)
+    bars = ax.bar(regions, vals, width=0.52, color=bar_color, hatch=hatch, edgecolor="#0F172A", linewidth=0.7)
     ax.set_ylim(0, 100)
     ax.set_ylabel("Efficiency (%)", fontsize=10, fontfamily=font_family)
     ax.set_title("Regional Efficiency Benchmark", fontsize=11, fontweight="bold", fontfamily=font_family)
@@ -243,6 +290,17 @@ def _generate_close_bars(
     ax.spines["right"].set_visible(False)
 
     fig.tight_layout()
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    win_box = _mpl_bbox_to_norm(bars[winner_idx].get_window_extent(renderer), fig.bbox, pad=0.02)
+    run_box = _mpl_bbox_to_norm(bars[runner_up_idx].get_window_extent(renderer), fig.bbox, pad=0.02)
+    ev_region = {
+        "evidence_type": "highest_bar",
+        "bbox": win_box,
+        "alt_bboxes": [run_box],
+        "anchor_point": [round((win_box[0] + win_box[2]) / 2.0, 4), round((win_box[1] + win_box[3]) / 2.0, 4)],
+        "description": f"Highest bar ({gt}) compared against runner-up bar ({regions[runner_up_idx]}).",
+    }
     fig.savefig(out_path, dpi=130, facecolor=bg_hex)
     plt.close(fig)
 
@@ -260,6 +318,7 @@ def _generate_close_bars(
             "clutter_level": round(clutter_level, 2),
             "ocr_labels_omitted": True,
             "condition": condition.value,
+            "evidence_region": ev_region,
         },
     }
 

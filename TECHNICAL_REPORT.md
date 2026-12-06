@@ -74,6 +74,9 @@ In [adaptive_search.py](src/blindspot_hunter/adaptive_search.py):
 4. **Experiment 4 (15-Chart CC-BY Real-World Pilot):**
    - `gemini-3.1-flash-lite`: `15/15` (`100.0%`, `95% CI [79.6%, 100.0%]`).
    - `gemini-3.5-flash-lite`: `14/15` (`93.3%`, `95% CI [70.2%, 98.8%]`), failing `real_09` (*Urban and rural population, India*: predicted `Yes` for $\ge 2\times$ when verified ratio is `1.80x`).
+5. **Visual Evidence Verification & Self-Reported Confidence Calibration (`6` Families / `18` Tasks per model, [outputs/evidence_calibration.json](outputs/evidence_calibration.json)):**
+   - `gemini-3.5-flash-lite`: Answer `100.0%`, **`EVS = 94.4%`** (`95% CI [74.2%, 99.0%]`), **`EAS = 94.4%`**, **Demo C (`Right Answer, Wrong Evidence`) = `1/18` (`5.6%`)**, `self_reported_confidence` `ECE = 0.000`, `Brier = 0.000`.
+   - `gemini-3.1-flash-lite`: Answer `94.4%` (`CI [74.2%, 99.0%]`), yet **`EVS = 61.1%`** (`CI [38.6%, 79.7%]`) and **`EAS = 55.6%`** (`CI [33.7%, 75.4%]`), exposing **`7/18` (`38.9%`)** Demo C cases with `self_reported_confidence` `ECE = 0.0556`, `Brier = 0.0556`.
 
 ---
 

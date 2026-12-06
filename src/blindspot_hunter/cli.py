@@ -17,6 +17,7 @@ from blindspot_hunter.adaptive_search import (
 )
 from blindspot_hunter.atlas import generate_html_atlas
 from blindspot_hunter.cache import ResponseCache
+from blindspot_hunter.evidence import evaluate_evidence_task, summarize_evidence_records
 from blindspot_hunter.interventions import generate_dataset
 from blindspot_hunter.metrics import evaluate_families, summarize_all_scopes
 from blindspot_hunter.models import build_vlm_client, evaluate_task_with_cache
@@ -251,6 +252,12 @@ def main() -> None:
     pilot_p.add_argument("--models", nargs="+", default=["sim-prior-heavy", "sim-high-res"])
     pilot_p.add_argument("--manifest", type=Path, default=Path("data/real_pilot/manifest.json"))
 
+    ev_p = sub.add_parser("evidence", help="Run Visual Evidence Verification & Confidence Calibration (EVS/EAS/ECE)")
+    ev_p.add_argument("--output-dir", type=Path, default=Path("outputs"))
+    ev_p.add_argument("--models", nargs="+", default=["sim-prior-heavy", "sim-high-res"])
+    ev_p.add_argument("--families-per-subtask", type=int, default=1)
+    ev_p.add_argument("--seed", type=int, default=77)
+
     run_p = sub.add_parser("run-all", help="Run full Experiments 1-5 and build Robustness Atlas")
     run_p.add_argument("--output-dir", type=Path, default=Path("outputs"))
     run_p.add_argument("--models", nargs="+", default=["sim-prior-heavy", "sim-high-res"])
@@ -274,6 +281,34 @@ def main() -> None:
         rep = run_real_world_pilot(args.manifest, clients, cache=cache)
         (args.output_dir / "pilot_report.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
         print(f"Pilot status={rep['status']}, evaluated_charts={rep['evaluated_charts']}")
+    elif args.cmd == "evidence":
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        ev_dir = args.output_dir / "evidence_tmp"
+        suite = generate_dataset(
+            output_dir=ev_dir,
+            families_per_subtask=args.families_per_subtask,
+            base_seed=args.seed,
+        )
+        accepted = suite["accepted_families"]
+        tasks = [t for fam in accepted for t in (fam.baseline, fam.meaningful, fam.nuisance)]
+        cache = ResponseCache(args.output_dir / "vlm_cache.sqlite")
+        all_records = []
+        summaries = []
+        for m in args.models:
+            client = build_vlm_client(m)
+            recs = [evaluate_evidence_task(client, t, cache=cache) for t in tasks]
+            all_records.extend(recs)
+            summaries.append(summarize_evidence_records(recs, client.model_id).model_dump(mode="json"))
+        report = {
+            "n_families": len(accepted),
+            "n_tasks_per_model": len(tasks),
+            "summaries": summaries,
+            "records": [r.model_dump(mode="json") for r in all_records],
+        }
+        out_path = args.output_dir / "evidence_calibration.json"
+        out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        shutil.rmtree(ev_dir, ignore_errors=True)
+        print(f"Saved evidence & calibration report to {out_path} ({len(summaries)} models)")
     elif args.cmd == "run-all":
         run_all_pipeline(
             output_dir=args.output_dir,
